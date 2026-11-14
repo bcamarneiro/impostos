@@ -1,0 +1,36 @@
+{
+  "tipo": "ficha",
+  "id": "imposto-de-exemplo",
+  "nome_oficial": "Imposto de Exemplo",
+  "nome_simples": "Imposto de exemplo",
+  "o_que_e": ["É um imposto inventado, que só existe para testar o validador."],
+  "de_onde_vem": ["Sai do preço de cada compra de exemplo que fazes."],
+  "para_que_serve": [
+    "Não tem um destino só dele.",
+    "Junta-se ao bolo do Estado, que paga hospitais e escolas."
+  ],
+  "quem_recebe": "estado",
+  "destino": {
+    "tem_destino_proprio": false,
+    "fonte": "Lei de Exemplo, art. 1.º",
+    "url": "https://diariodarepublica.pt/dr/exemplo",
+    "citacao": "A receita do imposto constitui receita geral do Estado."
+  },
+  "momentos": ["almoco"],
+  "numeros": [
+    {
+      "id": "exemplo-taxa",
+      "rotulo": "Taxa do imposto de exemplo",
+      "valor": 23,
+      "unidade": "%",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Código de Exemplo, art. 18.º",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/exemplo",
+      "consultado": "2026-11-14",
+      "citacao": "A taxa do imposto é de 23 %."
+    }
+  ],
+  "glossario": []
+}

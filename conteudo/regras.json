@@ -1,0 +1,52 @@
+{
+  "ano": 2026,
+  "max_palavras_frase": 20,
+  "max_paragrafos_campo": 4,
+  "campos_texto": ["o_que_e", "de_onde_vem", "para_que_serve", "texto", "explicacao"],
+  "dominios_oficiais": [
+    "portaldasfinancas.gov.pt",
+    "diariodarepublica.pt",
+    "dre.pt",
+    "seg-social.pt",
+    "ine.pt",
+    "dgo.gov.pt",
+    "transparencia.gov.pt",
+    "cfp.pt",
+    "bportugal.pt",
+    "ec.europa.eu",
+    "oecd.org"
+  ],
+  "jargao": [
+    ["sujeito passivo", "sujeitos passivos"],
+    ["matéria colectável", "matéria coletável"],
+    ["incidência", "incidências"],
+    ["liquidação", "liquidações"],
+    ["retenção na fonte", "retenções na fonte"],
+    ["escalão", "escalões"],
+    ["taxa marginal", "taxas marginais"],
+    ["dedução à colecta", "deduções à colecta", "dedução à coleta", "deduções à coleta"],
+    ["taxa social única", "TSU"],
+    ["tributação", "tributações"],
+    ["tributo", "tributos"],
+    ["englobamento"],
+    ["carga fiscal"],
+    ["base tributável"],
+    ["valor patrimonial tributário", "VPT"],
+    ["ISP"]
+  ],
+  "opiniao": [
+    "roubo", "roubos", "roubar", "roubam",
+    "confisco", "saque",
+    "excessivo", "excessiva", "excessivos", "excessivas",
+    "exagerado", "exagerada",
+    "injusto", "injusta", "justo", "justa",
+    "absurdo", "absurda",
+    "escandaloso", "escandalosa",
+    "infelizmente", "felizmente",
+    "esbanjar", "esbanja",
+    "desperdício", "desperdiçar",
+    "asfixia", "asfixiante",
+    "demasiado", "demasiada", "demasiados", "demasiadas"
+  ],
+  "tratamento_proibido": ["você", "vocês", "o senhor", "a senhora"]
+}

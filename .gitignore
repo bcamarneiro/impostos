@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+.worktrees/
+node_modules/
+dist/
+graphify-out/
