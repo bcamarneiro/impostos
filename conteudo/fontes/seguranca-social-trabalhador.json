@@ -1,0 +1,25 @@
+{
+  "tipo": "fontes",
+  "id": "seguranca-social-trabalhador",
+  "numeros": [
+    {
+      "id": "ss-taxa-trabalhador",
+      "rotulo": "Taxa que o trabalhador por conta de outrem desconta do salário para a Segurança Social",
+      "valor": 11,
+      "unidade": "%",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Guia Prático – Inscrição, Vinculação e Cessação Atividade Trabalhador/Estagiário por Conta de Outrem, ISS, I.P.",
+      "url": "https://www.seg-social.pt/ptss/pssd/documento/cmc1xlxpq00d9kl2y0p3inyft",
+      "consultado": "2026-11-14",
+      "citacao": "11% são pagos pelo/a trabalhador/a."
+    }
+  ],
+  "destino": {
+    "tem_destino_proprio": true,
+    "fonte": "Guia Prático – Inscrição, Vinculação e Cessação Atividade Trabalhador/Estagiário por Conta de Outrem, ISS, I.P.",
+    "url": "https://www.seg-social.pt/ptss/pssd/documento/cmc1xlxpq00d9kl2y0p3inyft",
+    "citacao": "passa a ter direito a prestações atribuídas pela Segurança Social, nas seguintes situações"
+  }
+}
