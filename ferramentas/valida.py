@@ -17,6 +17,7 @@ CAMPOS = {
         "tipo", "id", "nome_oficial", "nome_simples", "o_que_e", "de_onde_vem",
         "para_que_serve", "quem_recebe", "destino", "momentos", "numeros", "glossario",
     ],
+    "fontes": ["tipo", "id", "numeros", "destino"],
 }
 QUEM_RECEBE = ("estado", "seguranca_social", "camara", "misto")
 AMBITOS = ("continente", "nacional")
@@ -234,6 +235,19 @@ def confere_numero(n, i, ids, regras, erros):
                     erros.append((f"{p}.parcelas", f"id que não existe neste ficheiro: {x}"))
     else:
         erros.append((f"{p}.tipo", "tem de ser oficial ou calculado"))
+    if "exemplo" in n:
+        confere_exemplo(n["exemplo"], f"{p}.exemplo", regras, erros)
+
+
+def confere_exemplo(e, p, regras, erros):
+    """`exemplo` (opcional) de um número: texto, fonte, url e citação."""
+    if not isinstance(e, dict):
+        erros.append((p, "tem de ser um objecto"))
+        return
+    for c in ("texto", "fonte", "citacao"):
+        if not texto_ok(e.get(c)):
+            erros.append((f"{p}.{c}", "falta"))
+    fonte_oficial(e, p, regras, erros, com_excepcao=True)
 
 
 def data_valida(s):
@@ -261,6 +275,19 @@ def confere_ficha(ficha, caminho, regras, erros):
         erros.append(("momentos", "tem de ser uma lista"))
     if "glossario" in ficha and not isinstance(ficha["glossario"], list):
         erros.append(("glossario", "tem de ser uma lista"))
+    confere_destino_e_numeros(ficha, regras, erros)
+
+
+def confere_fontes(ficha, caminho, regras, erros):
+    for campo in CAMPOS["fontes"]:
+        if campo not in ficha:
+            erros.append((campo, "falta"))
+    if "id" in ficha and ficha["id"] != caminho.stem:
+        erros.append(("id", f"tem de ser o nome do ficheiro ({caminho.stem})"))
+    confere_destino_e_numeros(ficha, regras, erros)
+
+
+def confere_destino_e_numeros(ficha, regras, erros):
     if "destino" in ficha:
         confere_destino(ficha["destino"], regras, erros)
     numeros = ficha.get("numeros")
@@ -284,8 +311,10 @@ def valida(caminho, regras):
     if not isinstance(ficha, dict):
         return [f"{caminho}: ficheiro: tem de ser um objecto JSON"]
     tipo = ficha.get("tipo")
-    if tipo in CAMPOS:
+    if tipo == "ficha":
         confere_ficha(ficha, caminho, regras, erros)
+    elif tipo == "fontes":
+        confere_fontes(ficha, caminho, regras, erros)
     else:
         erros.append(("tipo", "falta ou desconhecido (" + ", ".join(CAMPOS) + ")"))
     percorre(ficha, "", regras, termos_do_glossario(ficha), erros)
