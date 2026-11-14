@@ -231,3 +231,118 @@ def test_cli_ok_e_erro(tmp_path, ficha):
     corrida = subprocess.run(programa + [str(mau)], capture_output=True, text=True)
     assert corrida.returncode == 1
     assert "nome_simples" in corrida.stdout
+
+
+# ---------- o campo `exemplo` e os ficheiros de fontes ----------
+
+EXEMPLO = {
+    "texto": "Numa compra de 100 euros, pagas 23 euros de imposto.",
+    "fonte": "Código de Exemplo, art. 18.º",
+    "url": "https://info.portaldasfinancas.gov.pt/pt/exemplo-conta",
+    "citacao": "O imposto é calculado sobre o preço de venda.",
+}
+
+
+def sem_caminho(erros, nome=NOME):
+    """Tira o caminho (que tem o nome do teste) e fica só com `campo: problema`.
+    Sem isto, `"exemplo" in e` passava por acaso: o nome do ficheiro tem «exemplo»."""
+    return [e.split(nome + ": ", 1)[1] for e in erros]
+
+
+def ficha_com_exemplo():
+    f = copy.deepcopy(BOA)
+    f["numeros"][0]["id"] = "taxa-a"  # o id da ficha boa tem «exemplo»: baralhava as asserções
+    f["numeros"][0]["exemplo"] = copy.deepcopy(EXEMPLO)
+    return f
+
+
+def test_exemplo_completo_passa(tmp_path):
+    ficha = ficha_com_exemplo()
+    assert problemas(tmp_path, ficha) == []
+    # Sem o campo, o número continua a passar: é opcional.
+    del ficha["numeros"][0]["exemplo"]
+    assert problemas(tmp_path, ficha) == []
+    # E a citação do exemplo não tem de ter o valor do número (23).
+    ficha = ficha_com_exemplo()
+    assert "23" not in ficha["numeros"][0]["exemplo"]["citacao"]
+    assert problemas(tmp_path, ficha) == []
+    # Com excepção e motivo, como nos números.
+    ficha["numeros"][0]["exemplo"]["url"] = "https://www.cm-exemplo.pt/taxas"
+    ficha["numeros"][0]["exemplo"]["excepcao"] = True
+    ficha["numeros"][0]["exemplo"]["motivo"] = "A conta vem no sítio da câmara."
+    assert problemas(tmp_path, ficha) == []
+
+
+def test_exemplo_sem_citacao_falha(tmp_path):
+    assert problemas(tmp_path, ficha_com_exemplo()) == []
+    for campo in ("citacao", "fonte"):
+        ficha = ficha_com_exemplo()
+        del ficha["numeros"][0]["exemplo"][campo]
+        erros = sem_caminho(problemas(tmp_path, ficha))
+        assert erros, campo
+        assert any("exemplo" in e and campo in e for e in erros), (campo, erros)
+    ficha = ficha_com_exemplo()
+    ficha["numeros"][0]["exemplo"]["citacao"] = "   "
+    assert any("exemplo" in e for e in sem_caminho(problemas(tmp_path, ficha)))
+
+
+def test_exemplo_fora_dos_dominios_falha(tmp_path):
+    assert problemas(tmp_path, ficha_com_exemplo()) == []
+    ficha = ficha_com_exemplo()
+    ficha["numeros"][0]["exemplo"]["url"] = "https://exemplo.com/x"
+    erros = sem_caminho(problemas(tmp_path, ficha))
+    assert any(e.startswith("numeros[0].exemplo") and "url" in e for e in erros), erros
+    # O url do número, esse, continua bom: o problema é só o do exemplo.
+    assert not any(e.startswith("numeros[0].url") for e in erros)
+
+
+def test_exemplo_texto_segue_as_regras_de_linguagem(tmp_path):
+    assert problemas(tmp_path, ficha_com_exemplo()) == []
+    ficha = ficha_com_exemplo()
+    ficha["numeros"][0]["exemplo"]["texto"] = "É um imposto excessivo sobre as compras."
+    erros = sem_caminho(problemas(tmp_path, ficha))
+    assert any("exemplo" in e and "excessivo" in e for e in erros), erros
+
+    ficha = ficha_com_exemplo()
+    ficha["numeros"][0]["exemplo"]["texto"] = frase(20)
+    assert problemas(tmp_path, ficha) == []
+    ficha["numeros"][0]["exemplo"]["texto"] = frase(21)
+    erros = sem_caminho(problemas(tmp_path, ficha))
+    assert any("exemplo" in e and "21 palavras" in e for e in erros), erros
+
+
+def ficheiro_de_fontes():
+    f = copy.deepcopy(BOA)
+    return {
+        "tipo": "fontes",
+        "id": f["id"],
+        "numeros": f["numeros"],
+        "destino": f["destino"],
+    }
+
+
+def test_ficheiro_de_fontes_passa(tmp_path):
+    fontes = ficheiro_de_fontes()
+    assert set(fontes) == {"tipo", "id", "numeros", "destino"}
+    assert problemas(tmp_path, fontes) == []
+    # O id é o nome do ficheiro, como na ficha.
+    assert any("id" in e for e in sem_caminho(problemas(tmp_path, fontes, nome="outro-nome.json"), "outro-nome.json"))
+    # Os números seguem as regras da ficha: citação sem o valor, ou url fora dos domínios.
+    fontes["numeros"][0]["citacao"] = "A taxa normal aplica-se às restantes operações."
+    assert any(e.startswith("numeros[0].citacao") for e in sem_caminho(problemas(tmp_path, fontes)))
+    fontes = ficheiro_de_fontes()
+    fontes["destino"]["url"] = "https://exemplo.com/lei"
+    assert any(e.startswith("destino.url") for e in sem_caminho(problemas(tmp_path, fontes)))
+
+
+def test_ficheiro_de_fontes_sem_destino_falha(tmp_path):
+    assert problemas(tmp_path, ficheiro_de_fontes()) == []
+    fontes = ficheiro_de_fontes()
+    del fontes["destino"]
+    erros = sem_caminho(problemas(tmp_path, fontes))
+    assert any(e.startswith("destino") for e in erros), erros
+    # E também falta `numeros`.
+    fontes = ficheiro_de_fontes()
+    del fontes["numeros"]
+    erros = sem_caminho(problemas(tmp_path, fontes))
+    assert any(e.startswith("numeros") for e in erros), erros
