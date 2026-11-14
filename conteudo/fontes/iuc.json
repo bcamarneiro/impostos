@@ -1,0 +1,38 @@
+{
+  "tipo": "fontes",
+  "id": "iuc",
+  "numeros": [
+    {
+      "id": "iuc-b-cilindrada-1",
+      "rotulo": "Taxa de IUC da categoria B (ligeiros de passageiros matriculados a partir de julho de 2007) no escalão de cilindrada «Até 1 250» cm³",
+      "valor": 31.77,
+      "unidade": "€",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Lei n.º 82/2023, de 29 de dezembro (Diário da República, 1.ª série, n.º 250), artigo 10.º n.º 1 do Código do IUC",
+      "url": "https://files.diariodarepublica.pt/1s/2023/12/25000/0000200322.pdf",
+      "consultado": "2026-11-14",
+      "citacao": "Até 1 250 . . . . . . . . . . . . . . . . . . 31,77"
+    },
+    {
+      "id": "iuc-b-co2-1",
+      "rotulo": "Taxa de IUC da categoria B (ligeiros de passageiros matriculados a partir de julho de 2007) no escalão de CO2 «Até 120» g/km (NEDC) ou «Até 140» g/km (WLTP)",
+      "valor": 65.15,
+      "unidade": "€",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Lei n.º 82/2023, de 29 de dezembro (Diário da República, 1.ª série, n.º 250), artigo 10.º n.º 1 do Código do IUC",
+      "url": "https://files.diariodarepublica.pt/1s/2023/12/25000/0000200322.pdf",
+      "consultado": "2026-11-14",
+      "citacao": "Até 120 . . . . . . . . . . . . . . . . Até 140 . . . . . . . . . . . . . . . . . 65,15"
+    }
+  ],
+  "destino": {
+    "tem_destino_proprio": true,
+    "fonte": "Código do IUC, artigo 3.º (Titularidade da receita do IUC), Portal das Finanças",
+    "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/Cod_download/Documents/CIUC_08_2025.pdf",
+    "citacao": "É da titularidade do município de residência do sujeito passivo ou equiparado a receita gerada pelo IUC incidente sobre os veículos da categoria F e G, bem como a componente relativa à cilindrada incidente sobre os veículos da categoria E e 70 % da componente relativa à cilindrada incidente sobre os veículos da categoria A e B"
+  }
+}
