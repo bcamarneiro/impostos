@@ -1,0 +1,312 @@
+"""Valida as fichas de conteúdo do site dos impostos.
+
+Uso: python3 ferramentas/valida.py <ficheiro.json>...
+Sai 0 e imprime `OK <n> ficheiro(s)`, ou sai 1 com uma linha por problema:
+`caminho: campo: problema`. Só biblioteca padrão.
+"""
+import datetime
+import json
+import pathlib
+import re
+import sys
+from decimal import Decimal, InvalidOperation
+from urllib.parse import urlparse
+
+CAMPOS = {
+    "ficha": [
+        "tipo", "id", "nome_oficial", "nome_simples", "o_que_e", "de_onde_vem",
+        "para_que_serve", "quem_recebe", "destino", "momentos", "numeros", "glossario",
+    ],
+}
+QUEM_RECEBE = ("estado", "seguranca_social", "camara", "misto")
+AMBITOS = ("continente", "nacional")
+TIPOS_NUMERO = ("oficial", "calculado")
+DATA = re.compile(r"\d{4}-\d{2}-\d{2}")
+NBSP = "\u00a0"
+
+
+def texto_ok(v):
+    return isinstance(v, str) and v.strip() != ""
+
+
+def dominio_oficial(url, regras):
+    """O servidor do url é um dos domínios oficiais, ou subdomínio dele."""
+    if not isinstance(url, str):
+        return False
+    try:
+        p = urlparse(url.strip())
+        host = (p.hostname or "").lower().rstrip(".")
+    except ValueError:
+        return False
+    if p.scheme not in ("http", "https") or not host:
+        return False
+    return any(host == d or host.endswith("." + d) for d in regras["dominios_oficiais"])
+
+
+# ---------- o valor dentro da citação ----------
+
+def formas_do_valor(valor):
+    """Formas escritas do valor: 23,75 / 23.75; 1 500 / 1 500 / 1.500 / 1500."""
+    try:
+        d = Decimal(str(abs(valor)))
+    except InvalidOperation:
+        return []
+    inteira, _, frac = format(d, "f").partition(".")
+    frac = frac.rstrip("0")
+    grupos = [inteira]
+    if len(inteira) > 3:
+        partes = []
+        resto = inteira
+        while resto:
+            partes.insert(0, resto[-3:])
+            resto = resto[:-3]
+        grupos += [" ".join(partes), NBSP.join(partes), ".".join(partes)]
+    formas = []
+    for g in grupos:
+        if not frac:
+            formas.append(g)
+        else:
+            formas += [g + "," + frac]
+            if g.count(".") == 0:
+                formas.append(g + "." + frac)
+    return formas
+
+
+def citacao_tem_valor(citacao, valor):
+    for forma in formas_do_valor(valor):
+        padrao = (
+            r"(?<!\d)(?<!\d[.,])" + re.escape(forma)
+            + r"(?!\d)(?![.,]\d)(?![ \u00a0]\d{3}(?!\d))"
+        )
+        if re.search(padrao, citacao):
+            return True
+    return False
+
+
+# ---------- regras de linguagem ----------
+
+def frases(texto):
+    """Parte o texto em frases. O ponto só acaba a frase antes de maiúscula ou do fim."""
+    saida, inicio = [], 0
+    for m in re.finditer(r"[.!?;:]", texto):
+        i = m.start()
+        if m.group() == ".":
+            resto = texto[i + 1:]
+            if resto.strip() == "":
+                pass
+            elif not (resto[0].isspace() and resto.lstrip()[0].isupper()):
+                continue
+        saida.append(texto[inicio:i + 1])
+        inicio = i + 1
+    saida.append(texto[inicio:])
+    return [f for f in saida if f.strip()]
+
+
+def procura_palavra(forma, texto):
+    return re.search(r"(?<!\w)" + re.escape(forma) + r"(?!\w)", texto, re.IGNORECASE)
+
+
+def textos_do_campo(valor):
+    """Devolve (lista de textos, é_lista) ou None se o tipo não serve."""
+    if isinstance(valor, str):
+        return [valor], False
+    if isinstance(valor, list) and all(isinstance(t, str) for t in valor):
+        return valor, True
+    return None
+
+
+def termos_do_glossario(ficha):
+    g = ficha.get("glossario")
+    termos = []
+    if isinstance(g, list):
+        for e in g:
+            if isinstance(e, dict) and isinstance(e.get("termo"), str):
+                termos.append(e["termo"].strip().lower())
+    return termos
+
+
+def linguagem(valor, caminho, regras, termos, erros):
+    """Aplica as regras de linguagem a um valor de um campo de texto."""
+    r = textos_do_campo(valor)
+    if r is None:
+        erros.append((caminho, "tem de ser um texto ou uma lista de textos"))
+        return
+    textos, e_lista = r
+    if e_lista and len(textos) > regras["max_paragrafos_campo"]:
+        erros.append((caminho, f"tem {len(textos)} parágrafos, o máximo é {regras['max_paragrafos_campo']}"))
+    todo = "\n".join(textos)
+    for t in textos:
+        for f in frases(t):
+            n = len(f.split())
+            if n > regras["max_palavras_frase"]:
+                erros.append((caminho, f"frase com {n} palavras (máximo {regras['max_palavras_frase']}): «{f.strip()[:40]}…»"))
+    for grupo in regras["jargao"]:
+        if any(t in [x.lower() for x in grupo] for t in termos):
+            continue
+        for forma in grupo:
+            if procura_palavra(forma, todo):
+                erros.append((caminho, f"jargão «{forma}» sem entrada no glossário"))
+    for forma in regras["opiniao"]:
+        if procura_palavra(forma, todo):
+            erros.append((caminho, f"palavra de opinião «{forma}»"))
+    for forma in regras["tratamento_proibido"]:
+        if procura_palavra(forma, todo):
+            erros.append((caminho, f"tratamento proibido «{forma}»"))
+
+
+def percorre(no, caminho, regras, termos, erros):
+    """Procura as chaves de campos_texto a qualquer profundidade."""
+    if isinstance(no, dict):
+        for k, v in no.items():
+            sub = f"{caminho}.{k}" if caminho else k
+            if k in regras["campos_texto"]:
+                linguagem(v, sub, regras, termos, erros)
+            else:
+                percorre(v, sub, regras, termos, erros)
+    elif isinstance(no, list):
+        for i, v in enumerate(no):
+            percorre(v, f"{caminho}[{i}]", regras, termos, erros)
+
+
+def fonte_oficial(obj, caminho, regras, erros, com_excepcao=False):
+    """Confere `url` de um objecto: domínio oficial (ou excepção com motivo)."""
+    url = obj.get("url")
+    if com_excepcao and obj.get("excepcao") is True:
+        if not texto_ok(obj.get("motivo")):
+            erros.append((f"{caminho}.motivo", "excepção sem motivo"))
+        if not texto_ok(url):
+            erros.append((f"{caminho}.url", "falta"))
+    elif not texto_ok(url):
+        erros.append((f"{caminho}.url", "falta"))
+    elif not dominio_oficial(url, regras):
+        erros.append((f"{caminho}.url", f"domínio não oficial: {url}"))
+
+
+def confere_destino(d, regras, erros):
+    if not isinstance(d, dict):
+        erros.append(("destino", "tem de ser um objecto"))
+        return
+    if not isinstance(d.get("tem_destino_proprio"), bool):
+        erros.append(("destino.tem_destino_proprio", "tem de ser verdadeiro ou falso"))
+    for c in ("fonte", "citacao"):
+        if not texto_ok(d.get(c)):
+            erros.append((f"destino.{c}", "falta"))
+    fonte_oficial(d, "destino", regras, erros)
+
+
+def confere_numero(n, i, ids, regras, erros):
+    p = f"numeros[{i}]"
+    if not isinstance(n, dict):
+        erros.append((p, "tem de ser um objecto"))
+        return
+    for c in ("id", "rotulo", "unidade"):
+        if not texto_ok(n.get(c)):
+            erros.append((f"{p}.{c}", "falta"))
+    v = n.get("valor")
+    valor_ok = isinstance(v, (int, float)) and not isinstance(v, bool)
+    if not valor_ok:
+        erros.append((f"{p}.valor", "tem de ser um número"))
+    if n.get("ano") != regras["ano"] or isinstance(n.get("ano"), bool):
+        erros.append((f"{p}.ano", f"tem de ser {regras['ano']}"))
+    if n.get("ambito") not in AMBITOS:
+        erros.append((f"{p}.ambito", "tem de ser continente ou nacional"))
+    tipo = n.get("tipo")
+    if tipo == "oficial":
+        if not texto_ok(n.get("fonte")):
+            erros.append((f"{p}.fonte", "falta"))
+        fonte_oficial(n, p, regras, erros, com_excepcao=True)
+        c = n.get("consultado")
+        if not isinstance(c, str) or not DATA.fullmatch(c) or not data_valida(c):
+            erros.append((f"{p}.consultado", "tem de ser uma data AAAA-MM-DD"))
+        if not texto_ok(n.get("citacao")):
+            erros.append((f"{p}.citacao", "falta"))
+        elif valor_ok and not citacao_tem_valor(n["citacao"], v):
+            erros.append((f"{p}.citacao", f"não contém o valor {v}"))
+    elif tipo == "calculado":
+        if not texto_ok(n.get("conta")):
+            erros.append((f"{p}.conta", "falta"))
+        parcelas = n.get("parcelas")
+        if not isinstance(parcelas, list) or not parcelas:
+            erros.append((f"{p}.parcelas", "tem de ser uma lista de ids"))
+        else:
+            for x in parcelas:
+                if x not in ids:
+                    erros.append((f"{p}.parcelas", f"id que não existe neste ficheiro: {x}"))
+    else:
+        erros.append((f"{p}.tipo", "tem de ser oficial ou calculado"))
+
+
+def data_valida(s):
+    try:
+        datetime.date.fromisoformat(s)
+        return True
+    except ValueError:
+        return False
+
+
+def confere_ficha(ficha, caminho, regras, erros):
+    for campo in CAMPOS["ficha"]:
+        if campo not in ficha:
+            erros.append((campo, "falta"))
+    if ficha.get("tipo", "ficha") != "ficha":
+        erros.append(("tipo", "tem de ser ficha"))
+    if "id" in ficha and ficha["id"] != caminho.stem:
+        erros.append(("id", f"tem de ser o nome do ficheiro ({caminho.stem})"))
+    for campo in ("nome_oficial", "nome_simples"):
+        if campo in ficha and not texto_ok(ficha[campo]):
+            erros.append((campo, "tem de ser um texto"))
+    if "quem_recebe" in ficha and ficha["quem_recebe"] not in QUEM_RECEBE:
+        erros.append(("quem_recebe", "tem de ser " + ", ".join(QUEM_RECEBE)))
+    if "momentos" in ficha and not isinstance(ficha["momentos"], list):
+        erros.append(("momentos", "tem de ser uma lista"))
+    if "glossario" in ficha and not isinstance(ficha["glossario"], list):
+        erros.append(("glossario", "tem de ser uma lista"))
+    if "destino" in ficha:
+        confere_destino(ficha["destino"], regras, erros)
+    numeros = ficha.get("numeros")
+    if "numeros" in ficha:
+        if not isinstance(numeros, list) or not numeros:
+            erros.append(("numeros", "tem de ter pelo menos um número"))
+        else:
+            ids = {n.get("id") for n in numeros if isinstance(n, dict)}
+            for i, n in enumerate(numeros):
+                confere_numero(n, i, ids, regras, erros)
+
+
+def valida(caminho, regras):
+    """Devolve a lista de problemas (`caminho: campo: problema`); vazia se passou."""
+    caminho = pathlib.Path(caminho)
+    try:
+        ficha = json.loads(caminho.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        return [f"{caminho}: ficheiro: não se lê como JSON ({e})"]
+    erros = []
+    if not isinstance(ficha, dict):
+        return [f"{caminho}: ficheiro: tem de ser um objecto JSON"]
+    tipo = ficha.get("tipo")
+    if tipo in CAMPOS:
+        confere_ficha(ficha, caminho, regras, erros)
+    else:
+        erros.append(("tipo", "falta ou desconhecido (" + ", ".join(CAMPOS) + ")"))
+    percorre(ficha, "", regras, termos_do_glossario(ficha), erros)
+    return [f"{caminho}: {campo}: {problema}" for campo, problema in erros]
+
+
+def main(argv):
+    if not argv:
+        print("uso: valida.py <ficheiro.json>...", file=sys.stderr)
+        return 2
+    regras_json = pathlib.Path(__file__).resolve().parent.parent / "conteudo" / "regras.json"
+    regras = json.loads(regras_json.read_text(encoding="utf-8"))
+    todos = []
+    for a in argv:
+        todos += valida(pathlib.Path(a), regras)
+    if todos:
+        print("\n".join(todos))
+        return 1
+    print(f"OK {len(argv)} ficheiro(s)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
