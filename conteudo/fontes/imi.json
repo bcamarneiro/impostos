@@ -1,0 +1,51 @@
+{
+  "tipo": "fontes",
+  "id": "imi",
+  "numeros": [
+    {
+      "id": "imi-urbanos-min",
+      "rotulo": "Taxa mínima de IMI que a câmara pode fixar para os prédios urbanos",
+      "valor": 0.3,
+      "unidade": "%",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Código do IMI, artigo 112.º, n.º 1, alínea c), Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi112.aspx",
+      "consultado": "2026-11-14",
+      "citacao": "Prédios urbanos - de 0,3 % a 0,45 %."
+    },
+    {
+      "id": "imi-urbanos-max",
+      "rotulo": "Taxa máxima de IMI que a câmara pode fixar para os prédios urbanos",
+      "valor": 0.45,
+      "unidade": "%",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Código do IMI, artigo 112.º, n.º 1, alínea c), Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi112.aspx",
+      "consultado": "2026-11-14",
+      "citacao": "Prédios urbanos - de 0,3 % a 0,45 %."
+    },
+    {
+      "id": "imi-rusticos",
+      "rotulo": "Taxa de IMI dos prédios rústicos",
+      "valor": 0.8,
+      "unidade": "%",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Código do IMI, artigo 112.º, n.º 1, alínea a), Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi112.aspx",
+      "consultado": "2026-11-14",
+      "citacao": "Prédios rústicos: 0,8%;"
+    }
+  ],
+  "destino": {
+    "tem_destino_proprio": true,
+    "fonte": "Código do IMI, artigo 1.º, n.º 1, Portal das Finanças",
+    "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi1.aspx",
+    "citacao": "constituindo receita dos municípios onde os mesmos se localizam."
+  }
+}
