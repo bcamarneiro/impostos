@@ -37,5 +37,34 @@
       "É da titularidade do município de residência do sujeito passivo ou equiparado a receita gerada pelo IUC",
       "70 % da componente relativa à cilindrada incidente sobre os veículos da categoria A e B"
     ]
-  }
+  },
+  "apoio": [
+    {
+      "sobre": "Paga o IUC quem tem o carro em seu nome.",
+      "fonte": "Código do IUC, artigo 3.º, n.º 1, Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/iuc/Pages/iuc3.aspx",
+      "citacao": "São sujeitos passivos do imposto as pessoas singulares ou coletivas, de direito público ou privado, em nome das quais se encontre registada a propriedade dos veículos."
+    },
+    {
+      "sobre": "Paga-se todos os anos, até ao fim do mês da matrícula.",
+      "fonte": "Código do IUC, artigo 4.º, n.os 1 e 2, Portal das Finanças (redação em vigor até 31/12/2026)",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/iuc/ra/Pages/iuc4ra-202608.aspx",
+      "citacao": [
+        "O imposto único de circulação é de periodicidade anual, sendo devido por inteiro em cada ano a que respeita.",
+        "O período de tributação corresponde ao ano que se inicia na data da matrícula ou em cada um dos seus aniversários"
+      ]
+    },
+    {
+      "sobre": "Paga-se todos os anos, até ao fim do mês da matrícula.",
+      "fonte": "Código do IUC, artigo 17.º, n.º 2, Portal das Finanças (redação em vigor até 31/12/2026)",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/iuc/ra/Pages/iuc17ra-202608.aspx",
+      "citacao": "Nos anos subsequentes o imposto deve ser liquidado até ao termo do mês em que se torna exigível, nos termos do n.º 2 do artigo 4.º"
+    },
+    {
+      "sobre": "Nos ligeiros de passageiros da categoria B, a conta faz-se pela cilindrada e pelo CO2.",
+      "fonte": "Código do IUC, artigo 7.º, n.º 1, alínea b), Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/iuc/Pages/iuc7.aspx",
+      "citacao": "Quanto aos veículos da categoria B, a cilindrada e o nível de emissão de dióxido de carbono (CO2)"
+    }
+  ]
 }
