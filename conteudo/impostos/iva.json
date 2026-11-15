@@ -7,6 +7,7 @@
     "É o imposto que pagas sempre que compras um bem ou um serviço."
   ],
   "de_onde_vem": [
+    "Já vem dentro do preço.",
     "Tu pagas à loja, ao restaurante ou à empresa da luz.",
     "Eles entregam-no ao Estado."
   ],
@@ -84,6 +85,12 @@
   ],
   "glossario": [],
   "apoio": [
+    {
+      "sobre": "Já vem dentro do preço.",
+      "fonte": "Decreto-Lei n.º 138/90, art. 1.º, n.º 5, na redacção do Decreto-Lei n.º 162/99 (Diário da República, I-A, n.º 111, 13/05/1999, PDF)",
+      "url": "https://files.diariodarepublica.pt/gratuitos/1s/1999/05/111a00.pdf",
+      "citacao": "devendo incluir todos os impostos, taxas e outros encargos que nele sejam repercutidos, de modo que o consumidor possa conhecer o montante exacto que tem a pagar."
+    },
     {
       "sobre": "Eles entregam-no ao Estado.",
       "fonte": "Código do IVA, art. 27.º, n.º 1 (pagamento do imposto apurado pelo sujeito passivo)",
