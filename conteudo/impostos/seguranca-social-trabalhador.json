@@ -7,8 +7,7 @@
     "É a parte do teu salário que vai para a Segurança Social."
   ],
   "de_onde_vem": [
-    "Sai do teu salário antes de ele te cair na conta.",
-    "Quem o entrega à Segurança Social é o patrão."
+    "É o patrão que paga à Segurança Social as contribuições relativas a ti."
   ],
   "para_que_serve": [
     "Quem recebe é a Segurança Social.",
@@ -19,10 +18,28 @@
   "quem_recebe": "seguranca_social",
   "destino": {
     "tem_destino_proprio": true,
-    "fonte": "Guia Prático – Inscrição, Vinculação e Cessação Atividade Trabalhador/Estagiário por Conta de Outrem, ISS, I.P.",
+    "fonte": "Guia Prático – Inscrição, Vinculação e Cessação Atividade Trabalhador/Estagiário por Conta de Outrem, ISS, I.P., v5.40, 19/05/2026",
     "url": "https://www.seg-social.pt/ptss/pssd/documento/cmc1xlxpq00d9kl2y0p3inyft",
-    "citacao": "passa a ter direito a prestações atribuídas pela Segurança Social, nas seguintes situações: Situações Exemplos de prestações da Segurança Social Encargos Familiares • Abono de Família Pré -Natal; • Abono de Família para Crianças e Jovens; • Garantia para a Infância; • Subsídio de Funeral. Desemprego • Subsídio de Desempreg o; • Subsídio Social de Desemprego Inicial ou Subsequente ; • Subsídio de Desemprego Parcial. Morte • Pensão de Sobrevivência; • Complemento por Dependência; • Subsídio por Morte; • Reembolso de Despesas de Funeral. Doença • Subsídio de Doença . • Prestações compensatóri as dos subsídios de férias, Natal ou semelhantes. Invalidez • Pensão de Invalidez; • Complemento por Dependência; • Complemento de pensão por Cônjuge a Cargo. Doenças Profissionais • Proteção garantida nas situações de Doença Profissional. Parentalidade • Subsídi o por Risco Clínico durante a Gravidez; • Subsídio por Interrupção da Gravidez; Guia Prático – Inscrição, Vinculação e Cessação Atividade Trabalhador/Estagiário por Conta De Outrem ISS, I.P Pág. 8/32 • Subsídio Parental Inicial (Subsídio Parental Inicial exclusivo do pai, Subsídio Parental Inicial exclusivo da mãe e Subsídio Parental Inicial a gozar por um dos pais em caso de impossibilidade do outro); • Subsídio Parental Alargado; • Subsídio por Adoção; • Subsídio por Assistência a Filho; • Subsídio por Assistência a Filho com Deficiência, Doença Crónica ou Doença Oncológica; • Subsídio de Assistência a Neto; • Subsídio para assistência na doença a descendentes menores de 12 anos e deficientes; • Subsídio por faltas especiais dos avós. Velhice • Pensão por Velhice;"
+    "citacao": [
+      "passa a ter direito a prestações atribuídas pela Segurança Social, nas seguintes situações",
+      "Encargos Familiares • Abono de Família Pré-Natal",
+      "Desemprego • Subsídio de Desemprego",
+      "Morte • Pensão de Sobrevivência",
+      "Doença • Subsídio de Doença",
+      "Invalidez • Pensão de Invalidez",
+      "Doenças Profissionais • Proteção garantida nas situações de Doença Profissional",
+      "Parentalidade • Subsídio por Risco Clínico durante a Gravidez",
+      "Velhice • Pensão por Velhice"
+    ]
   },
+  "apoio": [
+    {
+      "sobre": "É o patrão que paga à Segurança Social as contribuições relativas a ti.",
+      "fonte": "Guia Prático – Inscrição, Vinculação e Cessação Atividade Trabalhador/Estagiário por Conta de Outrem, ISS, I.P., v5.40, 19/05/2026",
+      "url": "https://www.seg-social.pt/ptss/pssd/documento/cmc1xlxpq00d9kl2y0p3inyft",
+      "citacao": "A entidade empregadora tem de pagar as contribuições à Segurança Social relativas às pessoas que tem ao seu serviço"
+    }
+  ],
   "momentos": ["trabalho"],
   "numeros": [
     {
@@ -33,7 +50,7 @@
       "ano": 2026,
       "ambito": "continente",
       "tipo": "oficial",
-      "fonte": "Guia Prático – Inscrição, Vinculação e Cessação Atividade Trabalhador/Estagiário por Conta de Outrem, ISS, I.P.",
+      "fonte": "Guia Prático – Inscrição, Vinculação e Cessação Atividade Trabalhador/Estagiário por Conta de Outrem, ISS, I.P., v5.40, 19/05/2026",
       "url": "https://www.seg-social.pt/ptss/pssd/documento/cmc1xlxpq00d9kl2y0p3inyft",
       "consultado": "2026-11-14",
       "citacao": "11% são pagos pelo/a trabalhador/a."
