@@ -33,6 +33,9 @@
     "tem_destino_proprio": true,
     "fonte": "Código do IUC, artigo 3.º (Titularidade da receita do IUC), Portal das Finanças",
     "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/Cod_download/Documents/CIUC_08_2025.pdf",
-    "citacao": "É da titularidade do município de residência do sujeito passivo ou equiparado a receita gerada pelo IUC incidente sobre os veículos da categoria F e G, bem como a componente relativa à cilindrada incidente sobre os veículos da categoria E e 70 % da componente relativa à cilindrada incidente sobre os veículos da categoria A e B"
+    "citacao": [
+      "É da titularidade do município de residência do sujeito passivo ou equiparado a receita gerada pelo IUC",
+      "70 % da componente relativa à cilindrada incidente sobre os veículos da categoria A e B"
+    ]
   }
 }
