@@ -1,0 +1,105 @@
+{
+  "tipo": "ficha",
+  "id": "combustiveis",
+  "nome_oficial": "Imposto sobre os Produtos Petrolíferos e Energéticos",
+  "nome_simples": "ISP",
+  "o_que_e": [
+    "O ISP é o imposto que vem no preço da gasolina e do gasóleo."
+  ],
+  "de_onde_vem": [
+    "Já vem dentro do preço.",
+    "A taxa muda por portaria, quase de semana a semana.",
+    "Quem entrega o imposto é o depositário autorizado, o destinatário registado ou o destinatário certificado."
+  ],
+  "para_que_serve": [
+    "Quem recebe é o Estado.",
+    "O ISP não tem um destino só dele.",
+    "Uma parte é para as estradas."
+  ],
+  "quem_recebe": "estado",
+  "destino": {
+    "tem_destino_proprio": false,
+    "fonte": "Lei n.º 151/2015, Lei de Enquadramento Orçamental, art. 16.º (não consignação)",
+    "url": "http://www.dgo.gov.pt/legislacao/Documents/Lei_151-2015_LEO.pdf",
+    "citacao": "Não pode afetar-se o produto de quaisquer receitas à cobertura de determinadas despesas."
+  },
+  "momentos": ["gasolina"],
+  "numeros": [
+    {
+      "id": "isp-gasolina-sem-chumbo",
+      "rotulo": "Taxa do ISP na gasolina sem chumbo, desde 16 de novembro de 2026",
+      "valor": 459.95,
+      "unidade": "€ por 1000 litros",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Portaria n.º 501-A/2026/1, de 13 de novembro (Diário da República, 1.ª série, n.º 221, suplemento), artigo 2.º, n.º 1",
+      "url": "https://files.diariodarepublica.pt/1s/2026/11/22101/0000200003.pdf",
+      "consultado": "2026-11-15",
+      "citacao": "A taxa do ISP aplicável, no continente, à gasolina com teor de chumbo igual ou inferior a 0,013 g por litro, classificada pelos códigos NC 2710 12 41 a 2710 12 49, é fixada no valor de 459,95 € por 1000 litros.",
+      "exemplo": {
+        "texto": "Nos postos, o desconto temporário na gasolina é de 0,189 € por litro.",
+        "fonte": "Portaria n.º 501-A/2026/1, de 13 de novembro, artigo 3.º, alínea a) (informação a afixar nos postos)",
+        "url": "https://files.diariodarepublica.pt/1s/2026/11/22101/0000200003.pdf",
+        "citacao": "Gasolina sem chumbo: 0,189 €"
+      }
+    },
+    {
+      "id": "isp-gasoleo-rodoviario",
+      "rotulo": "Taxa do ISP no gasóleo rodoviário, desde 16 de novembro de 2026",
+      "valor": 279.79,
+      "unidade": "€ por 1000 litros",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Portaria n.º 501-A/2026/1, de 13 de novembro (Diário da República, 1.ª série, n.º 221, suplemento), artigo 2.º, n.º 3",
+      "url": "https://files.diariodarepublica.pt/1s/2026/11/22101/0000200003.pdf",
+      "consultado": "2026-11-15",
+      "citacao": "A taxa do ISP aplicável, no continente, ao gasóleo, classificado pelos códigos NC 2710 19 42 a 2710 19 48 e 2710 20 11 a 2710 20 19, é fixada no valor de 279,79 € por 1000 litros.",
+      "exemplo": {
+        "texto": "Nos postos, o desconto temporário no gasóleo é de 0,214 € por litro.",
+        "fonte": "Portaria n.º 501-A/2026/1, de 13 de novembro, artigo 3.º, alínea b) (informação a afixar nos postos)",
+        "url": "https://files.diariodarepublica.pt/1s/2026/11/22101/0000200003.pdf",
+        "citacao": "Gasóleo rodoviário: 0,214 €"
+      }
+    }
+  ],
+  "glossario": [
+    {
+      "termo": "ISP",
+      "explicacao": "É o imposto que se paga sobre a gasolina e o gasóleo."
+    }
+  ],
+  "apoio": [
+    {
+      "sobre": "Já vem dentro do preço.",
+      "fonte": "Decreto-Lei n.º 138/90, art. 1.º, n.º 5, na redacção do Decreto-Lei n.º 162/99 (Diário da República, I-A, n.º 111, 13/05/1999, PDF)",
+      "url": "https://files.diariodarepublica.pt/gratuitos/1s/1999/05/111a00.pdf",
+      "citacao": "devendo incluir todos os impostos, taxas e outros encargos que nele sejam repercutidos, de modo que o consumidor possa conhecer o montante exacto que tem a pagar."
+    },
+    {
+      "sobre": "A taxa muda por portaria, quase de semana a semana.",
+      "fonte": "Portaria n.º 501-A/2026/1, de 13 de novembro, preâmbulo",
+      "url": "https://files.diariodarepublica.pt/1s/2026/11/22101/0000200003.pdf",
+      "citacao": "As taxas em vigor aplicáveis aos combustíveis rodoviários referidos decorrem, atualmente, do disposto na Portaria n.º 496-A/2026/1, de 6 de novembro."
+    },
+    {
+      "sobre": "Uma parte é para as estradas.",
+      "fonte": "Portaria n.º 501-A/2026/1, de 13 de novembro, artigo 2.º, n.os 2 e 4 (consignação de serviço rodoviário)",
+      "url": "https://files.diariodarepublica.pt/1s/2026/11/22101/0000200003.pdf",
+      "citacao": [
+        "A taxa unitária prevista no número anterior integra a consignação de serviço rodoviário, no valor de 87 € por 1000 litros.",
+        "A taxa unitária prevista no número anterior integra a consignação de serviço rodoviário, no valor de 111 € por 1000 litros."
+      ]
+    },
+    {
+      "sobre": "Quem entrega o imposto é o depositário autorizado, o destinatário registado ou o destinatário certificado.",
+      "fonte": "Código dos Impostos Especiais de Consumo, art. 4.º, n.º 1 (sujeitos passivos), PDF consolidado do Portal das Finanças",
+      "url": "https://info-aduaneiro.portaldasfinancas.gov.pt/pt/legislacao_aduaneira/codigos_aduaneiros/Documents/CIEC.pdf",
+      "citacao": [
+        "São sujeitos passivos de impostos especiais de consumo",
+        "O depositário autorizado, o destinatário registado e o destinatário certificado"
+      ]
+    }
+  ]
+}
