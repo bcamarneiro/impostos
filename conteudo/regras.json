@@ -2,6 +2,7 @@
   "ano": 2026,
   "max_palavras_frase": 20,
   "max_paragrafos_campo": 4,
+  "max_caracteres_citacao": 300,
   "campos_texto": ["o_que_e", "de_onde_vem", "para_que_serve", "texto", "explicacao"],
   "dominios_oficiais": [
     "portaldasfinancas.gov.pt",

@@ -274,3 +274,105 @@ def test_cli_ok_e_erro(tmp_path, servidor):
     corrida = subprocess.run(programa + [str(mau)], capture_output=True, text=True)
     assert corrida.returncode == 1
     assert "citacao" in corrida.stdout
+
+
+# ---------- sem espaços nem invisíveis, citação em lista, `apoio` ----------
+
+def entrada_de_apoio(url, citacao):
+    return {
+        "sobre": "A frase sobre o destino da receita.",
+        "fonte": "Lei de Exemplo, art. 2.º",
+        "url": url,
+        "citacao": citacao,
+    }
+
+
+def test_compara_sem_espacos_nem_invisiveis(tmp_path, servidor):
+    # A página tem espaços a mais e invisíveis (a extracção de um PDF faz isto).
+    pagina(
+        servidor,
+        "taxa.html",
+        "<p>O subsídio de Desempreg o</p><p>pode afetar -se</p><p>A taxa é 12,​50 %.</p>"
+        "<p>Um‌nome‍com﻿in­visíveis e espaços\ta\nmais.</p>",
+    )
+    casos = [
+        "Desemprego",
+        "afetar-se",
+        "12,50",
+        "Umnomecominvisíveis e espaços a mais.",
+        "O subsídio de Desemprego pode afetar-se",
+    ]
+    for citacao in casos:
+        ficha = ficha_para(tmp_path, servidor)
+        ficha["numeros"][0]["citacao"] = citacao
+        ficha["destino"]["citacao"] = citacao
+        assert confere(tmp_path, ficha) == [], citacao
+    # O mesmo do lado da citação: invisíveis e espaços a mais, a página limpa.
+    pagina_boa(servidor)
+    ficha = ficha_para(tmp_path, servidor)
+    ficha["numeros"][0]["citacao"] = "A taxa do​ imposto  é­ de 2﻿3 %."
+    assert confere(tmp_path, ficha) == []
+    # Uma citação que não está continua a falhar.
+    pagina(servidor, "taxa.html", "<p>O subsídio de Desempreg ado.</p>")
+    ficha = ficha_para(tmp_path, servidor)
+    ficha["numeros"][0]["citacao"] = "Desemprego"
+    ficha["destino"]["citacao"] = "Desempreg ado"
+    erros = confere(tmp_path, ficha)
+    assert len(erros) == 1, erros
+    assert "citacao" in erros[0] and "taxa-a" in erros[0]
+
+
+def test_citacao_em_lista_confere_todas(tmp_path, servidor):
+    pagina_boa(servidor)
+    ficha = ficha_para(tmp_path, servidor)
+    ficha["numeros"][0]["citacao"] = [CITACAO, CITACAO_EXEMPLO]
+    ficha["destino"]["citacao"] = [CITACAO_DESTINO, CITACAO]
+    assert confere(tmp_path, ficha) == []
+    # Falta um dos textos: um problema, no campo certo.
+    ficha["numeros"][0]["citacao"] = [CITACAO, "Esta frase não está na página."]
+    erros = confere(tmp_path, ficha)
+    assert len(erros) == 1, erros
+    assert "taxa-a" in erros[0] and "citacao" in erros[0]
+    # Falta o primeiro, está o segundo: também falha.
+    ficha["numeros"][0]["citacao"] = ["Esta frase não está na página.", CITACAO]
+    erros = confere(tmp_path, ficha)
+    assert len(erros) == 1, erros
+    assert "taxa-a" in erros[0] and "citacao" in erros[0]
+    # No destino.
+    ficha = ficha_para(tmp_path, servidor)
+    ficha["destino"]["citacao"] = [CITACAO_DESTINO, "Esta frase não está na página."]
+    erros = confere(tmp_path, ficha)
+    assert len(erros) == 1, erros
+    assert erros[0].startswith("destino.citacao"), erros
+
+
+def test_apoio_tambem_se_confere(tmp_path, servidor):
+    pagina_boa(servidor)
+    url = servidor.url("taxa.html")
+    ficha = ficha_para(tmp_path, servidor)
+    ficha["apoio"] = [
+        entrada_de_apoio(url, CITACAO_EXEMPLO),
+        entrada_de_apoio(url, [CITACAO_EXEMPLO, CITACAO_DESTINO]),
+    ]
+    assert confere(tmp_path, ficha) == []
+
+    mau = copy.deepcopy(ficha)
+    mau["apoio"][1]["citacao"] = "Esta frase não está na página."
+    erros = confere(tmp_path, mau)
+    assert len(erros) == 1, erros
+    assert erros[0].startswith("apoio[1].citacao"), erros
+
+    mau = copy.deepcopy(ficha)
+    mau["apoio"][0]["url"] = servidor.url("nao-existe.html")
+    erros = confere(tmp_path, mau)
+    assert len(erros) == 1, erros
+    assert erros[0].startswith("apoio[0].url"), erros
+
+    # E contam para o «OK <n> fonte(s)»: número e destino (2) mais as duas entradas.
+    programa = [sys.executable, str(RAIZ / "ferramentas" / "confere_fontes.py")]
+    bom = tmp_path / "apoio" / NOME
+    bom.parent.mkdir()
+    bom.write_text(json.dumps(ficha, ensure_ascii=False), encoding="utf-8")
+    corrida = subprocess.run(programa + [str(bom)], capture_output=True, text=True)
+    assert corrida.returncode == 0, corrida.stdout + corrida.stderr
+    assert "OK 4 fonte(s)" in corrida.stdout

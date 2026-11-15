@@ -346,3 +346,173 @@ def test_ficheiro_de_fontes_sem_destino_falha(tmp_path):
     del fontes["numeros"]
     erros = sem_caminho(problemas(tmp_path, fontes))
     assert any(e.startswith("numeros") for e in erros), erros
+
+
+# ---------- zeros à direita, tamanho da citação, citação em lista, `apoio` ----------
+
+def erros_de(tmp_path, ficha, prefixo):
+    """Os problemas (sem o caminho) que começam pelo campo `prefixo`."""
+    return [e for e in sem_caminho(problemas(tmp_path, ficha)) if e.startswith(prefixo)]
+
+
+def com_tamanho(base, n):
+    """Um texto com exactamente n caracteres, que começa por `base`."""
+    assert len(base) <= n
+    return base + "a" * (n - len(base))
+
+
+def entrada_de_apoio():
+    return {
+        "sobre": "A frase sobre o destino da receita.",
+        "fonte": "Lei de Exemplo, art. 2.º",
+        "url": "https://diariodarepublica.pt/dr/exemplo-apoio",
+        "citacao": "A receita vai para o orçamento do Estado.",
+    }
+
+
+def test_zeros_a_direita_na_citacao_contam(tmp_path, ficha):
+    casos = [
+        (12.5, "A taxa é de 12,50 %.", True),
+        (12.5, "A taxa é de 12.50 %.", True),
+        (12.5, "A taxa é de 12,5 %.", True),
+        (13, "A taxa é de 13,00 %.", True),
+        (13, "A taxa é de 13 %.", True),
+        (1500, "O limite é de 1 500,00 euros.", True),
+        (13, "A taxa é de 13,05 %.", False),
+        (12.5, "A taxa é de 12,55 %.", False),
+        (23, "A taxa é de 23,75 %.", False),
+    ]
+    for valor, citacao, passa in casos:
+        ficha["numeros"][0]["valor"] = valor
+        ficha["numeros"][0]["citacao"] = citacao
+        erros = [e for e in sem_caminho(problemas(tmp_path, ficha)) if "citacao" in e]
+        assert (erros == []) is passa, f"valor {valor} em «{citacao}»: devia {'passar' if passa else 'falhar'}, deu {erros}"
+
+
+def test_citacao_comprida_falha(tmp_path, ficha):
+    maximo = REGRAS["max_caracteres_citacao"]
+    assert maximo == 300
+    # No número: a citação continua a ter o valor (23), só muda o tamanho.
+    base = "A taxa do imposto é de 23 %. "
+    ficha["numeros"][0]["citacao"] = com_tamanho(base, maximo)
+    assert len(ficha["numeros"][0]["citacao"]) == 300
+    assert problemas(tmp_path, ficha) == []
+    ficha["numeros"][0]["citacao"] = com_tamanho(base, maximo + 1)
+    erros = erros_de(tmp_path, ficha, "numeros[0].citacao")
+    assert len(erros) == 1, erros
+    # A falha é do tamanho e só dele: o valor lá está.
+    assert "não contém o valor" not in erros[0], erros
+
+    # No destino.
+    ficha = copy.deepcopy(BOA)
+    ficha["destino"]["citacao"] = com_tamanho("A receita é geral. ", maximo)
+    assert problemas(tmp_path, ficha) == []
+    ficha["destino"]["citacao"] = com_tamanho("A receita é geral. ", maximo + 1)
+    assert len(erros_de(tmp_path, ficha, "destino.citacao")) == 1
+
+    # No exemplo.
+    ficha = ficha_com_exemplo()
+    ficha["numeros"][0]["exemplo"]["citacao"] = com_tamanho("O imposto é calculado. ", maximo)
+    assert problemas(tmp_path, ficha) == []
+    ficha["numeros"][0]["exemplo"]["citacao"] = com_tamanho("O imposto é calculado. ", maximo + 1)
+    assert len(erros_de(tmp_path, ficha, "numeros[0].exemplo.citacao")) == 1
+
+    # No apoio.
+    ficha = copy.deepcopy(BOA)
+    ficha["apoio"] = [entrada_de_apoio()]
+    ficha["apoio"][0]["citacao"] = com_tamanho("A receita é do Estado. ", maximo)
+    assert problemas(tmp_path, ficha) == []
+    ficha["apoio"][0]["citacao"] = com_tamanho("A receita é do Estado. ", maximo + 1)
+    assert len(erros_de(tmp_path, ficha, "apoio[0].citacao")) == 1
+
+
+def test_citacao_pode_ser_lista(tmp_path, ficha):
+    # O valor (23) está num dos dois textos.
+    ficha["numeros"][0]["citacao"] = ["O imposto aplica-se às compras.", "A taxa do imposto é de 23 %."]
+    assert problemas(tmp_path, ficha) == []
+    ficha["numeros"][0]["citacao"] = ["A taxa do imposto é de 23 %.", "O imposto aplica-se às compras."]
+    assert problemas(tmp_path, ficha) == []
+    # Nenhum tem o valor.
+    ficha["numeros"][0]["citacao"] = ["O imposto aplica-se às compras.", "A taxa normal é a mais alta."]
+    assert len(erros_de(tmp_path, ficha, "numeros[0].citacao")) >= 1
+    # Lista vazia.
+    ficha["numeros"][0]["citacao"] = []
+    assert len(erros_de(tmp_path, ficha, "numeros[0].citacao")) >= 1
+    # Cada texto não vazio e dentro do tamanho.
+    ficha["numeros"][0]["citacao"] = ["A taxa do imposto é de 23 %.", "   "]
+    assert len(erros_de(tmp_path, ficha, "numeros[0].citacao")) >= 1
+    ficha["numeros"][0]["citacao"] = [
+        "A taxa do imposto é de 23 %.",
+        com_tamanho("Outra frase. ", REGRAS["max_caracteres_citacao"] + 1),
+    ]
+    assert len(erros_de(tmp_path, ficha, "numeros[0].citacao")) >= 1
+    # No destino, em lista, passa.
+    ficha = copy.deepcopy(BOA)
+    ficha["destino"]["citacao"] = ["A receita do imposto", "constitui receita geral do Estado."]
+    assert problemas(tmp_path, ficha) == []
+    ficha["destino"]["citacao"] = []
+    assert len(erros_de(tmp_path, ficha, "destino.citacao")) >= 1
+
+
+def test_apoio_obrigatorio_na_ficha(tmp_path, ficha):
+    assert ficha["apoio"] == []
+    assert problemas(tmp_path, ficha) == []
+    del ficha["apoio"]
+    erros = sem_caminho(problemas(tmp_path, ficha))
+    assert any(e.startswith("apoio") for e in erros), erros
+    # Um ficheiro de fontes não precisa dele.
+    fontes = ficheiro_de_fontes()
+    assert "apoio" not in fontes
+    assert problemas(tmp_path, fontes) == []
+
+
+def test_apoio_completo_passa(tmp_path, ficha):
+    ficha["apoio"] = [entrada_de_apoio()]
+    assert problemas(tmp_path, ficha) == []
+    # `sobre` é uma nota interna: não segue as regras de linguagem.
+    ficha["apoio"][0]["sobre"] = "A frase em que se diz que o imposto é excessivo " + " ".join(["palavra"] * 25) + "."
+    assert problemas(tmp_path, ficha) == []
+    # A citação não precisa de ter valor nenhum, e pode ser uma lista.
+    ficha["apoio"][0]["citacao"] = ["A receita vai para o orçamento", "geral do Estado."]
+    assert problemas(tmp_path, ficha) == []
+    # Várias entradas, uma delas com excepção e motivo.
+    ficha["apoio"].append(
+        {
+            "sobre": "A frase sobre a taxa da câmara.",
+            "fonte": "Regulamento da câmara",
+            "url": "https://www.cm-exemplo.pt/regulamento",
+            "excepcao": True,
+            "motivo": "O regulamento só está no sítio da câmara.",
+            "citacao": "A taxa é fixada pela câmara.",
+        }
+    )
+    assert problemas(tmp_path, ficha) == []
+
+
+def test_apoio_incompleto_ou_fora_dos_dominios_falha(tmp_path, ficha):
+    ficha["apoio"] = [entrada_de_apoio()]
+    assert problemas(tmp_path, ficha) == []
+    for campo in ("fonte", "sobre", "citacao", "url"):
+        mau = copy.deepcopy(ficha)
+        del mau["apoio"][0][campo]
+        erros = erros_de(tmp_path, mau, f"apoio[0].{campo}")
+        assert erros, (campo, sem_caminho(problemas(tmp_path, mau)))
+    mau = copy.deepcopy(ficha)
+    mau["apoio"][0]["sobre"] = "   "
+    assert erros_de(tmp_path, mau, "apoio[0].sobre")
+    mau = copy.deepcopy(ficha)
+    mau["apoio"][0]["url"] = "https://exemplo.com/x"
+    erros = erros_de(tmp_path, mau, "apoio[0].url")
+    assert erros, sem_caminho(problemas(tmp_path, mau))
+    # Excepção sem motivo.
+    mau = copy.deepcopy(ficha)
+    mau["apoio"][0]["url"] = "https://www.cm-exemplo.pt/x"
+    mau["apoio"][0]["excepcao"] = True
+    assert erros_de(tmp_path, mau, "apoio[0].motivo")
+    # O índice conta: a segunda entrada má não se confunde com a primeira.
+    mau = copy.deepcopy(ficha)
+    mau["apoio"].append(entrada_de_apoio())
+    mau["apoio"][1]["url"] = "https://exemplo.com/x"
+    erros = sem_caminho(problemas(tmp_path, mau))
+    assert any(e.startswith("apoio[1].url") for e in erros), erros
+    assert not any(e.startswith("apoio[0]") for e in erros), erros
