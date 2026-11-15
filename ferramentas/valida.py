@@ -15,7 +15,7 @@ from urllib.parse import urlparse
 CAMPOS = {
     "ficha": [
         "tipo", "id", "nome_oficial", "nome_simples", "o_que_e", "de_onde_vem",
-        "para_que_serve", "quem_recebe", "destino", "momentos", "numeros", "glossario",
+        "para_que_serve", "quem_recebe", "destino", "momentos", "numeros", "apoio", "glossario",
     ],
     "fontes": ["tipo", "id", "numeros", "destino"],
 }
@@ -74,9 +74,19 @@ def formas_do_valor(valor):
 
 
 def citacao_tem_valor(citacao, valor):
+    """`citacao` é um texto ou uma lista de textos; o valor está em pelo menos um."""
+    if isinstance(citacao, list):
+        return any(isinstance(t, str) and citacao_tem_valor(t, valor) for t in citacao)
     for forma in formas_do_valor(valor):
+        # zeros decimais a mais contam (12,50 para 12.5; 13,00 para 13), até 2
+        # casas: com 3 (1.500) o ponto é o das milhares.
+        frac = re.search(r"[.,](\d+)$", forma) if valor != int(valor) else None
+        if frac:
+            zeros = "0{0,%d}" % max(0, 2 - len(frac.group(1)))
+        else:
+            zeros = r"(?:[.,]0{1,2})?"
         padrao = (
-            r"(?<!\d)(?<!\d[.,])" + re.escape(forma)
+            r"(?<!\d)(?<!\d[.,])" + re.escape(forma) + zeros
             + r"(?!\d)(?![.,]\d)(?![ \u00a0]\d{3}(?!\d))"
         )
         if re.search(padrao, citacao):
@@ -183,16 +193,56 @@ def fonte_oficial(obj, caminho, regras, erros, com_excepcao=False):
         erros.append((f"{caminho}.url", f"domínio não oficial: {url}"))
 
 
+def citacao_ok(c, caminho, regras, erros):
+    """Uma citação é um texto ou uma lista não vazia de textos, cada um dentro do tamanho."""
+    if c is None:
+        erros.append((caminho, "falta"))
+        return False
+    if isinstance(c, str):
+        textos = [c]
+    elif isinstance(c, list) and c and all(isinstance(t, str) for t in c):
+        textos = c
+    else:
+        erros.append((caminho, "tem de ser um texto ou uma lista de textos"))
+        return False
+    maximo = regras["max_caracteres_citacao"]
+    ok = True
+    for t in textos:
+        if t.strip() == "":
+            erros.append((caminho, "falta" if len(textos) == 1 else "tem um texto vazio"))
+            ok = False
+        elif len(t) > maximo:
+            erros.append((caminho, f"tem {len(t)} caracteres, o máximo é {maximo}"))
+            ok = False
+    return ok
+
+
 def confere_destino(d, regras, erros):
     if not isinstance(d, dict):
         erros.append(("destino", "tem de ser um objecto"))
         return
     if not isinstance(d.get("tem_destino_proprio"), bool):
         erros.append(("destino.tem_destino_proprio", "tem de ser verdadeiro ou falso"))
-    for c in ("fonte", "citacao"):
-        if not texto_ok(d.get(c)):
-            erros.append((f"destino.{c}", "falta"))
+    if not texto_ok(d.get("fonte")):
+        erros.append(("destino.fonte", "falta"))
+    citacao_ok(d.get("citacao"), "destino.citacao", regras, erros)
     fonte_oficial(d, "destino", regras, erros)
+
+
+def confere_apoio(apoio, regras, erros):
+    if not isinstance(apoio, list):
+        erros.append(("apoio", "tem de ser uma lista"))
+        return
+    for i, e in enumerate(apoio):
+        p = f"apoio[{i}]"
+        if not isinstance(e, dict):
+            erros.append((p, "tem de ser um objecto"))
+            continue
+        for c in ("sobre", "fonte"):
+            if not texto_ok(e.get(c)):
+                erros.append((f"{p}.{c}", "falta"))
+        citacao_ok(e.get("citacao"), f"{p}.citacao", regras, erros)
+        fonte_oficial(e, p, regras, erros, com_excepcao=True)
 
 
 def confere_numero(n, i, ids, regras, erros):
@@ -219,10 +269,9 @@ def confere_numero(n, i, ids, regras, erros):
         c = n.get("consultado")
         if not isinstance(c, str) or not DATA.fullmatch(c) or not data_valida(c):
             erros.append((f"{p}.consultado", "tem de ser uma data AAAA-MM-DD"))
-        if not texto_ok(n.get("citacao")):
-            erros.append((f"{p}.citacao", "falta"))
-        elif valor_ok and not citacao_tem_valor(n["citacao"], v):
-            erros.append((f"{p}.citacao", f"não contém o valor {v}"))
+        if citacao_ok(n.get("citacao"), f"{p}.citacao", regras, erros):
+            if valor_ok and not citacao_tem_valor(n["citacao"], v):
+                erros.append((f"{p}.citacao", f"não contém o valor {v}"))
     elif tipo == "calculado":
         if not texto_ok(n.get("conta")):
             erros.append((f"{p}.conta", "falta"))
@@ -244,9 +293,10 @@ def confere_exemplo(e, p, regras, erros):
     if not isinstance(e, dict):
         erros.append((p, "tem de ser um objecto"))
         return
-    for c in ("texto", "fonte", "citacao"):
+    for c in ("texto", "fonte"):
         if not texto_ok(e.get(c)):
             erros.append((f"{p}.{c}", "falta"))
+    citacao_ok(e.get("citacao"), f"{p}.citacao", regras, erros)
     fonte_oficial(e, p, regras, erros, com_excepcao=True)
 
 
@@ -291,6 +341,8 @@ def confere_destino_e_numeros(ficha, regras, erros):
     if "destino" in ficha:
         confere_destino(ficha["destino"], regras, erros)
     numeros = ficha.get("numeros")
+    if "apoio" in ficha:
+        confere_apoio(ficha["apoio"], regras, erros)
     if "numeros" in ficha:
         if not isinstance(numeros, list) or not numeros:
             erros.append(("numeros", "tem de ter pelo menos um número"))
