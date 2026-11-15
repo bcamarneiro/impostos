@@ -1,0 +1,109 @@
+{
+  "tipo": "ficha",
+  "id": "iuc",
+  "nome_oficial": "Imposto Único de Circulação",
+  "nome_simples": "IUC (o imposto do carro)",
+  "o_que_e": [
+    "É o imposto que paga todos os anos quem tem um carro em seu nome."
+  ],
+  "de_onde_vem": [
+    "Pagas todos os anos, até ao fim do mês da matrícula.",
+    "Nos carros mais recentes, a conta faz-se pelo tamanho do motor e pelo CO2.",
+    "Por exemplo, o primeiro degrau da tabela do tamanho do motor (até 1 250 cm³) é de 31,77 €. O primeiro degrau da tabela do CO2 é de 65,15 €. Estes dois valores são só um exemplo."
+  ],
+  "para_que_serve": [
+    "Uma parte do dinheiro é receita da câmara do município onde vives."
+  ],
+  "quem_recebe": "misto",
+  "destino": {
+    "tem_destino_proprio": true,
+    "fonte": "Código do IUC, artigo 3.º (Titularidade da receita do IUC), Portal das Finanças",
+    "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/Cod_download/Documents/CIUC_08_2025.pdf",
+    "citacao": [
+      "É da titularidade do município de residência do sujeito passivo ou equiparado a receita gerada pelo IUC",
+      "70 % da componente relativa à cilindrada incidente sobre os veículos da categoria A e B"
+    ]
+  },
+  "momentos": ["gasolina"],
+  "numeros": [
+    {
+      "id": "iuc-b-cilindrada-1",
+      "rotulo": "Taxa de IUC da categoria B (ligeiros de passageiros matriculados a partir de julho de 2007) no escalão de cilindrada «Até 1 250» cm³",
+      "valor": 31.77,
+      "unidade": "€",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Lei n.º 82/2023, de 29 de dezembro (Diário da República, 1.ª série, n.º 250), artigo 10.º n.º 1 do Código do IUC",
+      "url": "https://files.diariodarepublica.pt/1s/2023/12/25000/0000200322.pdf",
+      "consultado": "2026-11-14",
+      "citacao": "Até 1 250 . . . . . . . . . . . . . . . . . . 31,77"
+    },
+    {
+      "id": "iuc-b-co2-1",
+      "rotulo": "Taxa de IUC da categoria B (ligeiros de passageiros matriculados a partir de julho de 2007) no escalão de CO2 «Até 120» g/km (NEDC) ou «Até 140» g/km (WLTP)",
+      "valor": 65.15,
+      "unidade": "€",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Lei n.º 82/2023, de 29 de dezembro (Diário da República, 1.ª série, n.º 250), artigo 10.º n.º 1 do Código do IUC",
+      "url": "https://files.diariodarepublica.pt/1s/2023/12/25000/0000200322.pdf",
+      "consultado": "2026-11-14",
+      "citacao": "Até 120 . . . . . . . . . . . . . . . . Até 140 . . . . . . . . . . . . . . . . . 65,15"
+    }
+  ],
+  "glossario": [
+    {
+      "termo": "CO2",
+      "explicacao": "É o gás que o carro deita para o ar quando anda."
+    }
+  ],
+  "apoio": [
+    {
+      "sobre": "É o imposto que paga todos os anos quem tem um carro em seu nome.",
+      "fonte": "Código do IUC, artigo 3.º, n.º 1, Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/iuc/Pages/iuc3.aspx",
+      "citacao": "São sujeitos passivos do imposto as pessoas singulares ou coletivas, de direito público ou privado, em nome das quais se encontre registada a propriedade dos veículos."
+    },
+    {
+      "sobre": "É o imposto que paga todos os anos quem tem um carro em seu nome.",
+      "fonte": "Código do IUC, artigo 4.º, n.os 1 e 2, Portal das Finanças (redação em vigor até 31/12/2026)",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/iuc/ra/Pages/iuc4ra-202608.aspx",
+      "citacao": [
+        "O imposto único de circulação é de periodicidade anual, sendo devido por inteiro em cada ano a que respeita.",
+        "O período de tributação corresponde ao ano que se inicia na data da matrícula ou em cada um dos seus aniversários"
+      ]
+    },
+    {
+      "sobre": "Pagas todos os anos, até ao fim do mês da matrícula.",
+      "fonte": "Código do IUC, artigo 4.º, n.os 1 e 2, Portal das Finanças (redação em vigor até 31/12/2026)",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/iuc/ra/Pages/iuc4ra-202608.aspx",
+      "citacao": [
+        "O imposto único de circulação é de periodicidade anual, sendo devido por inteiro em cada ano a que respeita.",
+        "O período de tributação corresponde ao ano que se inicia na data da matrícula ou em cada um dos seus aniversários"
+      ]
+    },
+    {
+      "sobre": "Pagas todos os anos, até ao fim do mês da matrícula.",
+      "fonte": "Código do IUC, artigo 17.º, n.º 2, Portal das Finanças (redação em vigor até 31/12/2026)",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/iuc/ra/Pages/iuc17ra-202608.aspx",
+      "citacao": "Nos anos subsequentes o imposto deve ser liquidado até ao termo do mês em que se torna exigível, nos termos do n.º 2 do artigo 4.º"
+    },
+    {
+      "sobre": "Nos carros mais recentes, a conta faz-se pelo tamanho do motor e pelo CO2.",
+      "fonte": "Código do IUC, artigo 7.º, n.º 1, alínea b), Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/iuc/Pages/iuc7.aspx",
+      "citacao": "Quanto aos veículos da categoria B, a cilindrada e o nível de emissão de dióxido de carbono (CO2)"
+    },
+    {
+      "sobre": "Uma parte do dinheiro é receita da câmara do município onde vives.",
+      "fonte": "Código do IUC, artigo 3.º (Titularidade da receita do IUC), Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/Cod_download/Documents/CIUC_08_2025.pdf",
+      "citacao": [
+        "É da titularidade do município de residência do sujeito passivo ou equiparado a receita gerada pelo IUC",
+        "70 % da componente relativa à cilindrada incidente sobre os veículos da categoria A e B"
+      ]
+    }
+  ]
+}
