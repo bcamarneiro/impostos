@@ -7,7 +7,6 @@
     "É o imposto que pagas sempre que compras um bem ou um serviço."
   ],
   "de_onde_vem": [
-    "Já vem dentro do preço.",
     "Tu pagas à loja, ao restaurante ou à empresa da luz.",
     "Eles entregam-no ao Estado."
   ],
@@ -21,7 +20,7 @@
     "tem_destino_proprio": false,
     "fonte": "Lei n.º 151/2015, Lei de Enquadramento Orçamental, art. 16.º (não consignação)",
     "url": "http://www.dgo.gov.pt/legislacao/Documents/Lei_151-2015_LEO.pdf",
-    "citacao": "Não pode afetar -se o produto de quaisquer receitas à cobertura de determinadas despesas."
+    "citacao": "Não pode afetar-se o produto de quaisquer receitas à cobertura de determinadas despesas."
   },
   "momentos": ["almoco", "supermercado", "luz"],
   "numeros": [
@@ -83,5 +82,19 @@
       }
     }
   ],
-  "glossario": []
+  "glossario": [],
+  "apoio": [
+    {
+      "sobre": "Eles entregam-no ao Estado.",
+      "fonte": "Código do IVA, art. 27.º, n.º 1 (pagamento do imposto apurado pelo sujeito passivo)",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/iva27.aspx",
+      "citacao": "os sujeitos passivos são obrigados a entregar o montante do imposto exigível, apurado nos termos dos artigos 19.º a 26.º e 78.º, nos locais de cobrança legalmente autorizados"
+    },
+    {
+      "sobre": "Tu pagas à loja, ao restaurante ou à empresa da luz.",
+      "fonte": "Código do IVA, art. 36.º, n.º 1 (texto do Portal das Finanças, PDF)",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/Cod_download/Documents/CIVA.pdf",
+      "citacao": "A importância do imposto liquidado deve ser adicionada ao valor da factura ou documento equivalente, para efeitos da sua exigência aos adquirentes das mercadorias ou aos utilizadores dos serviços."
+    }
+  ]
 }
