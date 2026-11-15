@@ -17,7 +17,11 @@ CAMPOS = {
         "tipo", "id", "nome_oficial", "nome_simples", "o_que_e", "de_onde_vem",
         "para_que_serve", "quem_recebe", "destino", "momentos", "numeros", "apoio", "glossario",
     ],
-    "fontes": ["tipo", "id", "numeros", "destino"],
+    "fontes": ["tipo", "id", "numeros"],
+    "dia": ["tipo", "id", "titulo", "texto", "momentos"],
+    "escada": ["tipo", "id", "titulo", "texto", "numeros", "casos"],
+    "despesa": ["tipo", "id", "titulo", "texto", "numeros"],
+    "pagina": ["tipo", "id", "titulo", "texto"],
 }
 QUEM_RECEBE = ("estado", "seguranca_social", "camara", "misto")
 AMBITOS = ("continente", "nacional")
@@ -245,8 +249,8 @@ def confere_apoio(apoio, regras, erros):
         fonte_oficial(e, p, regras, erros, com_excepcao=True)
 
 
-def confere_numero(n, i, ids, regras, erros):
-    p = f"numeros[{i}]"
+def confere_numero(n, p, ids, regras, erros):
+    """`p` é o caminho do número no ficheiro (`numeros[0]`, `casos[1].degraus[2]`)."""
     if not isinstance(n, dict):
         erros.append((p, "tem de ser um objecto"))
         return
@@ -328,28 +332,196 @@ def confere_ficha(ficha, caminho, regras, erros):
     confere_destino_e_numeros(ficha, regras, erros)
 
 
-def confere_fontes(ficha, caminho, regras, erros):
-    for campo in CAMPOS["fontes"]:
+def confere_base(ficha, caminho, tipo, erros):
+    """Campos obrigatórios do tipo e `id` igual ao nome do ficheiro; `titulo` é um rótulo."""
+    for campo in CAMPOS[tipo]:
         if campo not in ficha:
             erros.append((campo, "falta"))
     if "id" in ficha and ficha["id"] != caminho.stem:
         erros.append(("id", f"tem de ser o nome do ficheiro ({caminho.stem})"))
+    if "titulo" in ficha and not texto_ok(ficha["titulo"]):
+        erros.append(("titulo", "tem de ser um texto"))
+
+
+def confere_fontes(ficha, caminho, regras, erros):
+    confere_base(ficha, caminho, "fontes", erros)
     confere_destino_e_numeros(ficha, regras, erros)
 
 
 def confere_destino_e_numeros(ficha, regras, erros):
     if "destino" in ficha:
         confere_destino(ficha["destino"], regras, erros)
-    numeros = ficha.get("numeros")
+    confere_apoio_e_numeros(ficha, regras, erros)
+
+
+def confere_apoio_e_numeros(ficha, regras, erros, ids_extra=()):
+    """`apoio` (se existe) e `numeros`; `ids_extra` são outros ids que as parcelas podem usar."""
     if "apoio" in ficha:
         confere_apoio(ficha["apoio"], regras, erros)
     if "numeros" in ficha:
+        numeros = ficha["numeros"]
         if not isinstance(numeros, list) or not numeros:
             erros.append(("numeros", "tem de ter pelo menos um número"))
         else:
-            ids = {n.get("id") for n in numeros if isinstance(n, dict)}
+            ids = {n.get("id") for n in numeros if isinstance(n, dict)} | set(ids_extra)
             for i, n in enumerate(numeros):
-                confere_numero(n, i, ids, regras, erros)
+                confere_numero(n, f"numeros[{i}]", ids, regras, erros)
+
+
+def confere_despesa(ficha, caminho, regras, erros):
+    confere_base(ficha, caminho, "despesa", erros)
+    confere_apoio_e_numeros(ficha, regras, erros)
+
+
+def confere_pagina(ficha, caminho, regras, erros):
+    confere_base(ficha, caminho, "pagina", erros)
+    if "apoio" in ficha:
+        confere_apoio(ficha["apoio"], regras, erros)
+
+
+def ids_de_numeros(numeros):
+    """Os ids dos números de uma lista (ignora o que não é objecto com id em texto)."""
+    if not isinstance(numeros, list):
+        return set()
+    return {n["id"] for n in numeros if isinstance(n, dict) and texto_ok(n.get("id"))}
+
+
+def confere_escada(ficha, caminho, regras, erros):
+    confere_base(ficha, caminho, "escada", erros)
+    casos = ficha.get("casos")
+    degraus_todos = set()
+    if isinstance(casos, list):
+        for c in casos:
+            if isinstance(c, dict):
+                degraus_todos |= ids_de_numeros(c.get("degraus"))
+    ids_numeros = ids_de_numeros(ficha.get("numeros"))
+    confere_apoio_e_numeros(ficha, regras, erros, ids_extra=degraus_todos)
+    if "casos" not in ficha:
+        return
+    if not isinstance(casos, list) or not casos:
+        erros.append(("casos", "tem de ter pelo menos um caso"))
+        return
+    vistos = {}
+    if isinstance(ficha.get("numeros"), list):
+        for i, n in enumerate(ficha["numeros"]):
+            if isinstance(n, dict) and texto_ok(n.get("id")):
+                if n["id"] in vistos:
+                    erros.append((f"numeros[{i}].id", f"id repetido neste ficheiro: {n['id']}"))
+                vistos[n["id"]] = True
+    ids_todos = ids_numeros | degraus_todos
+    for k, c in enumerate(casos):
+        confere_caso(c, f"casos[{k}]", vistos, ids_numeros, ids_todos, regras, erros)
+
+
+def id_unico(obj, p, vistos, erros):
+    """`id` não vazio e que ainda não apareceu em `vistos`."""
+    i = obj.get("id")
+    if not texto_ok(i):
+        erros.append((f"{p}.id", "falta"))
+    elif i in vistos:
+        erros.append((f"{p}.id", f"id repetido neste ficheiro: {i}"))
+    else:
+        vistos[i] = True
+
+
+def confere_caso(c, p, vistos, ids_numeros, ids_todos, regras, erros):
+    if not isinstance(c, dict):
+        erros.append((p, "tem de ser um objecto"))
+        return
+    id_unico(c, p, vistos, erros)
+    if not texto_ok(c.get("rotulo")):
+        erros.append((f"{p}.rotulo", "falta"))
+    if not texto_ok(c.get("salario")):
+        erros.append((f"{p}.salario", "falta"))
+    elif c["salario"] not in ids_numeros:
+        erros.append((f"{p}.salario", f"id que não está nos numeros: {c['salario']}"))
+    degraus = c.get("degraus")
+    if not isinstance(degraus, list) or not degraus:
+        erros.append((f"{p}.degraus", "tem de ter pelo menos um degrau"))
+        return
+    for i, d in enumerate(degraus):
+        if isinstance(d, dict):
+            id_unico(d, f"{p}.degraus[{i}]", vistos, erros)
+        confere_numero(d, f"{p}.degraus[{i}]", ids_todos, regras, erros)
+
+
+def carrega_ficha(caminho_dia, id_):
+    """Abre `impostos/<id>.json` ao lado do dia. Devolve (ficha, None) ou (None, motivo)."""
+    if not texto_ok(id_) or "/" in id_ or "\\" in id_ or id_.startswith("."):
+        return None, "id inválido"
+    f = caminho_dia.parent / "impostos" / f"{id_}.json"
+    try:
+        ficha = json.loads(f.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None, f"não há ficheiro impostos/{id_}.json que se leia"
+    if not isinstance(ficha, dict):
+        return None, f"impostos/{id_}.json não é um objecto JSON"
+    return ficha, None
+
+
+def confere_dia(ficha, caminho, regras, erros):
+    confere_base(ficha, caminho, "dia", erros)
+    if "apoio" in ficha:
+        confere_apoio(ficha["apoio"], regras, erros)
+    momentos = ficha.get("momentos")
+    if "momentos" not in ficha:
+        return
+    if not isinstance(momentos, list) or not momentos:
+        erros.append(("momentos", "tem de ter pelo menos um momento"))
+        return
+    vistos = {}
+    for k, m in enumerate(momentos):
+        confere_momento(m, f"momentos[{k}]", caminho, vistos, erros)
+
+
+def confere_momento(m, p, caminho, vistos, erros):
+    if not isinstance(m, dict):
+        erros.append((p, "tem de ser um objecto"))
+        return
+    id_unico(m, p, vistos, erros)
+    if not texto_ok(m.get("quando")):
+        erros.append((f"{p}.quando", "falta"))
+    if "texto" not in m:
+        erros.append((f"{p}.texto", "falta"))
+    impostos = m.get("impostos")
+    fichas = {}
+    if not isinstance(impostos, list) or not impostos:
+        erros.append((f"{p}.impostos", "tem de ter pelo menos um id de imposto"))
+        impostos = []
+    for x in impostos:
+        f, motivo = carrega_ficha(caminho, x)
+        if f is None:
+            erros.append((f"{p}.impostos", f"{x}: {motivo}"))
+        else:
+            fichas[x] = f
+    if "exemplo" in m:
+        confere_exemplo_do_dia(m["exemplo"], f"{p}.exemplo", impostos, fichas, erros)
+
+
+def confere_exemplo_do_dia(e, p, impostos, fichas, erros):
+    if not isinstance(e, dict):
+        erros.append((p, "tem de ser um objecto"))
+        return
+    ficha = e.get("ficha")
+    if not texto_ok(ficha):
+        erros.append((f"{p}.ficha", "falta"))
+        return
+    if ficha not in impostos:
+        erros.append((f"{p}.ficha", f"não é um dos impostos do momento: {ficha}"))
+        return
+    numero = e.get("numero")
+    if not texto_ok(numero):
+        erros.append((f"{p}.numero", "falta"))
+    elif ficha in fichas and numero not in ids_de_numeros(fichas[ficha].get("numeros")):
+        erros.append((f"{p}.numero", f"id que não está nos numeros da ficha {ficha}: {numero}"))
+
+
+DESPACHO = {
+    "dia": confere_dia,
+    "escada": confere_escada,
+    "despesa": confere_despesa,
+    "pagina": confere_pagina,
+}
 
 
 def valida(caminho, regras):
@@ -367,6 +539,8 @@ def valida(caminho, regras):
         confere_ficha(ficha, caminho, regras, erros)
     elif tipo == "fontes":
         confere_fontes(ficha, caminho, regras, erros)
+    elif tipo in DESPACHO:
+        DESPACHO[tipo](ficha, caminho, regras, erros)
     else:
         erros.append(("tipo", "falta ou desconhecido (" + ", ".join(CAMPOS) + ")"))
     percorre(ficha, "", regras, termos_do_glossario(ficha), erros)
