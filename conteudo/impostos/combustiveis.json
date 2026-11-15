@@ -9,7 +9,7 @@
   "de_onde_vem": [
     "Já vem dentro do preço.",
     "A taxa muda por portaria, quase de semana a semana.",
-    "Quem entrega o imposto é o depositário autorizado, o destinatário registado ou o destinatário certificado."
+    "Entregam o imposto as pessoas e empresas que a autoridade aduaneira autoriza ou regista para guardar ou receber combustível."
   ],
   "para_que_serve": [
     "Quem recebe é o Estado.",
@@ -93,12 +93,15 @@
       ]
     },
     {
-      "sobre": "Quem entrega o imposto é o depositário autorizado, o destinatário registado ou o destinatário certificado.",
+      "sobre": "Entregam o imposto as pessoas e empresas que a autoridade aduaneira autoriza ou regista para guardar ou receber combustível.",
       "fonte": "Código dos Impostos Especiais de Consumo, art. 4.º, n.º 1 (sujeitos passivos), PDF consolidado do Portal das Finanças",
       "url": "https://info-aduaneiro.portaldasfinancas.gov.pt/pt/legislacao_aduaneira/codigos_aduaneiros/Documents/CIEC.pdf",
       "citacao": [
         "São sujeitos passivos de impostos especiais de consumo",
-        "O depositário autorizado, o destinatário registado e o destinatário certificado"
+        "O depositário autorizado, o destinatário registado e o destinatário certificado",
+        "a pessoa singular ou coletiva autorizada pela autoridade aduaneira, no exercício da sua atividade, a produzir, transformar, deter, armazenar, receber e expedir",
+        "a pessoa singular ou coletiva autorizada pela autoridade aduaneira, no exercício da sua profissão e nas condições estabelecidas no presente Código, a receber",
+        "a pessoa singular ou coletiva registada junto da autoridade aduaneira a fim de receber, no exercício da sua atividade, produtos sujeitos a impostos especiais de consumo"
       ]
     }
   ]
