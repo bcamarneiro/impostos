@@ -1,0 +1,142 @@
+{
+  "tipo": "ficha",
+  "id": "imi",
+  "nome_oficial": "Imposto Municipal sobre Imóveis",
+  "nome_simples": "IMI",
+  "o_que_e": [
+    "É o imposto de quem é dono de uma casa ou de um terreno."
+  ],
+  "de_onde_vem": [
+    "Quem é dono da casa ou do terreno em 31 de dezembro paga o IMI desse ano.",
+    "O imposto calcula-se sobre o valor patrimonial tributário. Todos os anos, as Finanças fazem essa conta.",
+    "Pagas em maio ou em prestações, conforme o valor do imposto. Duas prestações são em maio e novembro. Três são em maio, agosto e novembro.",
+    "Cada município escolhe a taxa dos prédios urbanos, dentro de um intervalo fixado na lei."
+  ],
+  "para_que_serve": [
+    "É receita da câmara do município onde a casa fica."
+  ],
+  "quem_recebe": "camara",
+  "destino": {
+    "tem_destino_proprio": true,
+    "fonte": "Código do IMI, artigo 1.º, n.º 1, Portal das Finanças",
+    "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi1.aspx",
+    "citacao": "constituindo receita dos municípios onde os mesmos se localizam."
+  },
+  "momentos": ["casa"],
+  "numeros": [
+    {
+      "id": "imi-urbanos-min",
+      "rotulo": "Taxa mínima de IMI que a câmara pode fixar para os prédios urbanos",
+      "valor": 0.3,
+      "unidade": "%",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Código do IMI, artigo 112.º, n.º 1, alínea c), Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi112.aspx",
+      "consultado": "2026-11-14",
+      "citacao": "Prédios urbanos - de 0,3 % a 0,45 %."
+    },
+    {
+      "id": "imi-urbanos-max",
+      "rotulo": "Taxa máxima de IMI que a câmara pode fixar para os prédios urbanos",
+      "valor": 0.45,
+      "unidade": "%",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Código do IMI, artigo 112.º, n.º 1, alínea c), Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi112.aspx",
+      "consultado": "2026-11-14",
+      "citacao": "Prédios urbanos - de 0,3 % a 0,45 %."
+    },
+    {
+      "id": "imi-rusticos",
+      "rotulo": "Taxa de IMI dos prédios rústicos",
+      "valor": 0.8,
+      "unidade": "%",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Código do IMI, artigo 112.º, n.º 1, alínea a), Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi112.aspx",
+      "consultado": "2026-11-14",
+      "citacao": "Prédios rústicos: 0,8%;"
+    }
+  ],
+  "glossario": [
+    {
+      "termo": "valor patrimonial tributário",
+      "explicacao": "É o valor da casa ou do terreno que serve de base para calcular o IMI."
+    }
+  ],
+  "apoio": [
+    {
+      "sobre": "É o imposto de quem é dono de uma casa ou de um terreno.",
+      "fonte": "Código do IMI, artigo 8.º, n.º 1, Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi8.aspx",
+      "citacao": "O imposto é devido pelo proprietário do prédio em 31 de Dezembro do ano a que o mesmo respeitar."
+    },
+    {
+      "sobre": "É o imposto de quem é dono de uma casa ou de um terreno.",
+      "fonte": "Código do IMI, artigo 1.º, n.º 1, Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi1.aspx",
+      "citacao": "incide sobre o valor patrimonial tributário dos prédios rústicos e urbanos situados no território português"
+    },
+    {
+      "sobre": "Quem é dono da casa ou do terreno em 31 de dezembro paga o IMI desse ano.",
+      "fonte": "Código do IMI, artigo 8.º, n.º 1, Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi8.aspx",
+      "citacao": "O imposto é devido pelo proprietário do prédio em 31 de Dezembro do ano a que o mesmo respeitar."
+    },
+    {
+      "sobre": "O imposto calcula-se sobre o valor patrimonial tributário.",
+      "fonte": "Código do IMI, artigo 1.º, n.º 1, Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi1.aspx",
+      "citacao": "incide sobre o valor patrimonial tributário dos prédios rústicos e urbanos situados no território português"
+    },
+    {
+      "sobre": "Todos os anos, as Finanças fazem essa conta.",
+      "fonte": "Código do IMI, artigo 113.º, n.º 1, Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi113.aspx",
+      "citacao": "O imposto é liquidado anualmente, em relação a cada município, pelos serviços centrais da Direcção-Geral dos Impostos, com base nos valores patrimoniais tributários dos prédios"
+    },
+    {
+      "sobre": "Pagas em maio ou em prestações, conforme o valor do imposto.",
+      "fonte": "Código do IMI, artigo 120.º, n.º 1, Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi120.aspx",
+      "citacao": [
+        "Em uma prestação, no mês de maio, quando o seu montante seja",
+        "Em duas prestações, nos meses de maio e novembro, quando o seu montante seja",
+        "Em três prestações, nos meses de maio, agosto e novembro, quando o seu montante seja"
+      ]
+    },
+    {
+      "sobre": "Duas prestações são em maio e novembro.",
+      "fonte": "Código do IMI, artigo 120.º, n.º 1, alínea b), Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi120.aspx",
+      "citacao": "Em duas prestações, nos meses de maio e novembro, quando o seu montante seja"
+    },
+    {
+      "sobre": "Três são em maio, agosto e novembro.",
+      "fonte": "Código do IMI, artigo 120.º, n.º 1, alínea c), Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi120.aspx",
+      "citacao": "Em três prestações, nos meses de maio, agosto e novembro, quando o seu montante seja"
+    },
+    {
+      "sobre": "Cada município escolhe a taxa dos prédios urbanos, dentro de um intervalo fixado na lei.",
+      "fonte": "Código do IMI, artigo 112.º, n.os 1 e 5, Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi112.aspx",
+      "citacao": [
+        "fixam a taxa a aplicar em cada ano, dentro dos intervalos previstos na alínea c) do n.º 1",
+        "Prédios urbanos - de 0,3 % a 0,45 %."
+      ]
+    },
+    {
+      "sobre": "É receita da câmara do município onde a casa fica.",
+      "fonte": "Código do IMI, artigo 1.º, n.º 1, Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi1.aspx",
+      "citacao": "constituindo receita dos municípios onde os mesmos se localizam."
+    }
+  ]
+}
