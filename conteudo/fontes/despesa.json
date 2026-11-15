@@ -1,0 +1,170 @@
+{
+  "tipo": "fontes",
+  "id": "despesa",
+  "numeros": [
+    {
+      "id": "despesa-servicos-gerais",
+      "rotulo": "Despesa executada em Serviços gerais das Administrações Públicas, de janeiro a agosto de 2026",
+      "valor": 22288200000,
+      "unidade": "euros",
+      "ano": 2026,
+      "ambito": "nacional",
+      "tipo": "oficial",
+      "fonte": "Portal Mais Transparência, Execução do Orçamento do Estado 2026: Valores da execução da despesa por função (acumulado até agosto, atualização 31.08.2026)",
+      "url": "https://transparencia.gov.pt/pt/orcamento-do-estado/execucao/despesa-receita-execucao/2026/",
+      "consultado": "2026-11-15",
+      "citacao": "Serviços gerais das Administrações Públicas Valor executado 22288200000 € 22 288 200 000,00 €"
+    },
+    {
+      "id": "despesa-saude",
+      "rotulo": "Despesa executada em Saúde, de janeiro a agosto de 2026",
+      "valor": 12416100000,
+      "unidade": "euros",
+      "ano": 2026,
+      "ambito": "nacional",
+      "tipo": "oficial",
+      "fonte": "Portal Mais Transparência, Execução do Orçamento do Estado 2026: Valores da execução da despesa por função (acumulado até agosto, atualização 31.08.2026)",
+      "url": "https://transparencia.gov.pt/pt/orcamento-do-estado/execucao/despesa-receita-execucao/2026/",
+      "consultado": "2026-11-15",
+      "citacao": "Saúde Valor executado 12416100000 € 12 416 100 000,00 €"
+    },
+    {
+      "id": "despesa-protecao-social",
+      "rotulo": "Despesa executada em Proteção social, de janeiro a agosto de 2026",
+      "valor": 8954500000,
+      "unidade": "euros",
+      "ano": 2026,
+      "ambito": "nacional",
+      "tipo": "oficial",
+      "fonte": "Portal Mais Transparência, Execução do Orçamento do Estado 2026: Valores da execução da despesa por função (acumulado até agosto, atualização 31.08.2026)",
+      "url": "https://transparencia.gov.pt/pt/orcamento-do-estado/execucao/despesa-receita-execucao/2026/",
+      "consultado": "2026-11-15",
+      "citacao": "Proteção social Valor executado 8954500000 € 8 954 500 000,00 €"
+    },
+    {
+      "id": "despesa-educacao",
+      "rotulo": "Despesa executada em Educação, de janeiro a agosto de 2026",
+      "valor": 7447600000,
+      "unidade": "euros",
+      "ano": 2026,
+      "ambito": "nacional",
+      "tipo": "oficial",
+      "fonte": "Portal Mais Transparência, Execução do Orçamento do Estado 2026: Valores da execução da despesa por função (acumulado até agosto, atualização 31.08.2026)",
+      "url": "https://transparencia.gov.pt/pt/orcamento-do-estado/execucao/despesa-receita-execucao/2026/",
+      "consultado": "2026-11-15",
+      "citacao": "Educação Valor executado 7447600000 € 7 447 600 000,00 €"
+    },
+    {
+      "id": "despesa-assuntos-economicos",
+      "rotulo": "Despesa executada em Assuntos económicos, de janeiro a agosto de 2026",
+      "valor": 5846300000,
+      "unidade": "euros",
+      "ano": 2026,
+      "ambito": "nacional",
+      "tipo": "oficial",
+      "fonte": "Portal Mais Transparência, Execução do Orçamento do Estado 2026: Valores da execução da despesa por função (acumulado até agosto, atualização 31.08.2026)",
+      "url": "https://transparencia.gov.pt/pt/orcamento-do-estado/execucao/despesa-receita-execucao/2026/",
+      "consultado": "2026-11-15",
+      "citacao": "Assuntos económicos Valor executado 5846300000 € 5 846 300 000,00 €"
+    },
+    {
+      "id": "despesa-seguranca",
+      "rotulo": "Despesa executada em Segurança e ordem pública, de janeiro a agosto de 2026",
+      "valor": 3216300000,
+      "unidade": "euros",
+      "ano": 2026,
+      "ambito": "nacional",
+      "tipo": "oficial",
+      "fonte": "Portal Mais Transparência, Execução do Orçamento do Estado 2026: Valores da execução da despesa por função (acumulado até agosto, atualização 31.08.2026)",
+      "url": "https://transparencia.gov.pt/pt/orcamento-do-estado/execucao/despesa-receita-execucao/2026/",
+      "consultado": "2026-11-15",
+      "citacao": "Segurança e ordem pública Valor executado 3216300000 € 3 216 300 000,00 €"
+    },
+    {
+      "id": "despesa-defesa",
+      "rotulo": "Despesa executada em Defesa, de janeiro a agosto de 2026",
+      "valor": 1422300000,
+      "unidade": "euros",
+      "ano": 2026,
+      "ambito": "nacional",
+      "tipo": "oficial",
+      "fonte": "Portal Mais Transparência, Execução do Orçamento do Estado 2026: Valores da execução da despesa por função (acumulado até agosto, atualização 31.08.2026)",
+      "url": "https://transparencia.gov.pt/pt/orcamento-do-estado/execucao/despesa-receita-execucao/2026/",
+      "consultado": "2026-11-15",
+      "citacao": "Defesa Valor executado 1422300000 € 1 422 300 000,00 €"
+    },
+    {
+      "id": "despesa-ambiente",
+      "rotulo": "Despesa executada em Proteção do ambiente, de janeiro a agosto de 2026",
+      "valor": 966900000,
+      "unidade": "euros",
+      "ano": 2026,
+      "ambito": "nacional",
+      "tipo": "oficial",
+      "fonte": "Portal Mais Transparência, Execução do Orçamento do Estado 2026: Valores da execução da despesa por função (acumulado até agosto, atualização 31.08.2026)",
+      "url": "https://transparencia.gov.pt/pt/orcamento-do-estado/execucao/despesa-receita-execucao/2026/",
+      "consultado": "2026-11-15",
+      "citacao": "Proteção do ambiente Valor executado 966900000 € 966 900 000,00 €"
+    },
+    {
+      "id": "despesa-habitacao",
+      "rotulo": "Despesa executada em Habitação e infraestruturas coletivas, de janeiro a agosto de 2026",
+      "valor": 874900000,
+      "unidade": "euros",
+      "ano": 2026,
+      "ambito": "nacional",
+      "tipo": "oficial",
+      "fonte": "Portal Mais Transparência, Execução do Orçamento do Estado 2026: Valores da execução da despesa por função (acumulado até agosto, atualização 31.08.2026)",
+      "url": "https://transparencia.gov.pt/pt/orcamento-do-estado/execucao/despesa-receita-execucao/2026/",
+      "consultado": "2026-11-15",
+      "citacao": "Habitação e infraestruturas coletivas Valor executado 874900000 € 874 900 000,00 €"
+    },
+    {
+      "id": "despesa-cultura-desporto",
+      "rotulo": "Despesa executada em Desporto, recreação, cultura e religião, de janeiro a agosto de 2026",
+      "valor": 542200000,
+      "unidade": "euros",
+      "ano": 2026,
+      "ambito": "nacional",
+      "tipo": "oficial",
+      "fonte": "Portal Mais Transparência, Execução do Orçamento do Estado 2026: Valores da execução da despesa por função (acumulado até agosto, atualização 31.08.2026)",
+      "url": "https://transparencia.gov.pt/pt/orcamento-do-estado/execucao/despesa-receita-execucao/2026/",
+      "consultado": "2026-11-15",
+      "citacao": "Desporto, recreação, cultura e religião Valor executado 542200000 € 542 200 000,00 €"
+    },
+    {
+      "id": "despesa-juros",
+      "rotulo": "Despesa executada em Juros e outros encargos com créditos, de janeiro a agosto de 2026 (classificação por natureza, não por função)",
+      "valor": 5070600000,
+      "unidade": "euros",
+      "ano": 2026,
+      "ambito": "nacional",
+      "tipo": "oficial",
+      "fonte": "Portal Mais Transparência, Execução do Orçamento do Estado 2026: Valores de despesa executados até ao momento (acumulado até agosto, atualização 31.08.2026)",
+      "url": "https://transparencia.gov.pt/pt/orcamento-do-estado/execucao/despesa-receita-execucao/2026/",
+      "consultado": "2026-11-15",
+      "citacao": "Juros e outros encargos com créditos Valor executado 5070600000 € 5 070 600 000,00 €"
+    },
+    {
+      "id": "despesa-total",
+      "rotulo": "Despesa total executada pela Administração Central e pela Segurança Social, de janeiro a agosto de 2026 (soma das funções)",
+      "valor": 64038600000,
+      "unidade": "euros",
+      "ano": 2026,
+      "ambito": "nacional",
+      "tipo": "oficial",
+      "fonte": "Portal Mais Transparência, Execução do Orçamento do Estado 2026: Valores da execução da despesa por função (acumulado até agosto, atualização 31.08.2026)",
+      "url": "https://transparencia.gov.pt/pt/orcamento-do-estado/execucao/despesa-receita-execucao/2026/",
+      "consultado": "2026-11-15",
+      "citacao": "Total\u2002Valor executado 64038600000 € 64 038 600 000,00 €"
+    }
+  ],
+  "apoio": [
+    {
+      "sobre": "Repartir a despesa por funções é uma convenção.",
+      "fonte": "Portal Mais Transparência, Execução do Orçamento do Estado 2026: Caraterização funcional da despesa",
+      "url": "https://transparencia.gov.pt/pt/orcamento-do-estado/execucao/despesa-receita-execucao/2026/",
+      "citacao": "A caraterização funcional da despesa é uma das várias tipificações possíveis quando falamos de leitura da previsão da despesa do Orçamento do Estado."
+    }
+  ]
+}
