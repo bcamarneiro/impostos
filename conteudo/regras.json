@@ -33,7 +33,10 @@
     ["carga fiscal"],
     ["base tributável"],
     ["valor patrimonial tributário", "VPT"],
-    ["ISP"]
+    ["ISP"],
+    ["depositário autorizado", "depositários autorizados"],
+    ["destinatário registado", "destinatários registados"],
+    ["destinatário certificado", "destinatários certificados"]
   ],
   "opiniao": [
     "roubo", "roubos", "roubar", "roubam",
