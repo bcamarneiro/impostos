@@ -335,13 +335,13 @@ def test_ficheiro_de_fontes_passa(tmp_path):
     assert any(e.startswith("destino.url") for e in sem_caminho(problemas(tmp_path, fontes)))
 
 
-def test_ficheiro_de_fontes_sem_destino_falha(tmp_path):
+def test_ficheiro_de_fontes_sem_destino_passa_e_sem_numeros_falha(tmp_path):
     assert problemas(tmp_path, ficheiro_de_fontes()) == []
+    # O `destino` é opcional (a escada e a despesa não o têm): sem ele, passa.
     fontes = ficheiro_de_fontes()
     del fontes["destino"]
-    erros = sem_caminho(problemas(tmp_path, fontes))
-    assert any(e.startswith("destino") for e in erros), erros
-    # E também falta `numeros`.
+    assert problemas(tmp_path, fontes) == []
+    # E falta `numeros`: esse continua a ser obrigatório.
     fontes = ficheiro_de_fontes()
     del fontes["numeros"]
     erros = sem_caminho(problemas(tmp_path, fontes))
@@ -516,3 +516,322 @@ def test_apoio_incompleto_ou_fora_dos_dominios_falha(tmp_path, ficha):
     erros = sem_caminho(problemas(tmp_path, mau))
     assert any(e.startswith("apoio[1].url") for e in erros), erros
     assert not any(e.startswith("apoio[0]") for e in erros), erros
+
+
+# ---------- os tipos dia, escada, despesa e página ----------
+
+def oficial(id_, valor, unidade="%"):
+    """Um número oficial bom (parte do da ficha boa)."""
+    n = copy.deepcopy(BOA["numeros"][0])
+    n.update(id=id_, rotulo=f"Número {id_}", valor=valor, unidade=unidade,
+             citacao=f"O valor é de {valor} {unidade}.")
+    return n
+
+
+def calculado(id_, valor, parcelas):
+    return {
+        "id": id_, "rotulo": f"Conta {id_}", "valor": valor, "unidade": "euros", "ano": 2026,
+        "ambito": "continente", "tipo": "calculado", "conta": "Uma conta de exemplo.",
+        "parcelas": parcelas,
+    }
+
+
+def dia_bom():
+    return {
+        "tipo": "dia",
+        "id": "dia",
+        "titulo": "Um dia cheio de impostos",
+        "texto": ["Acordas, almoças e voltas para casa."],
+        "momentos": [
+            {
+                "id": "almoco",
+                "quando": "À hora do almoço",
+                "texto": ["Pagas o almoço e levas imposto."],
+                "impostos": ["imposto-de-exemplo"],
+                "exemplo": {"ficha": "imposto-de-exemplo", "numero": "exemplo-taxa"},
+            },
+            {
+                "id": "jantar",
+                "quando": "À noite",
+                "texto": ["Jantas fora."],
+                "impostos": ["outro-imposto"],
+            },
+        ],
+    }
+
+
+def erros_do_dia(pasta, dia, nome="dia.json"):
+    """Escreve duas fichas boas em `impostos/` e o dia ao lado delas; devolve os problemas
+    do dia sem o caminho. O validador resolve os `impostos` pela pasta ao lado do ficheiro."""
+    (pasta / "impostos").mkdir(exist_ok=True)
+    for id_, numero in (("imposto-de-exemplo", "exemplo-taxa"), ("outro-imposto", "outro-taxa")):
+        f = copy.deepcopy(BOA)
+        f["id"] = id_
+        f["numeros"][0]["id"] = numero
+        (pasta / "impostos" / f"{id_}.json").write_text(json.dumps(f, ensure_ascii=False), encoding="utf-8")
+    return sem_caminho(problemas(pasta, dia, nome), nome)
+
+
+def test_dia_bom_passa(tmp_path):
+    assert erros_do_dia(tmp_path, dia_bom()) == []
+    # O `exemplo` é opcional; `titulo` e `quando` são rótulos: não têm limite de frase.
+    dia = dia_bom()
+    del dia["momentos"][0]["exemplo"]
+    dia["titulo"] = frase(30)
+    dia["momentos"][0]["quando"] = frase(30)
+    assert erros_do_dia(tmp_path, dia) == []
+
+
+def test_dia_imposto_sem_ficheiro_falha(tmp_path):
+    dia = dia_bom()
+    dia["momentos"][1]["impostos"] = ["outro-imposto", "imposto-que-nao-existe"]
+    erros = erros_do_dia(tmp_path, dia)
+    assert any(e.startswith("momentos[1].impostos") for e in erros), erros
+    assert not any(e.startswith("momentos[0]") for e in erros), erros
+
+
+def test_dia_exemplo_com_numero_que_nao_esta_na_ficha_falha(tmp_path):
+    dia = dia_bom()
+    dia["momentos"][0]["exemplo"]["numero"] = "numero-que-nao-existe"
+    erros = erros_do_dia(tmp_path, dia)
+    assert any(e.startswith("momentos[0].exemplo.numero") for e in erros), erros
+    # Um número de OUTRA ficha também não serve: tem de ser da ficha do exemplo.
+    dia = dia_bom()
+    dia["momentos"][0]["exemplo"]["numero"] = "outro-taxa"
+    erros = erros_do_dia(tmp_path, dia)
+    assert any(e.startswith("momentos[0].exemplo.numero") for e in erros), erros
+
+
+def test_dia_exemplo_com_ficha_que_nao_e_do_momento_falha(tmp_path):
+    # `outro-imposto` existe em `impostos/`, mas não é um dos impostos do momento 0.
+    dia = dia_bom()
+    dia["momentos"][0]["exemplo"] = {"ficha": "outro-imposto", "numero": "outro-taxa"}
+    erros = erros_do_dia(tmp_path, dia)
+    assert any(e.startswith("momentos[0].exemplo.ficha") for e in erros), erros
+    assert not any(e.startswith("momentos[1]") for e in erros), erros
+
+
+def test_dia_texto_do_momento_segue_as_regras_de_linguagem(tmp_path):
+    assert erros_do_dia(tmp_path, dia_bom()) == []
+    dia = dia_bom()
+    dia["momentos"][1]["texto"] = [frase(20)]
+    assert erros_do_dia(tmp_path, dia) == []
+    dia["momentos"][1]["texto"] = [frase(21)]
+    erros = erros_do_dia(tmp_path, dia)
+    assert any(e.startswith("momentos[1].texto") and "21 palavras" in e for e in erros), erros
+    dia = dia_bom()
+    dia["momentos"][0]["texto"] = ["É um imposto excessivo sobre o almoço."]
+    erros = erros_do_dia(tmp_path, dia)
+    assert any(e.startswith("momentos[0].texto") and "excessivo" in e for e in erros), erros
+
+
+def test_dia_falta_de_obrigatorio_falha(tmp_path):
+    for campo in ("titulo", "texto", "momentos"):
+        dia = dia_bom()
+        del dia[campo]
+        erros = erros_do_dia(tmp_path, dia)
+        assert any(e.startswith(campo) for e in erros), (campo, erros)
+    dia = dia_bom()
+    dia["momentos"] = []
+    assert any(e.startswith("momentos") for e in erros_do_dia(tmp_path, dia))
+    for campo in ("id", "quando", "texto", "impostos"):
+        dia = dia_bom()
+        del dia["momentos"][0][campo]
+        erros = erros_do_dia(tmp_path, dia)
+        assert any(e.startswith(f"momentos[0].{campo}") for e in erros), (campo, erros)
+    dia = dia_bom()
+    dia["momentos"][0]["impostos"] = []
+    assert any(e.startswith("momentos[0].impostos") for e in erros_do_dia(tmp_path, dia))
+    # O id do momento é único no ficheiro, e o do dia é o nome do ficheiro.
+    dia = dia_bom()
+    dia["momentos"][1]["id"] = "almoco"
+    assert any(e.startswith("momentos[1].id") for e in erros_do_dia(tmp_path, dia))
+    erros = erros_do_dia(tmp_path, dia_bom(), nome="outro-dia.json")
+    assert any(e.startswith("id") for e in erros), erros
+
+
+def escada_boa():
+    return {
+        "tipo": "escada",
+        "id": "escada",
+        "titulo": "A escada do salário",
+        "texto": ["Vês o que fica de um salário, degrau a degrau."],
+        "numeros": [oficial("salario-a", 1000, "euros"), oficial("taxa-a", 11)],
+        "casos": [
+            {
+                "id": "caso-a",
+                "rotulo": "Quem ganha 1000 euros",
+                "salario": "salario-a",
+                "degraus": [
+                    oficial("degrau-a", 110, "euros"),
+                    calculado("degrau-b", 890, ["salario-a", "degrau-a"]),
+                ],
+            },
+        ],
+    }
+
+
+def erros_da_escada(pasta, escada, nome="escada.json"):
+    return sem_caminho(problemas(pasta, escada, nome), nome)
+
+
+def test_escada_boa_passa(tmp_path):
+    # Os numeros oficiais, e um caso com um degrau oficial e outro calculado que usa o primeiro.
+    assert erros_da_escada(tmp_path, escada_boa()) == []
+    # `rotulo` e `titulo` são rótulos: sem limite de frase.
+    escada = escada_boa()
+    escada["titulo"] = frase(30)
+    escada["casos"][0]["rotulo"] = frase(30)
+    assert erros_da_escada(tmp_path, escada) == []
+    # Uma parcela pode ser um id dos `numeros`, ou um degrau (de qualquer caso).
+    escada["casos"][0]["degraus"][1]["parcelas"] = ["taxa-a", "degrau-a"]
+    assert erros_da_escada(tmp_path, escada) == []
+
+
+def test_escada_degrau_segue_as_regras_dos_numeros(tmp_path):
+    escada = escada_boa()
+    del escada["casos"][0]["degraus"][0]["citacao"]
+    erros = erros_da_escada(tmp_path, escada)
+    assert any(e.startswith("casos[0].degraus[0].citacao") for e in erros), erros
+
+    escada = escada_boa()
+    escada["casos"][0]["degraus"][0]["citacao"] = "O valor é de outra coisa."
+    erros = erros_da_escada(tmp_path, escada)
+    assert any(e.startswith("casos[0].degraus[0].citacao") for e in erros), erros
+
+    escada = escada_boa()
+    escada["casos"][0]["degraus"][0]["url"] = "https://exemplo.com/x"
+    erros = erros_da_escada(tmp_path, escada)
+    assert any(e.startswith("casos[0].degraus[0].url") for e in erros), erros
+
+    escada = escada_boa()
+    escada["casos"][0]["degraus"][1]["parcelas"] = ["salario-a", "degrau-que-nao-existe"]
+    erros = erros_da_escada(tmp_path, escada)
+    assert any(e.startswith("casos[0].degraus[1].parcelas") for e in erros), erros
+    assert not any(e.startswith("casos[0].degraus[0]") for e in erros), erros
+
+
+def test_escada_salario_que_nao_existe_falha(tmp_path):
+    escada = escada_boa()
+    escada["casos"][0]["salario"] = "salario-que-nao-existe"
+    erros = erros_da_escada(tmp_path, escada)
+    assert any(e.startswith("casos[0].salario") for e in erros), erros
+    escada = escada_boa()
+    del escada["casos"][0]["salario"]
+    erros = erros_da_escada(tmp_path, escada)
+    assert any(e.startswith("casos[0].salario") for e in erros), erros
+
+
+def test_escada_sem_casos_ou_sem_degraus_falha(tmp_path):
+    escada = escada_boa()
+    escada["casos"] = []
+    assert any(e.startswith("casos") for e in erros_da_escada(tmp_path, escada))
+    escada = escada_boa()
+    escada["casos"][0]["degraus"] = []
+    assert any(e.startswith("casos[0].degraus") for e in erros_da_escada(tmp_path, escada))
+    for campo in ("titulo", "texto", "numeros", "casos"):
+        escada = escada_boa()
+        del escada[campo]
+        erros = erros_da_escada(tmp_path, escada)
+        assert any(e.startswith(campo) for e in erros), (campo, erros)
+    escada = escada_boa()
+    escada["numeros"] = []
+    assert any(e.startswith("numeros") for e in erros_da_escada(tmp_path, escada))
+
+
+def test_escada_id_repetido_falha(tmp_path):
+    # Dois casos com o mesmo id.
+    escada = escada_boa()
+    outro = copy.deepcopy(escada["casos"][0])
+    outro["degraus"] = [oficial("degrau-c", 5)]
+    escada["casos"].append(outro)
+    erros = erros_da_escada(tmp_path, escada)
+    assert any(e.startswith("casos[1].id") for e in erros), erros
+    # Um caso com o id de um dos `numeros`.
+    escada = escada_boa()
+    escada["casos"][0]["id"] = "taxa-a"
+    erros = erros_da_escada(tmp_path, escada)
+    assert any(e.startswith("casos[0].id") for e in erros), erros
+    # Um degrau com o id de um dos `numeros`.
+    escada = escada_boa()
+    escada["casos"][0]["degraus"][0]["id"] = "taxa-a"
+    erros = erros_da_escada(tmp_path, escada)
+    assert any(e.startswith("casos[0].degraus[0].id") for e in erros), erros
+
+
+def despesa_boa():
+    return {
+        "tipo": "despesa",
+        "id": "despesa",
+        "titulo": "Para onde vai o dinheiro",
+        "texto": ["O Estado gasta o dinheiro em muitas coisas."],
+        "numeros": [oficial("saude-total", 15, "%")],
+    }
+
+
+def erros_da_despesa(pasta, despesa, nome="despesa.json"):
+    return sem_caminho(problemas(pasta, despesa, nome), nome)
+
+
+def test_despesa_boa_passa_com_e_sem_apoio(tmp_path):
+    despesa = despesa_boa()
+    assert erros_da_despesa(tmp_path, despesa) == []
+    despesa["apoio"] = [entrada_de_apoio()]
+    assert erros_da_despesa(tmp_path, despesa) == []
+    # O `apoio` tem as regras de sempre.
+    despesa["apoio"][0]["url"] = "https://exemplo.com/x"
+    erros = erros_da_despesa(tmp_path, despesa)
+    assert any(e.startswith("apoio[0].url") for e in erros), erros
+
+
+def test_despesa_sem_numeros_falha(tmp_path):
+    despesa = despesa_boa()
+    despesa["numeros"] = []
+    assert any(e.startswith("numeros") for e in erros_da_despesa(tmp_path, despesa))
+    for campo in ("titulo", "texto", "numeros"):
+        despesa = despesa_boa()
+        del despesa[campo]
+        erros = erros_da_despesa(tmp_path, despesa)
+        assert any(e.startswith(campo) for e in erros), (campo, erros)
+
+
+def pagina_boa():
+    return {
+        "tipo": "pagina",
+        "id": "sobre",
+        "titulo": "Sobre este site",
+        "texto": ["Este site explica os impostos em palavras simples."],
+    }
+
+
+def erros_da_pagina(pasta, pagina, nome="sobre.json"):
+    return sem_caminho(problemas(pasta, pagina, nome), nome)
+
+
+def test_pagina_boa_passa(tmp_path):
+    pagina = pagina_boa()
+    assert erros_da_pagina(tmp_path, pagina) == []
+    pagina["apoio"] = [entrada_de_apoio()]
+    assert erros_da_pagina(tmp_path, pagina) == []
+
+
+def test_pagina_com_palavra_de_opiniao_falha(tmp_path):
+    assert erros_da_pagina(tmp_path, pagina_boa()) == []
+    pagina = pagina_boa()
+    pagina["texto"] = ["Este imposto é um roubo."]
+    erros = erros_da_pagina(tmp_path, pagina)
+    assert any(e.startswith("texto") and "roubo" in e for e in erros), erros
+    pagina = pagina_boa()
+    pagina["texto"] = [frase(21)]
+    erros = erros_da_pagina(tmp_path, pagina)
+    assert any(e.startswith("texto") and "21 palavras" in e for e in erros), erros
+
+
+def test_pagina_sem_titulo_falha(tmp_path):
+    for campo in ("titulo", "texto"):
+        pagina = pagina_boa()
+        del pagina[campo]
+        erros = erros_da_pagina(tmp_path, pagina)
+        assert any(e.startswith(campo) for e in erros), (campo, erros)
+    erros = sem_caminho(problemas(tmp_path, pagina_boa(), "outro.json"), "outro.json")
+    assert any(e.startswith("id") for e in erros), erros
