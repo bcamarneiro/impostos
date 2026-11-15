@@ -17,11 +17,12 @@ USER_AGENT = (
     "Chrome/124.0 Safari/537.36"
 )
 TEMPO_LIMITE = 30
-ESPACOS = re.compile(r"[ \n\r\t\f\v\u00a0]+")
+ESPACOS = re.compile(r"[ \n\r\t\f\v\u00a0\u200b\u200c\u200d\ufeff\u00ad]+")
 
 
 def normaliza(texto):
-    return ESPACOS.sub(" ", texto)
+    """Tira espaços e invisíveis: a extracção de um PDF parte e junta palavras."""
+    return ESPACOS.sub("", texto)
 
 
 # ---------- abrir a página ----------
@@ -94,7 +95,24 @@ def fontes_do_ficheiro(dados):
                 saida.append((f"{campo}.exemplo", n["exemplo"]))
     if isinstance(dados.get("destino"), dict):
         saida.append(("destino", dados["destino"]))
+    if isinstance(dados.get("apoio"), list):
+        for i, a in enumerate(dados["apoio"]):
+            if isinstance(a, dict):
+                saida.append((f"apoio[{i}]", a))
     return saida
+
+
+def textos_da_citacao(citacao):
+    """A citação como lista de textos; None se não é texto nem lista de textos."""
+    if isinstance(citacao, str):
+        textos = [citacao]
+    elif isinstance(citacao, list) and citacao:
+        textos = citacao
+    else:
+        return None
+    if all(isinstance(t, str) and t.strip() for t in textos):
+        return textos
+    return None
 
 
 def le(caminho):
@@ -121,7 +139,8 @@ def confere(caminho):
         if not isinstance(url, str) or not url.strip():
             erros.append(f"{caminho}: {campo}.url: falta")
             continue
-        if not isinstance(citacao, str) or not citacao.strip():
+        textos = textos_da_citacao(citacao)
+        if textos is None:
             erros.append(f"{caminho}: {campo}.citacao: falta")
             continue
         url = url.strip()
@@ -135,7 +154,7 @@ def confere(caminho):
             erros.append(f"{caminho}: {campo}.url: não abre ({pagina})")
         elif not pagina.strip():
             erros.append(f"{caminho}: {campo}.url: sem texto visível")
-        elif normaliza(citacao) not in pagina:
+        elif any(normaliza(t) not in pagina for t in textos):
             erros.append(f"{caminho}: {campo}.citacao: não está na página {url}")
     return erros
 
