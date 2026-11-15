@@ -1,0 +1,87 @@
+{
+  "tipo": "ficha",
+  "id": "seguranca-social-patrao",
+  "nome_oficial": "Contribuições para a Segurança Social (entidade empregadora)",
+  "nome_simples": "Segurança Social (a parte do patrão)",
+  "o_que_e": [
+    "É a parte da Segurança Social que a empresa paga por quem trabalha para ela."
+  ],
+  "de_onde_vem": [
+    "Quem a paga é a empresa, à Segurança Social.",
+    "Na maioria dos casos, a taxa é de 23,75%, aplicada ao salário.",
+    "A tua parte é outra, de 11%.",
+    "As duas somadas dão 34,75%."
+  ],
+  "para_que_serve": [
+    "Quem recebe é a Segurança Social.",
+    "Cobre oito situações: encargos familiares, desemprego, morte, doença, invalidez, doenças profissionais, parentalidade e velhice.",
+    "Por exemplo, o subsídio de doença, o subsídio de desemprego e a pensão por velhice."
+  ],
+  "quem_recebe": "seguranca_social",
+  "destino": {
+    "tem_destino_proprio": true,
+    "fonte": "Guia Prático – Inscrição, Vinculação e Cessação Atividade Trabalhador/Estagiário por Conta de Outrem, ISS, I.P., v5.40, 19/05/2026",
+    "url": "https://www.seg-social.pt/ptss/pssd/documento/cmc1xlxpq00d9kl2y0p3inyft",
+    "citacao": [
+      "passa a ter direito a prestações atribuídas pela Segurança Social, nas seguintes situações",
+      "Encargos Familiares • Abono de Família Pré-Natal",
+      "Desemprego • Subsídio de Desemprego",
+      "Morte • Pensão de Sobrevivência",
+      "Doença • Subsídio de Doença",
+      "Invalidez • Pensão de Invalidez",
+      "Doenças Profissionais • Proteção garantida nas situações de Doença Profissional",
+      "Parentalidade • Subsídio por Risco Clínico durante a Gravidez",
+      "Velhice • Pensão por Velhice"
+    ]
+  },
+  "momentos": ["trabalho"],
+  "numeros": [
+    {
+      "id": "ss-taxa-patrao",
+      "rotulo": "Taxa que a entidade empregadora paga à Segurança Social por cima do salário do trabalhador por conta de outrem",
+      "valor": 23.75,
+      "unidade": "%",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Guia Prático – Inscrição, Vinculação e Cessação Atividade Trabalhador/Estagiário por Conta de Outrem, ISS, I.P., v5.40, 19/05/2026",
+      "url": "https://www.seg-social.pt/ptss/pssd/documento/cmc1xlxpq00d9kl2y0p3inyft",
+      "consultado": "2026-11-14",
+      "citacao": "23,75% são pagas pela entidade empregadora;"
+    },
+    {
+      "id": "ss-taxa-global",
+      "rotulo": "Taxa global para a Segurança Social do trabalhador por conta de outrem (parte da entidade empregadora mais parte do trabalhador)",
+      "valor": 34.75,
+      "unidade": "%",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Guia Prático – Inscrição, Vinculação e Cessação Atividade Trabalhador/Estagiário por Conta de Outrem, ISS, I.P., v5.40, 19/05/2026",
+      "url": "https://www.seg-social.pt/ptss/pssd/documento/cmc1xlxpq00d9kl2y0p3inyft",
+      "consultado": "2026-11-14",
+      "citacao": "Na maioria dos casos, a taxa é de 34,75%"
+    }
+  ],
+  "glossario": [],
+  "apoio": [
+    {
+      "sobre": "Quem a paga é a empresa, à Segurança Social.",
+      "fonte": "Guia Prático – Inscrição, Vinculação e Cessação Atividade Trabalhador/Estagiário por Conta de Outrem, ISS, I.P., v5.40, 19/05/2026",
+      "url": "https://www.seg-social.pt/ptss/pssd/documento/cmc1xlxpq00d9kl2y0p3inyft",
+      "citacao": "A entidade empregadora tem de pagar as contribuições à Segurança Social relativas às pessoas que tem ao seu serviço"
+    },
+    {
+      "sobre": "A taxa é aplicada ao salário.",
+      "fonte": "Guia Prático – Inscrição, Vinculação e Cessação Atividade Trabalhador/Estagiário por Conta de Outrem, ISS, I.P., v5.40, 19/05/2026",
+      "url": "https://www.seg-social.pt/ptss/pssd/documento/cmc1xlxpq00d9kl2y0p3inyft",
+      "citacao": "taxa contributiva aplicada ao salário"
+    },
+    {
+      "sobre": "A tua parte é outra, de 11%.",
+      "fonte": "Guia Prático – Inscrição, Vinculação e Cessação Atividade Trabalhador/Estagiário por Conta de Outrem, ISS, I.P., v5.40, 19/05/2026",
+      "url": "https://www.seg-social.pt/ptss/pssd/documento/cmc1xlxpq00d9kl2y0p3inyft",
+      "citacao": "11% são pagos pelo/a trabalhador/a."
+    }
+  ]
+}
