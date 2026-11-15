@@ -1,0 +1,49 @@
+{
+  "tipo": "dia",
+  "id": "dia",
+  "titulo": "Um dia de impostos",
+  "texto": "Os impostos não aparecem só numa declaração. Estão dentro de um dia normal: a casa, o carro, o salário, a comida e a luz. Segue o dia e vê onde está cada um.",
+  "momentos": [
+    {
+      "id": "casa",
+      "quando": "8h00, ainda em casa",
+      "texto": "Acordas na tua casa. Se és dono dela, pagas um imposto à câmara do município onde ela fica.",
+      "impostos": ["imi"],
+      "exemplo": {"ficha": "imi", "numero": "imi-urbanos-min"}
+    },
+    {
+      "id": "gasolina",
+      "quando": "8h30, no posto de gasolina",
+      "texto": "O imposto dos combustíveis já vem no preço do litro. O imposto do carro paga-se uma vez por ano.",
+      "impostos": ["iuc", "combustiveis"],
+      "exemplo": {"ficha": "combustiveis", "numero": "isp-gasolina-sem-chumbo"}
+    },
+    {
+      "id": "trabalho",
+      "quando": "9h00, no trabalho",
+      "texto": "O salário chega com descontos. O patrão desconta uma parte para o IRS e outra para a Segurança Social.",
+      "impostos": ["irs", "seguranca-social-trabalhador", "seguranca-social-patrao"],
+      "exemplo": {"ficha": "seguranca-social-trabalhador", "numero": "ss-taxa-trabalhador"}
+    },
+    {
+      "id": "almoco",
+      "quando": "13h00, almoço no restaurante",
+      "texto": "O IVA já vem dentro do preço da refeição. Tu pagas ao restaurante e ele entrega o imposto ao Estado.",
+      "impostos": ["iva"],
+      "exemplo": {"ficha": "iva", "numero": "iva-taxa-intermedia"}
+    },
+    {
+      "id": "supermercado",
+      "quando": "18h00, no supermercado",
+      "texto": "Cada coisa que pões no cesto leva IVA no preço. A taxa depende do que compras.",
+      "impostos": ["iva"],
+      "exemplo": {"ficha": "iva", "numero": "iva-taxa-reduzida"}
+    },
+    {
+      "id": "luz",
+      "quando": "21h00, a conta da luz",
+      "texto": "A conta da luz também traz IVA. Tu pagas à empresa da luz e ela entrega-o ao Estado.",
+      "impostos": ["iva"]
+    }
+  ]
+}
