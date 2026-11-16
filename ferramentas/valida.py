@@ -21,6 +21,7 @@ CAMPOS = {
     "dia": ["tipo", "id", "titulo", "texto", "momentos"],
     "escada": ["tipo", "id", "titulo", "texto", "numeros", "casos"],
     "despesa": ["tipo", "id", "titulo", "texto", "numeros"],
+    "soma": ["tipo", "id", "titulo", "texto", "numeros"],
     "pagina": ["tipo", "id", "titulo", "texto"],
 }
 QUEM_RECEBE = ("estado", "seguranca_social", "camara", "misto")
@@ -249,8 +250,10 @@ def confere_apoio(apoio, regras, erros):
         fonte_oficial(e, p, regras, erros, com_excepcao=True)
 
 
-def confere_numero(n, p, ids, regras, erros):
-    """`p` é o caminho do número no ficheiro (`numeros[0]`, `casos[1].degraus[2]`)."""
+def confere_numero(n, p, ids, regras, erros, parcelas_verifica=None):
+    """`p` é o caminho do número no ficheiro (`numeros[0]`, `casos[1].degraus[2]`).
+    `parcelas_verifica(x, p_parcelas, erros)` trata uma parcela que não é um id local
+    (devolve True se a tratou); sem ela, a parcela tem de estar em `ids`."""
     if not isinstance(n, dict):
         erros.append((p, "tem de ser um objecto"))
         return
@@ -284,8 +287,11 @@ def confere_numero(n, p, ids, regras, erros):
             erros.append((f"{p}.parcelas", "tem de ser uma lista de ids"))
         else:
             for x in parcelas:
-                if x not in ids:
-                    erros.append((f"{p}.parcelas", f"id que não existe neste ficheiro: {x}"))
+                if x in ids:
+                    continue
+                if parcelas_verifica is not None and parcelas_verifica(x, f"{p}.parcelas", erros):
+                    continue
+                erros.append((f"{p}.parcelas", f"id que não existe neste ficheiro: {x}"))
     else:
         erros.append((f"{p}.tipo", "tem de ser oficial ou calculado"))
     if "exemplo" in n:
@@ -354,8 +360,9 @@ def confere_destino_e_numeros(ficha, regras, erros):
     confere_apoio_e_numeros(ficha, regras, erros)
 
 
-def confere_apoio_e_numeros(ficha, regras, erros, ids_extra=()):
-    """`apoio` (se existe) e `numeros`; `ids_extra` são outros ids que as parcelas podem usar."""
+def confere_apoio_e_numeros(ficha, regras, erros, ids_extra=(), parcelas_verifica=None):
+    """`apoio` (se existe) e `numeros`; `ids_extra` são outros ids que as parcelas podem usar,
+    e `parcelas_verifica` trata parcelas que não são ids deste ficheiro (ver `confere_numero`)."""
     if "apoio" in ficha:
         confere_apoio(ficha["apoio"], regras, erros)
     if "numeros" in ficha:
@@ -365,12 +372,60 @@ def confere_apoio_e_numeros(ficha, regras, erros, ids_extra=()):
         else:
             ids = {n.get("id") for n in numeros if isinstance(n, dict)} | set(ids_extra)
             for i, n in enumerate(numeros):
-                confere_numero(n, f"numeros[{i}]", ids, regras, erros)
+                confere_numero(n, f"numeros[{i}]", ids, regras, erros, parcelas_verifica)
 
 
 def confere_despesa(ficha, caminho, regras, erros):
     confere_base(ficha, caminho, "despesa", erros)
     confere_apoio_e_numeros(ficha, regras, erros)
+
+
+def le_escada(f):
+    """Abre `escada.json` ao lado da soma. Devolve (escada, None) ou (None, motivo)."""
+    try:
+        escada = json.loads(f.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None, f"não há ficheiro {f.name} que se leia"
+    if not isinstance(escada, dict):
+        return None, f"{f.name} não é um objecto JSON"
+    return escada, None
+
+
+def ids_de_escada(escada):
+    """Os ids de `numeros` e dos `degraus` (de qualquer caso) de uma escada."""
+    degraus_todos = set()
+    casos = escada.get("casos")
+    if isinstance(casos, list):
+        for c in casos:
+            if isinstance(c, dict):
+                degraus_todos |= ids_de_numeros(c.get("degraus"))
+    return ids_de_numeros(escada.get("numeros")) | degraus_todos
+
+
+def parcelas_da_escada(caminho):
+    """Verificador de parcelas `escada:<id>`: o `<id>` pode ser um id de `numeros` ou de
+    `degraus` da escada ao lado do ficheiro. Só é chamado para parcelas com o prefixo."""
+    PREFIXO = "escada:"
+    escada, motivo = le_escada(caminho.parent / "escada.json")
+
+    def verifica(x, p, erros):
+        if not isinstance(x, str) or not x.startswith(PREFIXO):
+            return False
+        if motivo:
+            erros.append((p, f"escada: {motivo}"))
+            return True
+        id_ = x[len(PREFIXO):]
+        if id_ in ids_de_escada(escada):
+            return True
+        erros.append((p, f"escada: não há id {id_}"))
+        return True
+
+    return verifica
+
+
+def confere_soma(ficha, caminho, regras, erros):
+    confere_base(ficha, caminho, "soma", erros)
+    confere_apoio_e_numeros(ficha, regras, erros, parcelas_verifica=parcelas_da_escada(caminho))
 
 
 def confere_pagina(ficha, caminho, regras, erros):
@@ -520,6 +575,7 @@ DESPACHO = {
     "dia": confere_dia,
     "escada": confere_escada,
     "despesa": confere_despesa,
+    "soma": confere_soma,
     "pagina": confere_pagina,
 }
 
