@@ -3,7 +3,8 @@
   "id": "despesa",
   "titulo": "Para onde vai o dinheiro",
   "texto": [
-    "Esta página mostra para onde foi o dinheiro do Estado em 2026. Os valores vão de janeiro a agosto e estão repartidos por função. No total, o Estado gastou 64,04 mil milhões de euros.",
+    "Esta página mostra para onde foi o dinheiro do Estado em 2026. Os valores vão de janeiro a agosto e estão repartidos por função. No total, a Administração Central gastou 64,04 mil milhões de euros.",
+    "Estes números são a despesa da Administração Central. A Segurança Social não entra.",
     "Há quatro sítios maiores. Serviços gerais, com 22,3 mil milhões de euros. Saúde, com 12,4 mil milhões de euros. Proteção social, com 8,95 mil milhões de euros. Educação, com 7,45 mil milhões de euros.",
     "Os juros da dívida já estão contados nos serviços gerais. Neste período foram 5,07 mil milhões de euros. Não os somes outra vez às funções.",
     "Repartir por funções é uma convenção. O dinheiro vai todo para o mesmo bolo. É a execução que mostra onde foi gasto."
@@ -154,7 +155,7 @@
     },
     {
       "id": "despesa-total",
-      "rotulo": "Despesa total executada pela Administração Central e pela Segurança Social, de janeiro a agosto de 2026 (soma das funções)",
+      "rotulo": "Despesa total executada pela Administração Central, de janeiro a agosto de 2026 (soma das funções)",
       "valor": 64038600000,
       "unidade": "euros",
       "ano": 2026,
@@ -172,6 +173,18 @@
       "fonte": "Portal Mais Transparência, Execução do Orçamento do Estado 2026: Caraterização funcional da despesa",
       "url": "https://transparencia.gov.pt/pt/orcamento-do-estado/execucao/despesa-receita-execucao/2026/",
       "citacao": "A caraterização funcional da despesa é uma das várias tipificações possíveis quando falamos de leitura da previsão da despesa do Orçamento do Estado."
+    },
+    {
+      "sobre": "Estes números são a despesa realizada pela Administração Central.",
+      "fonte": "Portal Mais Transparência, Execução do Orçamento do Estado 2026: A atualidade da execução",
+      "url": "https://transparencia.gov.pt/pt/orcamento-do-estado/execucao/despesa-receita-execucao/2026/",
+      "citacao": "sendo apresentada mensalmente uma descrição atualizada dos valores efetivos de receitas cobradas e despesas realizadas pela Administração Central."
+    },
+    {
+      "sobre": "A Administração Central não inclui a Segurança Social.",
+      "fonte": "Portal Mais Transparência, Sobre o Orçamento do Estado: Um Orçamento, várias dimensões",
+      "url": "https://transparencia.gov.pt/pt/orcamento-do-estado/definicao/sobre-o-orcamento-do-estado/",
+      "citacao": "Falamos das despesas e receitas de todas as entidades sob a tutela do Governo (Ministérios), excluindo a Segurança Social."
     }
   ]
 }
