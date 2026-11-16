@@ -16,17 +16,20 @@
       "citacao": "o presente decreto-lei determina o aumento da RMMG para € 920,00, com efeitos a partir de 1 de janeiro de 2026"
     },
     {
-      "id": "salario-medio-mensal-2026",
-      "rotulo": "Remuneração bruta total mensal média por trabalhador (por posto de trabalho), trimestre terminado em setembro de 2026",
-      "valor": 1696,
+      "id": "salario-regular-mensal-2026",
+      "rotulo": "Remuneração regular mensal média por trabalhador (por posto de trabalho, conta também quem trabalha a tempo parcial), num mês normal, sem subsídios de férias nem de Natal, trimestre terminado em setembro de 2026",
+      "valor": 1434,
       "unidade": "€",
       "ano": 2026,
       "ambito": "nacional",
       "tipo": "oficial",
-      "consultado": "2026-11-15",
+      "consultado": "2026-11-16",
       "fonte": "INE, Destaque «Remuneração bruta mensal média por trabalhador», 3.º trimestre de 2026, 13 de novembro de 2026",
-      "url": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_destaques&DESTAQUESdest_boui=771915817&DESTAQUESmodo=2&xlang=pt",
-      "citacao": "A remuneração bruta total mensal média por trabalhador (por posto de trabalho ) aumentou 4,9%, para 1 696 Euros, no trimestre terminado em setembro de 2026"
+      "url": "https://ine.pt/ngt_server/attachfileu.jsp?att_display=n&att_download=y&look_parentBoui=828725406",
+      "citacao": [
+        "A componente regular e a componente base daquela remuneração aumentaram 5,1% e 5,2%, situando-se em 1 434 Euros e 1 342 Euros, respetivamente.",
+        "A remuneração bruta regular mensal média por trabalhador exclui, entre outras componentes salariais, os subsídios de férias e de Natal"
+      ]
     },
     {
       "id": "ss-taxa-trabalhador",
@@ -82,7 +85,7 @@
     },
     {
       "id": "retencao-medio-taxa",
-      "rotulo": "Taxa de retenção na fonte do IRS para um salário de 1 696 € por mês, não casado sem dependentes, continente",
+      "rotulo": "Taxa de retenção na fonte do IRS para um salário de 1 434 € por mês, não casado sem dependentes, continente",
       "valor": 24.1,
       "unidade": "%",
       "ano": 2026,
@@ -98,7 +101,7 @@
     },
     {
       "id": "retencao-medio-parcela",
-      "rotulo": "Parcela a abater na tabela de retenção na fonte do IRS para um salário de 1 696 € por mês, não casado sem dependentes, continente",
+      "rotulo": "Parcela a abater na tabela de retenção na fonte do IRS para um salário de 1 434 € por mês, não casado sem dependentes, continente",
       "valor": 193.33,
       "unidade": "€",
       "ano": 2026,
@@ -111,8 +114,8 @@
     },
     {
       "id": "retencao-dobro-taxa",
-      "rotulo": "Taxa de retenção na fonte do IRS para um salário de 3 392 € por mês, não casado sem dependentes, continente",
-      "valor": 39.69,
+      "rotulo": "Taxa de retenção na fonte do IRS para um salário de 2 868 € por mês, não casado sem dependentes, continente",
+      "valor": 38.36,
       "unidade": "%",
       "ano": 2026,
       "ambito": "continente",
@@ -120,12 +123,12 @@
       "fonte": "Despacho n.º 233-A/2026, de 6 de janeiro, Tabela I (não casado sem dependentes ou casado dois titulares)",
       "url": "https://files.diariodarepublica.pt/2s/2026/01/003000001/0000200010.pdf",
       "consultado": "2026-11-16",
-      "citacao": "Até 5 547,00 39,69 % 531,62 21,43 30,1 %"
+      "citacao": "Até 3 305,00 38,36 % 487,66 21,43 23,6 %"
     },
     {
       "id": "retencao-dobro-parcela",
-      "rotulo": "Parcela a abater na tabela de retenção na fonte do IRS para um salário de 3 392 € por mês, não casado sem dependentes, continente",
-      "valor": 531.62,
+      "rotulo": "Parcela a abater na tabela de retenção na fonte do IRS para um salário de 2 868 € por mês, não casado sem dependentes, continente",
+      "valor": 487.66,
       "unidade": "€",
       "ano": 2026,
       "ambito": "continente",
@@ -133,7 +136,7 @@
       "fonte": "Despacho n.º 233-A/2026, de 6 de janeiro, Tabela I (não casado sem dependentes ou casado dois titulares)",
       "url": "https://files.diariodarepublica.pt/2s/2026/01/003000001/0000200010.pdf",
       "consultado": "2026-11-16",
-      "citacao": "Até 5 547,00 39,69 % 531,62 21,43 30,1 %"
+      "citacao": "Até 3 305,00 38,36 % 487,66 21,43 23,6 %"
     }
   ],
   "apoio": [
@@ -151,6 +154,18 @@
       "fonte": "Despacho n.º 233-A/2026, de 6 de janeiro",
       "url": "https://files.diariodarepublica.pt/2s/2026/01/003000001/0000200010.pdf",
       "citacao": "O presente despacho entra em vigor no dia seguinte ao da sua publicação e produz efeitos a partir de 1 de janeiro de 2026."
+    },
+    {
+      "sobre": "Em novembro de 2026 retiveram metade: o Despacho n.º 12523-A/2026 mandou reter só 50 % de 1 a 30 de novembro; de 1 de dezembro volta a tabela cheia.",
+      "fonte": "Despacho n.º 12523-A/2026, de 14 de outubro",
+      "url": "https://files.diariodarepublica.pt/2s/2026/10/199000001/0000200003.pdf",
+      "citacao": "sendo aplicável apenas 50 % desse valor."
+    },
+    {
+      "sobre": "As contas finais do IRS de 2026 usam os escalões novos do Decreto-Lei n.º 212/2026, mais baixos do que as taxas de retenção: quem descontou a mais ao mês vê a diferença na declaração do ano seguinte.",
+      "fonte": "Código do IRS, art. 68.º, n.º 1 (redação do Decreto-Lei n.º 212/2026, de 4 de novembro)",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs68.aspx",
+      "citacao": "Até 8 342 12,20 12,200"
     }
   ]
 }
