@@ -1,0 +1,11 @@
+{
+  "tipo": "pagina",
+  "id": "metodo",
+  "titulo": "Como sabemos que os números estão certos?",
+  "texto": [
+    "Cada número oficial vem de uma fonte oficial. Ao lado do número está a frase exacta da página onde ele aparece.",
+    "Um programa confere isto sozinho. Abre cada fonte, procura a frase e compara-a com a que está no site. Fá-lo a cada mudança.",
+    "Alguns números não vêm de uma página, saem de uma conta. Nesses, o site mostra a conta e as parcelas que a compõem. Podes refazê-la.",
+    "As frases são curtas e usam palavras de todos os dias. Dizem o que é e quanto é. Não dizem se é muito ou pouco. Um dia, o simulador fará as contas para ti."
+  ]
+}
