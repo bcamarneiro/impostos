@@ -1,0 +1,65 @@
+{
+  "tipo": "soma",
+  "id": "soma",
+  "titulo": "Quanto pago de impostos ao todo?",
+  "texto": [
+    "Aqui só entra o que sai do teu salário antes de cair na conta. É a Segurança Social do mês mais a retenção na fonte do IRS desse mês.",
+    "As contas são as da página do salário: um mês, solteiro, sem dependentes, no continente. Os três salários são o mínimo, o médio e o dobro do médio.",
+    "O que pagas nas compras não entra aqui. É o caso do IVA e do imposto dos combustíveis. Já vêm dentro do preço.",
+    "Para onde vai o dinheiro que sai do salário está na página «Para onde vai o dinheiro». Um dia, o simulador fará estas contas para ti."
+  ],
+  "glossario": [
+    {
+      "termo": "Segurança Social",
+      "explicacao": "É o sistema que recebe o desconto do teu salário e paga pensões e subsídios."
+    },
+    {
+      "termo": "retenção na fonte",
+      "explicacao": "É o imposto que o patrão desconta do teu salário e entrega ao Estado, todos os meses."
+    }
+  ],
+  "numeros": [
+    {
+      "id": "soma-minimo",
+      "rotulo": "O que sai do salário mínimo num mês, antes de cair na conta: Segurança Social e IRS retido",
+      "valor": 101.2,
+      "unidade": "€",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "conta": "101,20 € + 0 € = 101,20 €",
+      "parcelas": [
+        "escada:minimo-ss",
+        "escada:minimo-irs"
+      ]
+    },
+    {
+      "id": "soma-medio",
+      "rotulo": "O que sai do salário médio num mês, antes de cair na conta: Segurança Social e IRS retido",
+      "valor": 401.97,
+      "unidade": "€",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "conta": "186,56 € + 215,41 € = 401,97 €",
+      "parcelas": [
+        "escada:medio-ss",
+        "escada:medio-irs"
+      ]
+    },
+    {
+      "id": "soma-dobro",
+      "rotulo": "O que sai do dobro do salário médio num mês, antes de cair na conta: Segurança Social e IRS retido",
+      "valor": 1187.78,
+      "unidade": "€",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "conta": "373,12 € + 814,66 € = 1 187,78 €",
+      "parcelas": [
+        "escada:dobro-ss",
+        "escada:dobro-irs"
+      ]
+    }
+  ]
+}
