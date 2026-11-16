@@ -3,8 +3,14 @@
   "id": "escada",
   "titulo": "Do que a empresa paga ao que te cai na conta",
   "texto": [
-    "Esta página segue três salários, do que a empresa paga por ti ao que te cai na conta. Os três são o salário mínimo, o salário médio e o dobro do salário médio.",
-    "As contas supõem que és solteiro, sem dependentes, e que trabalhas no continente. Recebes 14 pagamentos por ano: 12 meses e dois subsídios, de Natal e de férias. Nestas contas, o IRS incide sobre o salário do ano menos a Segurança Social. Não entram outras deduções nem despesas."
+    "Esta página segue três salários de um mês de trabalho. Vai do que a empresa paga por ti ao que te cai na conta. Os três salários são o mínimo, o médio e o dobro do médio.",
+    "As contas supõem que és solteiro, sem dependentes, e trabalhas no continente. O salário é pago 14 vezes por ano: 12 meses e dois subsídios, de Natal e de férias. O IRS aqui é a retenção na fonte: o desconto do imposto que sai no salário, todos os meses. As contas finais do IRS fazem-se no ano seguinte, na declaração. A ficha do IRS já explica isso."
+  ],
+  "glossario": [
+    {
+      "termo": "retenção na fonte",
+      "explicacao": "É o imposto que o patrão desconta do teu salário e entrega ao Estado, todos os meses."
+    }
   ],
   "numeros": [
     {
@@ -60,227 +66,6 @@
       "citacao": "23,75% são pagas pela entidade empregadora;"
     },
     {
-      "id": "irs-escalao-1-taxa",
-      "rotulo": "Taxa normal do IRS do 1.º escalão do rendimento coletável",
-      "valor": 12.2,
-      "unidade": "%",
-      "ano": 2026,
-      "ambito": "continente",
-      "tipo": "oficial",
-      "fonte": "Código do IRS, art. 68.º, n.º 1 (redação do Decreto-Lei n.º 212/2026, de 4 de novembro)",
-      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs68.aspx",
-      "consultado": "2026-11-14",
-      "citacao": "Até 8 342 12,20 12,200"
-    },
-    {
-      "id": "irs-escalao-1-limite",
-      "rotulo": "Limite de cima do 1.º escalão do rendimento coletável do IRS",
-      "valor": 8342,
-      "unidade": "€",
-      "ano": 2026,
-      "ambito": "continente",
-      "tipo": "oficial",
-      "fonte": "Código do IRS, art. 68.º, n.º 1 (redação do Decreto-Lei n.º 212/2026, de 4 de novembro)",
-      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs68.aspx",
-      "consultado": "2026-11-14",
-      "citacao": "Até 8 342 12,20 12,200"
-    },
-    {
-      "id": "irs-escalao-2-taxa",
-      "rotulo": "Taxa normal do IRS do 2.º escalão do rendimento coletável",
-      "valor": 15.2,
-      "unidade": "%",
-      "ano": 2026,
-      "ambito": "continente",
-      "tipo": "oficial",
-      "fonte": "Código do IRS, art. 68.º, n.º 1 (redação do Decreto-Lei n.º 212/2026, de 4 de novembro)",
-      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs68.aspx",
-      "consultado": "2026-11-14",
-      "citacao": "De mais de 8 342 até 12 587 15,20 13,212"
-    },
-    {
-      "id": "irs-escalao-2-limite",
-      "rotulo": "Limite de cima do 2.º escalão do rendimento coletável do IRS",
-      "valor": 12587,
-      "unidade": "€",
-      "ano": 2026,
-      "ambito": "continente",
-      "tipo": "oficial",
-      "fonte": "Código do IRS, art. 68.º, n.º 1 (redação do Decreto-Lei n.º 212/2026, de 4 de novembro)",
-      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs68.aspx",
-      "consultado": "2026-11-14",
-      "citacao": "De mais de 8 342 até 12 587 15,20 13,212"
-    },
-    {
-      "id": "irs-escalao-3-taxa",
-      "rotulo": "Taxa normal do IRS do 3.º escalão do rendimento coletável",
-      "valor": 20.7,
-      "unidade": "%",
-      "ano": 2026,
-      "ambito": "continente",
-      "tipo": "oficial",
-      "fonte": "Código do IRS, art. 68.º, n.º 1 (redação do Decreto-Lei n.º 212/2026, de 4 de novembro)",
-      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs68.aspx",
-      "consultado": "2026-11-14",
-      "citacao": "De mais de 12 587 até 17 838 20,70 15,416"
-    },
-    {
-      "id": "irs-escalao-3-limite",
-      "rotulo": "Limite de cima do 3.º escalão do rendimento coletável do IRS",
-      "valor": 17838,
-      "unidade": "€",
-      "ano": 2026,
-      "ambito": "continente",
-      "tipo": "oficial",
-      "fonte": "Código do IRS, art. 68.º, n.º 1 (redação do Decreto-Lei n.º 212/2026, de 4 de novembro)",
-      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs68.aspx",
-      "consultado": "2026-11-14",
-      "citacao": "De mais de 12 587 até 17 838 20,70 15,416"
-    },
-    {
-      "id": "irs-escalao-4-taxa",
-      "rotulo": "Taxa normal do IRS do 4.º escalão do rendimento coletável",
-      "valor": 23.6,
-      "unidade": "%",
-      "ano": 2026,
-      "ambito": "continente",
-      "tipo": "oficial",
-      "fonte": "Código do IRS, art. 68.º, n.º 1 (redação do Decreto-Lei n.º 212/2026, de 4 de novembro)",
-      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs68.aspx",
-      "consultado": "2026-11-14",
-      "citacao": "De mais de 17 838 até 23 089 23,60 17,277"
-    },
-    {
-      "id": "irs-escalao-4-limite",
-      "rotulo": "Limite de cima do 4.º escalão do rendimento coletável do IRS",
-      "valor": 23089,
-      "unidade": "€",
-      "ano": 2026,
-      "ambito": "continente",
-      "tipo": "oficial",
-      "fonte": "Código do IRS, art. 68.º, n.º 1 (redação do Decreto-Lei n.º 212/2026, de 4 de novembro)",
-      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs68.aspx",
-      "consultado": "2026-11-14",
-      "citacao": "De mais de 17 838 até 23 089 23,60 17,277"
-    },
-    {
-      "id": "irs-escalao-5-taxa",
-      "rotulo": "Taxa normal do IRS do 5.º escalão do rendimento coletável",
-      "valor": 30.6,
-      "unidade": "%",
-      "ano": 2026,
-      "ambito": "continente",
-      "tipo": "oficial",
-      "fonte": "Código do IRS, art. 68.º, n.º 1 (redação do Decreto-Lei n.º 212/2026, de 4 de novembro)",
-      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs68.aspx",
-      "consultado": "2026-11-14",
-      "citacao": "De mais de 23 089 até 29 397 30,60 20,136"
-    },
-    {
-      "id": "irs-escalao-5-limite",
-      "rotulo": "Limite de cima do 5.º escalão do rendimento coletável do IRS",
-      "valor": 29397,
-      "unidade": "€",
-      "ano": 2026,
-      "ambito": "continente",
-      "tipo": "oficial",
-      "fonte": "Código do IRS, art. 68.º, n.º 1 (redação do Decreto-Lei n.º 212/2026, de 4 de novembro)",
-      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs68.aspx",
-      "consultado": "2026-11-14",
-      "citacao": "De mais de 23 089 até 29 397 30,60 20,136"
-    },
-    {
-      "id": "irs-escalao-6-taxa",
-      "rotulo": "Taxa normal do IRS do 6.º escalão do rendimento coletável",
-      "valor": 34.6,
-      "unidade": "%",
-      "ano": 2026,
-      "ambito": "continente",
-      "tipo": "oficial",
-      "fonte": "Código do IRS, art. 68.º, n.º 1 (redação do Decreto-Lei n.º 212/2026, de 4 de novembro)",
-      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs68.aspx",
-      "consultado": "2026-11-14",
-      "citacao": "De mais de 29 397 até 43 090 34,60 24,732"
-    },
-    {
-      "id": "irs-escalao-6-limite",
-      "rotulo": "Limite de cima do 6.º escalão do rendimento coletável do IRS",
-      "valor": 43090,
-      "unidade": "€",
-      "ano": 2026,
-      "ambito": "continente",
-      "tipo": "oficial",
-      "fonte": "Código do IRS, art. 68.º, n.º 1 (redação do Decreto-Lei n.º 212/2026, de 4 de novembro)",
-      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs68.aspx",
-      "consultado": "2026-11-14",
-      "citacao": "De mais de 29 397 até 43 090 34,60 24,732"
-    },
-    {
-      "id": "irs-escalao-7-taxa",
-      "rotulo": "Taxa normal do IRS do 7.º escalão do rendimento coletável",
-      "valor": 43.1,
-      "unidade": "%",
-      "ano": 2026,
-      "ambito": "continente",
-      "tipo": "oficial",
-      "fonte": "Código do IRS, art. 68.º, n.º 1 (redação do Decreto-Lei n.º 212/2026, de 4 de novembro)",
-      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs68.aspx",
-      "consultado": "2026-11-14",
-      "citacao": "De mais de 43 090 até 46 566 43,10 26,103"
-    },
-    {
-      "id": "irs-escalao-7-limite",
-      "rotulo": "Limite de cima do 7.º escalão do rendimento coletável do IRS",
-      "valor": 46566,
-      "unidade": "€",
-      "ano": 2026,
-      "ambito": "continente",
-      "tipo": "oficial",
-      "fonte": "Código do IRS, art. 68.º, n.º 1 (redação do Decreto-Lei n.º 212/2026, de 4 de novembro)",
-      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs68.aspx",
-      "consultado": "2026-11-14",
-      "citacao": "De mais de 43 090 até 46 566 43,10 26,103"
-    },
-    {
-      "id": "irs-escalao-8-taxa",
-      "rotulo": "Taxa normal do IRS do 8.º escalão do rendimento coletável",
-      "valor": 44.6,
-      "unidade": "%",
-      "ano": 2026,
-      "ambito": "continente",
-      "tipo": "oficial",
-      "fonte": "Código do IRS, art. 68.º, n.º 1 (redação do Decreto-Lei n.º 212/2026, de 4 de novembro)",
-      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs68.aspx",
-      "consultado": "2026-11-14",
-      "citacao": "De mais de 46 566 até 86 634 44,60 34,658"
-    },
-    {
-      "id": "irs-escalao-8-limite",
-      "rotulo": "Limite de cima do 8.º escalão do rendimento coletável do IRS",
-      "valor": 86634,
-      "unidade": "€",
-      "ano": 2026,
-      "ambito": "continente",
-      "tipo": "oficial",
-      "fonte": "Código do IRS, art. 68.º, n.º 1 (redação do Decreto-Lei n.º 212/2026, de 4 de novembro)",
-      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs68.aspx",
-      "consultado": "2026-11-14",
-      "citacao": "De mais de 46 566 até 86 634 44,60 34,658"
-    },
-    {
-      "id": "irs-escalao-9-taxa",
-      "rotulo": "Taxa normal do IRS do 9.º escalão do rendimento coletável",
-      "valor": 48,
-      "unidade": "%",
-      "ano": 2026,
-      "ambito": "continente",
-      "tipo": "oficial",
-      "fonte": "Código do IRS, art. 68.º, n.º 1 (redação do Decreto-Lei n.º 212/2026, de 4 de novembro)",
-      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs68.aspx",
-      "consultado": "2026-11-14",
-      "citacao": "Superior a 86 634 48,00"
-    },
-    {
       "id": "dobro-salario-medio-2026",
       "rotulo": "O dobro do salário médio mensal",
       "valor": 3392,
@@ -292,6 +77,87 @@
       "parcelas": [
         "salario-medio-mensal-2026"
       ]
+    },
+    {
+      "id": "retencao-minimo-taxa",
+      "rotulo": "Taxa de retenção na fonte do IRS para um salário de 920 € por mês, não casado sem dependentes, continente",
+      "valor": 0,
+      "unidade": "%",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Despacho n.º 233-A/2026, de 6 de janeiro, Tabela I (não casado sem dependentes ou casado dois titulares)",
+      "url": "https://files.diariodarepublica.pt/2s/2026/01/003000001/0000200010.pdf",
+      "consultado": "2026-11-16",
+      "citacao": "Até 920,00 0,00 % 0,00 0,00 0,0 %"
+    },
+    {
+      "id": "retencao-minimo-parcela",
+      "rotulo": "Parcela a abater na tabela de retenção na fonte do IRS para um salário de 920 € por mês, não casado sem dependentes, continente",
+      "valor": 0,
+      "unidade": "€",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Despacho n.º 233-A/2026, de 6 de janeiro, Tabela I (não casado sem dependentes ou casado dois titulares)",
+      "url": "https://files.diariodarepublica.pt/2s/2026/01/003000001/0000200010.pdf",
+      "consultado": "2026-11-16",
+      "citacao": "Até 920,00 0,00 % 0,00 0,00 0,0 %"
+    },
+    {
+      "id": "retencao-medio-taxa",
+      "rotulo": "Taxa de retenção na fonte do IRS para um salário de 1 696 € por mês, não casado sem dependentes, continente",
+      "valor": 24.1,
+      "unidade": "%",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Despacho n.º 233-A/2026, de 6 de janeiro, Tabela I (não casado sem dependentes ou casado dois titulares)",
+      "url": "https://files.diariodarepublica.pt/2s/2026/01/003000001/0000200010.pdf",
+      "consultado": "2026-11-16",
+      "citacao": [
+        "Até 1 819,00 24,10 % 193,33 21,43 13,5 %",
+        "Remuneração mensal (R) × Taxa marginal máxima − Parcela a abater"
+      ]
+    },
+    {
+      "id": "retencao-medio-parcela",
+      "rotulo": "Parcela a abater na tabela de retenção na fonte do IRS para um salário de 1 696 € por mês, não casado sem dependentes, continente",
+      "valor": 193.33,
+      "unidade": "€",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Despacho n.º 233-A/2026, de 6 de janeiro, Tabela I (não casado sem dependentes ou casado dois titulares)",
+      "url": "https://files.diariodarepublica.pt/2s/2026/01/003000001/0000200010.pdf",
+      "consultado": "2026-11-16",
+      "citacao": "Até 1 819,00 24,10 % 193,33 21,43 13,5 %"
+    },
+    {
+      "id": "retencao-dobro-taxa",
+      "rotulo": "Taxa de retenção na fonte do IRS para um salário de 3 392 € por mês, não casado sem dependentes, continente",
+      "valor": 39.69,
+      "unidade": "%",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Despacho n.º 233-A/2026, de 6 de janeiro, Tabela I (não casado sem dependentes ou casado dois titulares)",
+      "url": "https://files.diariodarepublica.pt/2s/2026/01/003000001/0000200010.pdf",
+      "consultado": "2026-11-16",
+      "citacao": "Até 5 547,00 39,69 % 531,62 21,43 30,1 %"
+    },
+    {
+      "id": "retencao-dobro-parcela",
+      "rotulo": "Parcela a abater na tabela de retenção na fonte do IRS para um salário de 3 392 € por mês, não casado sem dependentes, continente",
+      "valor": 531.62,
+      "unidade": "€",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Despacho n.º 233-A/2026, de 6 de janeiro, Tabela I (não casado sem dependentes ou casado dois titulares)",
+      "url": "https://files.diariodarepublica.pt/2s/2026/01/003000001/0000200010.pdf",
+      "consultado": "2026-11-16",
+      "citacao": "Até 5 547,00 39,69 % 531,62 21,43 30,1 %"
     }
   ],
   "casos": [
@@ -302,13 +168,13 @@
       "degraus": [
         {
           "id": "minimo-custo-empresa",
-          "rotulo": "O que a empresa paga por ti num ano",
-          "valor": 15939,
+          "rotulo": "O que a empresa paga por ti num mês",
+          "valor": 1138.5,
           "unidade": "€",
           "ano": 2026,
           "ambito": "continente",
           "tipo": "calculado",
-          "conta": "920 € × 14 + 920 € × 14 × 23,75 % = 12 880 € + 3 059 €",
+          "conta": "920 € + 920 € × 23,75 % = 920 € + 218,50 €",
           "parcelas": [
             "salario-minimo-mensal-2026",
             "ss-taxa-patrao",
@@ -317,13 +183,13 @@
         },
         {
           "id": "minimo-parte-patrao",
-          "rotulo": "A parte do patrão para a Segurança Social, num ano",
-          "valor": 3059,
+          "rotulo": "A parte do patrão para a Segurança Social, num mês",
+          "valor": 218.5,
           "unidade": "€",
           "ano": 2026,
           "ambito": "continente",
           "tipo": "calculado",
-          "conta": "920 € × 14 × 23,75 %",
+          "conta": "920 € × 23,75 %",
           "parcelas": [
             "salario-minimo-mensal-2026",
             "ss-taxa-patrao"
@@ -331,13 +197,13 @@
         },
         {
           "id": "minimo-ss",
-          "rotulo": "A tua Segurança Social, num ano",
-          "valor": 1416.8,
+          "rotulo": "A tua Segurança Social, num mês",
+          "valor": 101.2,
           "unidade": "€",
           "ano": 2026,
           "ambito": "continente",
           "tipo": "calculado",
-          "conta": "920 € × 14 × 11 %",
+          "conta": "920 € × 11 %",
           "parcelas": [
             "salario-minimo-mensal-2026",
             "ss-taxa-trabalhador"
@@ -345,31 +211,28 @@
         },
         {
           "id": "minimo-irs",
-          "rotulo": "O teu IRS, num ano",
-          "valor": 1492.15,
+          "rotulo": "O IRS que retêm no salário deste mês",
+          "valor": 0,
           "unidade": "€",
           "ano": 2026,
           "ambito": "continente",
           "tipo": "calculado",
-          "conta": "12 880 € − 1 416,80 € = 11 463,20 €; 8 342 € × 12,20 % + (11 463,20 € − 8 342 €) × 15,20 %",
+          "conta": "920 € × 0,00 % − 0,00 € = 0 €",
           "parcelas": [
             "salario-minimo-mensal-2026",
-            "minimo-ss",
-            "irs-escalao-1-taxa",
-            "irs-escalao-1-limite",
-            "irs-escalao-2-taxa",
-            "irs-escalao-2-limite"
+            "retencao-minimo-taxa",
+            "retencao-minimo-parcela"
           ]
         },
         {
           "id": "minimo-cai-na-conta",
           "rotulo": "O que te cai na conta, por mês",
-          "valor": 712.22,
+          "valor": 818.8,
           "unidade": "€",
           "ano": 2026,
           "ambito": "continente",
           "tipo": "calculado",
-          "conta": "(12 880 € − 1 416,80 € − 1 492,15 €) ÷ 14",
+          "conta": "920 € − 101,20 € − 0 € = 818,80 €",
           "parcelas": [
             "salario-minimo-mensal-2026",
             "minimo-ss",
@@ -385,13 +248,13 @@
       "degraus": [
         {
           "id": "medio-custo-empresa",
-          "rotulo": "O que a empresa paga por ti num ano",
-          "valor": 29383.2,
+          "rotulo": "O que a empresa paga por ti num mês",
+          "valor": 2098.8,
           "unidade": "€",
           "ano": 2026,
           "ambito": "continente",
           "tipo": "calculado",
-          "conta": "1 696 € × 14 + 1 696 € × 14 × 23,75 % = 23 744 € + 5 639,20 €",
+          "conta": "1 696 € + 1 696 € × 23,75 % = 1 696 € + 402,80 €",
           "parcelas": [
             "salario-medio-mensal-2026",
             "ss-taxa-patrao",
@@ -400,13 +263,13 @@
         },
         {
           "id": "medio-parte-patrao",
-          "rotulo": "A parte do patrão para a Segurança Social, num ano",
-          "valor": 5639.2,
+          "rotulo": "A parte do patrão para a Segurança Social, num mês",
+          "valor": 402.8,
           "unidade": "€",
           "ano": 2026,
           "ambito": "continente",
           "tipo": "calculado",
-          "conta": "1 696 € × 14 × 23,75 %",
+          "conta": "1 696 € × 23,75 %",
           "parcelas": [
             "salario-medio-mensal-2026",
             "ss-taxa-patrao"
@@ -414,13 +277,13 @@
         },
         {
           "id": "medio-ss",
-          "rotulo": "A tua Segurança Social, num ano",
-          "valor": 2611.84,
+          "rotulo": "A tua Segurança Social, num mês",
+          "valor": 186.56,
           "unidade": "€",
           "ano": 2026,
           "ambito": "continente",
           "tipo": "calculado",
-          "conta": "1 696 € × 14 × 11 %",
+          "conta": "1 696 € × 11 %",
           "parcelas": [
             "salario-medio-mensal-2026",
             "ss-taxa-trabalhador"
@@ -428,35 +291,28 @@
         },
         {
           "id": "medio-irs",
-          "rotulo": "O teu IRS, num ano",
-          "valor": 3527.34,
+          "rotulo": "O IRS que retêm no salário deste mês",
+          "valor": 215.41,
           "unidade": "€",
           "ano": 2026,
           "ambito": "continente",
           "tipo": "calculado",
-          "conta": "23 744 € − 2 611,84 € = 21 132,16 €; 8 342 € × 12,20 % + (12 587 € − 8 342 €) × 15,20 % + (17 838 € − 12 587 €) × 20,70 % + (21 132,16 € − 17 838 €) × 23,60 %",
+          "conta": "1 696 € × 24,10 % − 193,33 € = 408,736 € − 193,33 € = 215,406 €, arredondado a 215,41 €",
           "parcelas": [
             "salario-medio-mensal-2026",
-            "medio-ss",
-            "irs-escalao-1-taxa",
-            "irs-escalao-1-limite",
-            "irs-escalao-2-taxa",
-            "irs-escalao-2-limite",
-            "irs-escalao-3-taxa",
-            "irs-escalao-3-limite",
-            "irs-escalao-4-taxa",
-            "irs-escalao-4-limite"
+            "retencao-medio-taxa",
+            "retencao-medio-parcela"
           ]
         },
         {
           "id": "medio-cai-na-conta",
           "rotulo": "O que te cai na conta, por mês",
-          "valor": 1257.49,
+          "valor": 1294.03,
           "unidade": "€",
           "ano": 2026,
           "ambito": "continente",
           "tipo": "calculado",
-          "conta": "(23 744 € − 2 611,84 € − 3 527,34 €) ÷ 14",
+          "conta": "1 696 € − 186,56 € − 215,41 € = 1 294,03 €",
           "parcelas": [
             "salario-medio-mensal-2026",
             "medio-ss",
@@ -472,13 +328,13 @@
       "degraus": [
         {
           "id": "dobro-custo-empresa",
-          "rotulo": "O que a empresa paga por ti num ano",
-          "valor": 58766.4,
+          "rotulo": "O que a empresa paga por ti num mês",
+          "valor": 4197.6,
           "unidade": "€",
           "ano": 2026,
           "ambito": "continente",
           "tipo": "calculado",
-          "conta": "3 392 € × 14 + 3 392 € × 14 × 23,75 % = 47 488 € + 11 278,40 €",
+          "conta": "3 392 € + 3 392 € × 23,75 % = 3 392 € + 805,60 €",
           "parcelas": [
             "dobro-salario-medio-2026",
             "ss-taxa-patrao",
@@ -487,13 +343,13 @@
         },
         {
           "id": "dobro-parte-patrao",
-          "rotulo": "A parte do patrão para a Segurança Social, num ano",
-          "valor": 11278.4,
+          "rotulo": "A parte do patrão para a Segurança Social, num mês",
+          "valor": 805.6,
           "unidade": "€",
           "ano": 2026,
           "ambito": "continente",
           "tipo": "calculado",
-          "conta": "3 392 € × 14 × 23,75 %",
+          "conta": "3 392 € × 23,75 %",
           "parcelas": [
             "dobro-salario-medio-2026",
             "ss-taxa-patrao"
@@ -501,13 +357,13 @@
         },
         {
           "id": "dobro-ss",
-          "rotulo": "A tua Segurança Social, num ano",
-          "valor": 5223.68,
+          "rotulo": "A tua Segurança Social, num mês",
+          "valor": 373.12,
           "unidade": "€",
           "ano": 2026,
           "ambito": "continente",
           "tipo": "calculado",
-          "conta": "3 392 € × 14 × 11 %",
+          "conta": "3 392 € × 11 %",
           "parcelas": [
             "dobro-salario-medio-2026",
             "ss-taxa-trabalhador"
@@ -515,39 +371,28 @@
         },
         {
           "id": "dobro-irs",
-          "rotulo": "O teu IRS, num ano",
-          "valor": 10371.5,
+          "rotulo": "O IRS que retêm no salário deste mês",
+          "valor": 814.66,
           "unidade": "€",
           "ano": 2026,
           "ambito": "continente",
           "tipo": "calculado",
-          "conta": "47 488 € − 5 223,68 € = 42 264,32 €; 8 342 € × 12,20 % + (12 587 € − 8 342 €) × 15,20 % + (17 838 € − 12 587 €) × 20,70 % + (23 089 € − 17 838 €) × 23,60 % + (29 397 € − 23 089 €) × 30,60 % + (42 264,32 € − 29 397 €) × 34,60 %",
+          "conta": "3 392 € × 39,69 % − 531,62 € = 1 346,2848 € − 531,62 € = 814,6648 €, arredondado a 814,66 €",
           "parcelas": [
             "dobro-salario-medio-2026",
-            "dobro-ss",
-            "irs-escalao-1-taxa",
-            "irs-escalao-1-limite",
-            "irs-escalao-2-taxa",
-            "irs-escalao-2-limite",
-            "irs-escalao-3-taxa",
-            "irs-escalao-3-limite",
-            "irs-escalao-4-taxa",
-            "irs-escalao-4-limite",
-            "irs-escalao-5-taxa",
-            "irs-escalao-5-limite",
-            "irs-escalao-6-taxa",
-            "irs-escalao-6-limite"
+            "retencao-dobro-taxa",
+            "retencao-dobro-parcela"
           ]
         },
         {
           "id": "dobro-cai-na-conta",
           "rotulo": "O que te cai na conta, por mês",
-          "valor": 2278.06,
+          "valor": 2204.22,
           "unidade": "€",
           "ano": 2026,
           "ambito": "continente",
           "tipo": "calculado",
-          "conta": "(47 488 € − 5 223,68 € − 10 371,50 €) ÷ 14",
+          "conta": "3 392 € − 373,12 € − 814,66 € = 2 204,22 €",
           "parcelas": [
             "dobro-salario-medio-2026",
             "dobro-ss",
@@ -566,6 +411,12 @@
         "O trabalhador tem direito a subsídio de Natal de valor igual a um mês de retribuição, que deve ser pago até 15 de Dezembro de cada ano.",
         "o trabalhador tem direito a subsídio de férias"
       ]
+    },
+    {
+      "sobre": "As tabelas de retenção na fonte mudaram em 2026; as que aqui estão valem desde 1 de janeiro de 2026.",
+      "fonte": "Despacho n.º 233-A/2026, de 6 de janeiro",
+      "url": "https://files.diariodarepublica.pt/2s/2026/01/003000001/0000200010.pdf",
+      "citacao": "O presente despacho entra em vigor no dia seguinte ao da sua publicação e produz efeitos a partir de 1 de janeiro de 2026."
     }
   ]
 }
