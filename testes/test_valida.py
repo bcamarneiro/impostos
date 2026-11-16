@@ -835,3 +835,118 @@ def test_pagina_sem_titulo_falha(tmp_path):
         assert any(e.startswith(campo) for e in erros), (campo, erros)
     erros = sem_caminho(problemas(tmp_path, pagina_boa(), "outro.json"), "outro.json")
     assert any(e.startswith("id") for e in erros), erros
+
+
+# ---------- o tipo soma ----------
+
+def soma_boa():
+    return {
+        "tipo": "soma",
+        "id": "soma",
+        "titulo": "Quanto pagas ao todo",
+        "texto": ["Juntas o que pagas em cada imposto."],
+        "numeros": [
+            oficial("taxa-s", 10),
+            calculado("total-s", 120, ["taxa-s", "escada:degrau-a"]),
+        ],
+    }
+
+
+def erros_da_soma(pasta, soma, escada=True, nome="soma.json"):
+    """Escreve a soma e, ao lado dela, a escada boa (se `escada`); devolve os problemas
+    sem o caminho. O validador resolve a `escada:` pela pasta ao lado do ficheiro."""
+    ao_lado = pasta / "escada.json"
+    if escada:
+        ao_lado.write_text(json.dumps(escada_boa(), ensure_ascii=False), encoding="utf-8")
+    elif ao_lado.exists():
+        ao_lado.unlink()
+    return sem_caminho(problemas(pasta, soma, nome), nome)
+
+
+def test_soma_boa_passa(tmp_path):
+    # Um calculado que mistura um id local e um degrau da escada.
+    assert erros_da_soma(tmp_path, soma_boa()) == []
+    # O `apoio` é opcional e tem as regras de sempre.
+    soma = soma_boa()
+    soma["apoio"] = [entrada_de_apoio()]
+    assert erros_da_soma(tmp_path, soma) == []
+    soma["apoio"][0]["url"] = "https://exemplo.com/x"
+    erros = erros_da_soma(tmp_path, soma)
+    assert any(e.startswith("apoio[0].url") for e in erros), erros
+    # `titulo` é um rótulo: sem limite de frase.
+    soma = soma_boa()
+    soma["titulo"] = frase(30)
+    assert erros_da_soma(tmp_path, soma) == []
+
+
+def test_soma_parcela_da_escada_que_nao_existe_falha(tmp_path):
+    soma = soma_boa()
+    soma["numeros"][1]["parcelas"] = ["taxa-s", "escada:degrau-que-nao-existe"]
+    erros = erros_da_soma(tmp_path, soma)
+    assert any(e.startswith("numeros[1].parcelas") and "degrau-que-nao-existe" in e for e in erros), erros
+    assert not any(e.startswith("numeros[0]") for e in erros), erros
+    # Sem o prefixo, um id da escada não é um id desta soma.
+    soma = soma_boa()
+    soma["numeros"][1]["parcelas"] = ["taxa-s", "degrau-a"]
+    erros = erros_da_soma(tmp_path, soma)
+    assert any(e.startswith("numeros[1].parcelas") for e in erros), erros
+
+
+def test_soma_parcela_da_escada_sem_escada_ao_lado_falha(tmp_path):
+    erros = erros_da_soma(tmp_path, soma_boa(), escada=False)
+    assert any(e.startswith("numeros[1].parcelas") for e in erros), erros
+    assert not any(e.startswith("numeros[0]") for e in erros), erros
+
+
+def test_soma_parcela_com_id_de_degrau_ou_de_numero_da_escada_passa(tmp_path):
+    # `degrau-b` é um degrau calculado do caso; `salario-a` e `taxa-a` são `numeros` da escada.
+    for id_ in ("degrau-a", "degrau-b", "salario-a", "taxa-a"):
+        soma = soma_boa()
+        soma["numeros"][1]["parcelas"] = ["taxa-s", f"escada:{id_}"]
+        assert erros_da_soma(tmp_path, soma) == [], id_
+
+
+def test_soma_so_com_parcelas_locais_passa_sem_escada(tmp_path):
+    soma = soma_boa()
+    soma["numeros"][1]["parcelas"] = ["taxa-s"]
+    assert erros_da_soma(tmp_path, soma) == []
+    assert erros_da_soma(tmp_path, soma, escada=False) == []
+    # Um id local que não existe continua a falhar.
+    soma["numeros"][1]["parcelas"] = ["taxa-s", "id-que-nao-existe"]
+    erros = erros_da_soma(tmp_path, soma, escada=False)
+    assert any(e.startswith("numeros[1].parcelas") for e in erros), erros
+
+
+def test_soma_sem_numeros_ou_sem_obrigatorios_falha(tmp_path):
+    soma = soma_boa()
+    soma["numeros"] = []
+    assert any(e.startswith("numeros") for e in erros_da_soma(tmp_path, soma))
+    for campo in ("titulo", "texto", "numeros"):
+        soma = soma_boa()
+        del soma[campo]
+        erros = erros_da_soma(tmp_path, soma)
+        assert any(e.startswith(campo) for e in erros), (campo, erros)
+    # O id da soma é o nome do ficheiro.
+    erros = erros_da_soma(tmp_path, soma_boa(), nome="outra-soma.json")
+    assert any(e.startswith("id") for e in erros), erros
+
+
+def test_soma_texto_segue_as_regras_de_linguagem(tmp_path):
+    soma = soma_boa()
+    soma["texto"] = [frase(20)]
+    assert erros_da_soma(tmp_path, soma) == []
+    soma["texto"] = [frase(21)]
+    erros = erros_da_soma(tmp_path, soma)
+    assert any(e.startswith("texto") and "21 palavras" in e for e in erros), erros
+    soma = soma_boa()
+    soma["texto"] = ["Este imposto é um roubo."]
+    erros = erros_da_soma(tmp_path, soma)
+    assert any(e.startswith("texto") and "roubo" in e for e in erros), erros
+
+
+def test_soma_numero_segue_as_regras_dos_numeros(tmp_path):
+    soma = soma_boa()
+    soma["numeros"][0]["url"] = "https://exemplo.com/x"
+    erros = erros_da_soma(tmp_path, soma)
+    assert any(e.startswith("numeros[0].url") for e in erros), erros
+    assert not any(e.startswith("numeros[1]") for e in erros), erros
