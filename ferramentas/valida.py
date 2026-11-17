@@ -423,9 +423,45 @@ def parcelas_da_escada(caminho):
     return verifica
 
 
+def degraus_por_id(escada):
+    """Os degraus da escada por id: os dos casos e, se faltarem, os de `numeros`."""
+    degraus = {}
+    for c in escada.get("casos") or []:
+        for g in (c.get("degraus") or []) if isinstance(c, dict) else []:
+            if isinstance(g, dict) and isinstance(g.get("id"), str):
+                degraus[g["id"]] = g
+    for g in escada.get("numeros") or []:
+        if isinstance(g, dict) and isinstance(g.get("id"), str):
+            degraus.setdefault(g["id"], g)
+    return degraus
+
+
+def confere_conta(ficha, escada, erros):
+    """Refaz a conta de cada número calculado: soma dos valores dos degraus apontados
+    pelas parcelas `escada:<id>` (as outras parcelas ficam fora) contra o `valor`."""
+    degraus = degraus_por_id(escada)
+    for i, n in enumerate(ficha.get("numeros") or []):
+        if not isinstance(n, dict) or n.get("tipo") != "calculado":
+            continue
+        ids = [p[len("escada:"):] for p in n.get("parcelas") or []
+               if isinstance(p, str) and p.startswith("escada:")]
+        v = n.get("valor")
+        if not ids or isinstance(v, bool) or not isinstance(v, (int, float)):
+            continue
+        valores = [degraus.get(id_, {}).get("valor") for id_ in ids]
+        if any(isinstance(x, bool) or not isinstance(x, (int, float)) for x in valores):
+            continue
+        soma = sum(valores)
+        if abs(soma - v) > 0.005:
+            erros.append((f"numeros[{i}].valor", f"não bate com a escada: {v} contra {round(soma, 2)}"))
+
+
 def confere_soma(ficha, caminho, regras, erros):
     confere_base(ficha, caminho, "soma", erros)
     confere_apoio_e_numeros(ficha, regras, erros, parcelas_verifica=parcelas_da_escada(caminho))
+    escada, motivo = le_escada(caminho.parent / "escada.json")
+    if not motivo and isinstance(ficha.get("numeros"), list):
+        confere_conta(ficha, escada, erros)
 
 
 def confere_pagina(ficha, caminho, regras, erros):
