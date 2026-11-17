@@ -47,5 +47,16 @@
     "fonte": "Código do IMI, artigo 1.º, n.º 1, Portal das Finanças",
     "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi1.aspx",
     "citacao": "constituindo receita dos municípios onde os mesmos se localizam."
-  }
+  },
+  "apoio": [
+    {
+      "sobre": "Quando é que o valor patrimonial das casas é reavaliado.",
+      "fonte": "Código do IMI, artigo 138.º, n.os 1 a 3 (atualização periódica), Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi138.aspx",
+      "citacao": [
+        "são atualizados trienalmente por aplicação de um coeficiente correspondente a 75 % do fator de atualização",
+        "são os fixados anualmente por portaria do membro do Governo responsável pela área das finanças"
+      ]
+    }
+  ]
 }
