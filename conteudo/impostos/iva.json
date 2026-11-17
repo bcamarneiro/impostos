@@ -4,7 +4,8 @@
   "nome_oficial": "Imposto sobre o Valor Acrescentado",
   "nome_simples": "IVA",
   "o_que_e": [
-    "É o imposto que pagas sempre que compras um bem ou um serviço."
+    "É o imposto que pagas quando compras um bem ou um serviço.",
+    "Há bens e serviços isentos de IVA, como os serviços médicos."
   ],
   "de_onde_vem": [
     "Já vem dentro do preço.",
@@ -33,9 +34,9 @@
       "ano": 2026,
       "ambito": "continente",
       "tipo": "oficial",
-      "fonte": "Código do IVA, art. 18.º, n.º 1, al. c), e Lista II, verba 3.1",
+      "fonte": "Código do IVA, art. 18.º, n.º 1, al. c)",
       "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/pages/iva18.aspx",
-      "consultado": "2026-11-14",
+      "consultado": "2026-11-17",
       "citacao": "c) Para as restantes importações, transmissões de bens e prestações de serviços, a taxa de 23%.",
       "exemplo": {
         "texto": "As bebidas alcoólicas e os refrigerantes no restaurante pagam a taxa normal.",
@@ -54,10 +55,10 @@
       "tipo": "oficial",
       "fonte": "Código do IVA, art. 18.º, n.º 1, al. b), e Lista II, verba 3.1",
       "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/pages/iva18.aspx",
-      "consultado": "2026-11-14",
+      "consultado": "2026-11-17",
       "citacao": "b) Para as importações, transmissões de bens e prestações de serviços constantes da lista II anexa a este diploma, a taxa de 13%;",
       "exemplo": {
-        "texto": "A comida e as bebidas do restaurante pagam a taxa intermédia, menos as alcoólicas e os refrigerantes.",
+        "texto": "No restaurante, a comida e as bebidas que não são alcoólicas nem refrigerantes pagam a taxa intermédia. As alcoólicas e os refrigerantes pagam a taxa normal.",
         "fonte": "Código do IVA, Lista II, verba 3.1",
         "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/Pages/c-iva-listas.aspx",
         "citacao": "3.1 - Prestações de serviços de alimentação e bebidas, com exclusão das bebidas alcoólicas e refrigerantes."
@@ -73,7 +74,7 @@
       "tipo": "oficial",
       "fonte": "Código do IVA, art. 18.º, n.º 1, al. a), e Lista I, verba 1.1.5",
       "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/pages/iva18.aspx",
-      "consultado": "2026-11-14",
+      "consultado": "2026-11-17",
       "citacao": "a) Para as importações, transmissões de bens e prestações de serviços constantes da lista I anexa a este diploma, a taxa de 6%;",
       "exemplo": {
         "texto": "O pão paga a taxa reduzida.",
@@ -85,6 +86,15 @@
   ],
   "glossario": [],
   "apoio": [
+    {
+      "sobre": "Há bens e serviços isentos de IVA, como os serviços médicos.",
+      "fonte": "Código do IVA, art. 9.º, n.º 2 (isenções nas operações internas)",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/pages/iva9.aspx",
+      "citacao": [
+        "Estão isentas do imposto:",
+        "As prestações de serviços médicos e sanitários e as operações com elas estreitamente conexas efectuadas por estabelecimentos hospitalares, clínicas, dispensários e similares;"
+      ]
+    },
     {
       "sobre": "Já vem dentro do preço.",
       "fonte": "Decreto-Lei n.º 138/90, art. 1.º, n.º 5, na redacção do Decreto-Lei n.º 162/99 (Diário da República, I-A, n.º 111, 13/05/1999, PDF)",
