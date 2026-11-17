@@ -3,8 +3,10 @@
   "id": "escada",
   "titulo": "Do que a empresa paga ao que te cai na conta",
   "texto": [
-    "Esta página segue três salários de um mês de trabalho. Vai do que a empresa paga por ti ao que te cai na conta. Os três salários são o mínimo, o médio e o dobro do médio.",
-    "As contas supõem que és solteiro, sem dependentes, e trabalhas no continente. O salário é pago 14 vezes por ano: 12 meses e dois subsídios, de Natal e de férias. O IRS aqui é a retenção na fonte: o desconto do imposto que sai no salário, todos os meses. As contas finais do IRS fazem-se no ano seguinte, na declaração. A ficha do IRS já explica isso."
+    "Esta página segue três salários de um mês de trabalho. Vai do que a empresa paga por ti ao que te cai na conta. Os três salários são o mínimo, o regular e o dobro do regular.",
+    "As contas supõem que és solteiro, sem dependentes, e trabalhas no continente. Os salários são pagos 14 vezes por ano: 12 meses e dois subsídios, de Natal e de férias. As contas são as de um mês normal, sem subsídios. O salário regular é a média do INE para um mês normal. Conta também quem trabalha a tempo parcial.",
+    "O IRS aqui é a retenção na fonte: o desconto do imposto que sai no salário, todos os meses. As contas finais do IRS fazem-se no ano seguinte, na declaração. A ficha do IRS já explica isso. Em 2026, a retenção mensal fica acima do IRS final. Quem descontou a mais vê a diferença na declaração do ano seguinte.",
+    "Em novembro de 2026 retêm metade: só 50 % do IRS, de 1 a 30 de novembro. De 1 de dezembro volta a tabela cheia. No salário regular, são 76,13 € em vez de 152,26 €. No dobro, são 306,25 € em vez de 612,50 €. No salário mínimo, o IRS é 0 €."
   ],
   "glossario": [
     {
@@ -27,17 +29,20 @@
       "citacao": "o presente decreto-lei determina o aumento da RMMG para € 920,00, com efeitos a partir de 1 de janeiro de 2026"
     },
     {
-      "id": "salario-medio-mensal-2026",
-      "rotulo": "Remuneração bruta total mensal média por trabalhador (por posto de trabalho), trimestre terminado em setembro de 2026",
-      "valor": 1696,
+      "id": "salario-regular-mensal-2026",
+      "rotulo": "Remuneração regular mensal média por trabalhador (por posto de trabalho, conta também quem trabalha a tempo parcial), num mês normal, sem subsídios de férias nem de Natal, trimestre terminado em setembro de 2026",
+      "valor": 1434,
       "unidade": "€",
       "ano": 2026,
       "ambito": "nacional",
       "tipo": "oficial",
-      "consultado": "2026-11-15",
+      "consultado": "2026-11-16",
       "fonte": "INE, Destaque «Remuneração bruta mensal média por trabalhador», 3.º trimestre de 2026, 13 de novembro de 2026",
-      "url": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_destaques&DESTAQUESdest_boui=771915817&DESTAQUESmodo=2&xlang=pt",
-      "citacao": "A remuneração bruta total mensal média por trabalhador (por posto de trabalho ) aumentou 4,9%, para 1 696 Euros, no trimestre terminado em setembro de 2026"
+      "url": "https://ine.pt/ngt_server/attachfileu.jsp?att_display=n&att_download=y&look_parentBoui=828725406",
+      "citacao": [
+        "A componente regular e a componente base daquela remuneração aumentaram 5,1% e 5,2%, situando-se em 1 434 Euros e 1 342 Euros, respetivamente.",
+        "A remuneração bruta regular mensal média por trabalhador exclui, entre outras componentes salariais, os subsídios de férias e de Natal"
+      ]
     },
     {
       "id": "ss-taxa-trabalhador",
@@ -66,16 +71,16 @@
       "citacao": "23,75% são pagas pela entidade empregadora;"
     },
     {
-      "id": "dobro-salario-medio-2026",
-      "rotulo": "O dobro do salário médio mensal",
-      "valor": 3392,
+      "id": "dobro-salario-regular-2026",
+      "rotulo": "O dobro do salário regular mensal",
+      "valor": 2868,
       "unidade": "€",
       "ano": 2026,
       "ambito": "nacional",
       "tipo": "calculado",
-      "conta": "1 696 € × 2",
+      "conta": "1 434 € × 2",
       "parcelas": [
-        "salario-medio-mensal-2026"
+        "salario-regular-mensal-2026"
       ]
     },
     {
@@ -106,7 +111,7 @@
     },
     {
       "id": "retencao-medio-taxa",
-      "rotulo": "Taxa de retenção na fonte do IRS para um salário de 1 696 € por mês, não casado sem dependentes, continente",
+      "rotulo": "Taxa de retenção na fonte do IRS para um salário de 1 434 € por mês, não casado sem dependentes, continente",
       "valor": 24.1,
       "unidade": "%",
       "ano": 2026,
@@ -122,7 +127,7 @@
     },
     {
       "id": "retencao-medio-parcela",
-      "rotulo": "Parcela a abater na tabela de retenção na fonte do IRS para um salário de 1 696 € por mês, não casado sem dependentes, continente",
+      "rotulo": "Parcela a abater na tabela de retenção na fonte do IRS para um salário de 1 434 € por mês, não casado sem dependentes, continente",
       "valor": 193.33,
       "unidade": "€",
       "ano": 2026,
@@ -135,8 +140,8 @@
     },
     {
       "id": "retencao-dobro-taxa",
-      "rotulo": "Taxa de retenção na fonte do IRS para um salário de 3 392 € por mês, não casado sem dependentes, continente",
-      "valor": 39.69,
+      "rotulo": "Taxa de retenção na fonte do IRS para um salário de 2 868 € por mês, não casado sem dependentes, continente",
+      "valor": 38.36,
       "unidade": "%",
       "ano": 2026,
       "ambito": "continente",
@@ -144,12 +149,12 @@
       "fonte": "Despacho n.º 233-A/2026, de 6 de janeiro, Tabela I (não casado sem dependentes ou casado dois titulares)",
       "url": "https://files.diariodarepublica.pt/2s/2026/01/003000001/0000200010.pdf",
       "consultado": "2026-11-16",
-      "citacao": "Até 5 547,00 39,69 % 531,62 21,43 30,1 %"
+      "citacao": "Até 3 305,00 38,36 % 487,66 21,43 23,6 %"
     },
     {
       "id": "retencao-dobro-parcela",
-      "rotulo": "Parcela a abater na tabela de retenção na fonte do IRS para um salário de 3 392 € por mês, não casado sem dependentes, continente",
-      "valor": 531.62,
+      "rotulo": "Parcela a abater na tabela de retenção na fonte do IRS para um salário de 2 868 € por mês, não casado sem dependentes, continente",
+      "valor": 487.66,
       "unidade": "€",
       "ano": 2026,
       "ambito": "continente",
@@ -157,7 +162,7 @@
       "fonte": "Despacho n.º 233-A/2026, de 6 de janeiro, Tabela I (não casado sem dependentes ou casado dois titulares)",
       "url": "https://files.diariodarepublica.pt/2s/2026/01/003000001/0000200010.pdf",
       "consultado": "2026-11-16",
-      "citacao": "Até 5 547,00 39,69 % 531,62 21,43 30,1 %"
+      "citacao": "Até 3 305,00 38,36 % 487,66 21,43 23,6 %"
     }
   ],
   "casos": [
@@ -211,7 +216,7 @@
         },
         {
           "id": "minimo-irs",
-          "rotulo": "O IRS que retêm no salário deste mês",
+          "rotulo": "O IRS que retêm no teu salário, com a tabela cheia",
           "valor": 0,
           "unidade": "€",
           "ano": 2026,
@@ -243,20 +248,20 @@
     },
     {
       "id": "caso-medio",
-      "rotulo": "Ganhas o salário médio",
-      "salario": "salario-medio-mensal-2026",
+      "rotulo": "Ganhas o salário regular",
+      "salario": "salario-regular-mensal-2026",
       "degraus": [
         {
           "id": "medio-custo-empresa",
           "rotulo": "O que a empresa paga por ti num mês",
-          "valor": 2098.8,
+          "valor": 1774.58,
           "unidade": "€",
           "ano": 2026,
           "ambito": "continente",
           "tipo": "calculado",
-          "conta": "1 696 € + 1 696 € × 23,75 % = 1 696 € + 402,80 €",
+          "conta": "1 434 € + 1 434 € × 23,75 % = 1 434 € + 340,58 €",
           "parcelas": [
-            "salario-medio-mensal-2026",
+            "salario-regular-mensal-2026",
             "ss-taxa-patrao",
             "medio-parte-patrao"
           ]
@@ -264,42 +269,42 @@
         {
           "id": "medio-parte-patrao",
           "rotulo": "A parte do patrão para a Segurança Social, num mês",
-          "valor": 402.8,
+          "valor": 340.58,
           "unidade": "€",
           "ano": 2026,
           "ambito": "continente",
           "tipo": "calculado",
-          "conta": "1 696 € × 23,75 %",
+          "conta": "1 434 € × 23,75 % = 340,575 €, arredondado a 340,58 €",
           "parcelas": [
-            "salario-medio-mensal-2026",
+            "salario-regular-mensal-2026",
             "ss-taxa-patrao"
           ]
         },
         {
           "id": "medio-ss",
           "rotulo": "A tua Segurança Social, num mês",
-          "valor": 186.56,
+          "valor": 157.74,
           "unidade": "€",
           "ano": 2026,
           "ambito": "continente",
           "tipo": "calculado",
-          "conta": "1 696 € × 11 %",
+          "conta": "1 434 € × 11 %",
           "parcelas": [
-            "salario-medio-mensal-2026",
+            "salario-regular-mensal-2026",
             "ss-taxa-trabalhador"
           ]
         },
         {
           "id": "medio-irs",
-          "rotulo": "O IRS que retêm no salário deste mês",
-          "valor": 215.41,
+          "rotulo": "O IRS que retêm no teu salário, com a tabela cheia",
+          "valor": 152.26,
           "unidade": "€",
           "ano": 2026,
           "ambito": "continente",
           "tipo": "calculado",
-          "conta": "1 696 € × 24,10 % − 193,33 € = 408,736 € − 193,33 € = 215,406 €, arredondado a 215,41 €",
+          "conta": "1 434 € × 24,10 % − 193,33 € = 345,594 € − 193,33 € = 152,264 €, arredondado a 152,26 €",
           "parcelas": [
-            "salario-medio-mensal-2026",
+            "salario-regular-mensal-2026",
             "retencao-medio-taxa",
             "retencao-medio-parcela"
           ]
@@ -307,14 +312,14 @@
         {
           "id": "medio-cai-na-conta",
           "rotulo": "O que te cai na conta, por mês",
-          "valor": 1294.03,
+          "valor": 1124,
           "unidade": "€",
           "ano": 2026,
           "ambito": "continente",
           "tipo": "calculado",
-          "conta": "1 696 € − 186,56 € − 215,41 € = 1 294,03 €",
+          "conta": "1 434 € − 157,74 € − 152,26 € = 1 124 €",
           "parcelas": [
-            "salario-medio-mensal-2026",
+            "salario-regular-mensal-2026",
             "medio-ss",
             "medio-irs"
           ]
@@ -323,20 +328,20 @@
     },
     {
       "id": "caso-dobro-do-medio",
-      "rotulo": "Ganhas o dobro do salário médio",
-      "salario": "dobro-salario-medio-2026",
+      "rotulo": "Ganhas o dobro do salário regular",
+      "salario": "dobro-salario-regular-2026",
       "degraus": [
         {
           "id": "dobro-custo-empresa",
           "rotulo": "O que a empresa paga por ti num mês",
-          "valor": 4197.6,
+          "valor": 3549.15,
           "unidade": "€",
           "ano": 2026,
           "ambito": "continente",
           "tipo": "calculado",
-          "conta": "3 392 € + 3 392 € × 23,75 % = 3 392 € + 805,60 €",
+          "conta": "2 868 € + 2 868 € × 23,75 % = 2 868 € + 681,15 €",
           "parcelas": [
-            "dobro-salario-medio-2026",
+            "dobro-salario-regular-2026",
             "ss-taxa-patrao",
             "dobro-parte-patrao"
           ]
@@ -344,42 +349,42 @@
         {
           "id": "dobro-parte-patrao",
           "rotulo": "A parte do patrão para a Segurança Social, num mês",
-          "valor": 805.6,
+          "valor": 681.15,
           "unidade": "€",
           "ano": 2026,
           "ambito": "continente",
           "tipo": "calculado",
-          "conta": "3 392 € × 23,75 %",
+          "conta": "2 868 € × 23,75 %",
           "parcelas": [
-            "dobro-salario-medio-2026",
+            "dobro-salario-regular-2026",
             "ss-taxa-patrao"
           ]
         },
         {
           "id": "dobro-ss",
           "rotulo": "A tua Segurança Social, num mês",
-          "valor": 373.12,
+          "valor": 315.48,
           "unidade": "€",
           "ano": 2026,
           "ambito": "continente",
           "tipo": "calculado",
-          "conta": "3 392 € × 11 %",
+          "conta": "2 868 € × 11 %",
           "parcelas": [
-            "dobro-salario-medio-2026",
+            "dobro-salario-regular-2026",
             "ss-taxa-trabalhador"
           ]
         },
         {
           "id": "dobro-irs",
-          "rotulo": "O IRS que retêm no salário deste mês",
-          "valor": 814.66,
+          "rotulo": "O IRS que retêm no teu salário, com a tabela cheia",
+          "valor": 612.5,
           "unidade": "€",
           "ano": 2026,
           "ambito": "continente",
           "tipo": "calculado",
-          "conta": "3 392 € × 39,69 % − 531,62 € = 1 346,2848 € − 531,62 € = 814,6648 €, arredondado a 814,66 €",
+          "conta": "2 868 € × 38,36 % − 487,66 € = 1 100,1648 € − 487,66 € = 612,5048 €, arredondado a 612,50 €",
           "parcelas": [
-            "dobro-salario-medio-2026",
+            "dobro-salario-regular-2026",
             "retencao-dobro-taxa",
             "retencao-dobro-parcela"
           ]
@@ -387,14 +392,14 @@
         {
           "id": "dobro-cai-na-conta",
           "rotulo": "O que te cai na conta, por mês",
-          "valor": 2204.22,
+          "valor": 1940.02,
           "unidade": "€",
           "ano": 2026,
           "ambito": "continente",
           "tipo": "calculado",
-          "conta": "3 392 € − 373,12 € − 814,66 € = 2 204,22 €",
+          "conta": "2 868 € − 315,48 € − 612,50 € = 1 940,02 €",
           "parcelas": [
-            "dobro-salario-medio-2026",
+            "dobro-salario-regular-2026",
             "dobro-ss",
             "dobro-irs"
           ]
@@ -417,6 +422,18 @@
       "fonte": "Despacho n.º 233-A/2026, de 6 de janeiro",
       "url": "https://files.diariodarepublica.pt/2s/2026/01/003000001/0000200010.pdf",
       "citacao": "O presente despacho entra em vigor no dia seguinte ao da sua publicação e produz efeitos a partir de 1 de janeiro de 2026."
+    },
+    {
+      "sobre": "Em novembro de 2026 retiveram metade: o Despacho n.º 12523-A/2026 mandou reter só 50 % de 1 a 30 de novembro; de 1 de dezembro volta a tabela cheia.",
+      "fonte": "Despacho n.º 12523-A/2026, de 14 de outubro",
+      "url": "https://files.diariodarepublica.pt/2s/2026/10/199000001/0000200003.pdf",
+      "citacao": "sendo aplicável apenas 50 % desse valor."
+    },
+    {
+      "sobre": "As contas finais do IRS de 2026 usam os escalões novos do Decreto-Lei n.º 212/2026, mais baixos do que as taxas de retenção: quem descontou a mais ao mês vê a diferença na declaração do ano seguinte.",
+      "fonte": "Código do IRS, art. 68.º, n.º 1 (redação do Decreto-Lei n.º 212/2026, de 4 de novembro)",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs68.aspx",
+      "citacao": "Até 8 342 12,20 12,200"
     }
   ]
 }
