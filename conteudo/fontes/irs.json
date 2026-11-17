@@ -229,5 +229,29 @@
     "fonte": "Lei n.º 151/2015, Lei de Enquadramento Orçamental, art. 16.º (não consignação)",
     "url": "http://www.dgo.gov.pt/legislacao/Documents/Lei_151-2015_LEO.pdf",
     "citacao": "Não pode afetar -se o produto de quaisquer receitas à cobertura de determinadas despesas."
-  }
+  },
+  "apoio": [
+    {
+      "sobre": "O desconto de IRS no salário de cada mês segue tabelas de retenção próprias.",
+      "fonte": "Despacho n.º 233-A/2026, de 6 de janeiro, n.º 1 e sumário (tabelas de retenção na fonte, trabalho dependente, continente)",
+      "url": "https://files.diariodarepublica.pt/2s/2026/01/003000001/0000200010.pdf",
+      "citacao": [
+        "Aprova as tabelas de retenção na fonte sobre rendimentos do trabalho dependente",
+        "São aprovadas as seguintes tabelas de retenção na fonte, em euros, para vigorarem a partir de 1 de janeiro de 2026",
+        "aplicáveis aos rendimentos do trabalho dependente, auferidos por titulares sem deficiência"
+      ]
+    },
+    {
+      "sobre": "No ano seguinte, a declaração acerta as contas: o imposto retido deduz-se ao imposto devido.",
+      "fonte": "Código do IRS, artigo 78.º, n.º 2, Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs78.aspx",
+      "citacao": "São ainda deduzidos à coleta os pagamentos por conta do imposto e as importâncias retidas na fonte que tenham aquela natureza, respeitantes ao mesmo período de tributação"
+    },
+    {
+      "sobre": "No ano seguinte, a declaração acerta as contas: o imposto retido deduz-se ao imposto devido.",
+      "fonte": "Código do IRS, artigo 96.º, n.º 1, Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs96.aspx",
+      "citacao": "A diferença entre o imposto devido a final e o que tiver sido entregue nos cofres do Estado em resultado de retenção na fonte"
+    }
+  ]
 }
