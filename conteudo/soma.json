@@ -1,64 +1,190 @@
 {
   "tipo": "soma",
   "id": "soma",
-  "titulo": "Quanto pago de impostos ao todo?",
+  "titulo": "Quanto sai antes de o dinheiro te cair na conta?",
   "texto": [
-    "Aqui só entra o que sai do teu salário antes de cair na conta. É a Segurança Social do mês mais a retenção na fonte do IRS desse mês.",
-    "As contas são as da página do salário: um mês, solteiro, sem dependentes, no continente. Os três salários são o mínimo, o médio e o dobro do médio.",
+    "Aqui entra o que sai antes de o dinheiro cair na conta: a tua Segurança Social, a parte do patrão e o IRS retido.",
+    "As contas são as da página «Do que a empresa paga ao que te cai na conta»: um mês normal, solteiro, sem dependentes, no continente. Os salários são o mínimo, o regular e o dobro do regular. O IRS é o da tabela cheia. Em novembro de 2026, retêm metade.",
     "O que pagas nas compras não entra aqui. É o caso do IVA e do imposto dos combustíveis. Já vêm dentro do preço.",
-    "Para onde vai o dinheiro que sai do salário está na página «Para onde vai o dinheiro». Um dia, o simulador fará estas contas para ti."
+    "O que sai para a Segurança Social fica nela: vê as fichas «Segurança Social (a tua parte)» e «Segurança Social (a parte do patrão)». O IRS não tem destino próprio: vê «Para onde vai o dinheiro»."
   ],
   "glossario": [
     {
       "termo": "Segurança Social",
-      "explicacao": "É o sistema que recebe o desconto do teu salário e paga pensões e subsídios."
+      "explicacao": "É o sistema que recebe o desconto do teu salário e a parte do patrão, e paga pensões e subsídios."
     },
     {
       "termo": "retenção na fonte",
-      "explicacao": "É o imposto que o patrão desconta do teu salário e entrega ao Estado, todos os meses."
+      "explicacao": "É o IRS que o patrão desconta do teu salário e entrega ao Estado, todos os meses."
     }
   ],
   "numeros": [
     {
       "id": "soma-minimo",
-      "rotulo": "O que sai do salário mínimo num mês, antes de cair na conta: Segurança Social e IRS retido",
-      "valor": 101.2,
       "unidade": "€",
       "ano": 2026,
       "ambito": "continente",
       "tipo": "calculado",
-      "conta": "101,20 € + 0 € = 101,20 €",
+      "rotulo": "O que sai do teu salário com o salário mínimo, num mês, antes de cair na conta: a tua Segurança Social e o IRS retido",
+      "valor": 101.2,
+      "conta": "101,20 € + 0,00 € = 101,20 €",
       "parcelas": [
         "escada:minimo-ss",
         "escada:minimo-irs"
       ]
     },
     {
-      "id": "soma-medio",
-      "rotulo": "O que sai do salário médio num mês, antes de cair na conta: Segurança Social e IRS retido",
-      "valor": 401.97,
+      "id": "soma-minimo-custo",
       "unidade": "€",
       "ano": 2026,
       "ambito": "continente",
       "tipo": "calculado",
-      "conta": "186,56 € + 215,41 € = 401,97 €",
+      "rotulo": "O que a empresa paga por ti com o salário mínimo, num mês: o salário e a parte do patrão para a Segurança Social",
+      "valor": 1138.5,
+      "conta": "920,00 € + 218,50 € = 1 138,50 €",
+      "parcelas": [
+        "escada:minimo-custo-empresa"
+      ]
+    },
+    {
+      "id": "soma-minimo-empresa",
+      "unidade": "€",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "rotulo": "O que sai do que a empresa paga com o salário mínimo, num mês, antes de cair na conta: a parte do patrão, a tua Segurança Social e o IRS retido",
+      "valor": 319.7,
+      "conta": "218,50 € + 101,20 € + 0,00 € = 319,70 €",
+      "parcelas": [
+        "escada:minimo-parte-patrao",
+        "escada:minimo-ss",
+        "escada:minimo-irs"
+      ]
+    },
+    {
+      "id": "soma-minimo-por-100",
+      "unidade": "€",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "rotulo": "De cada 100 € que a empresa paga por ti com o salário mínimo, quanto sai antes de cair na conta",
+      "valor": 28.08,
+      "conta": "319,70 € ÷ 1 138,50 € × 100 € = 28,08 €",
+      "parcelas": [
+        "soma-minimo-custo",
+        "soma-minimo-empresa"
+      ]
+    },
+    {
+      "id": "soma-regular",
+      "unidade": "€",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "rotulo": "O que sai do teu salário com o salário regular, num mês, antes de cair na conta: a tua Segurança Social e o IRS retido",
+      "valor": 310.0,
+      "conta": "157,74 € + 152,26 € = 310,00 €",
       "parcelas": [
         "escada:medio-ss",
         "escada:medio-irs"
       ]
     },
     {
-      "id": "soma-dobro",
-      "rotulo": "O que sai do dobro do salário médio num mês, antes de cair na conta: Segurança Social e IRS retido",
-      "valor": 1187.78,
+      "id": "soma-regular-custo",
       "unidade": "€",
       "ano": 2026,
       "ambito": "continente",
       "tipo": "calculado",
-      "conta": "373,12 € + 814,66 € = 1 187,78 €",
+      "rotulo": "O que a empresa paga por ti com o salário regular, num mês: o salário e a parte do patrão para a Segurança Social",
+      "valor": 1774.58,
+      "conta": "1 434,00 € + 340,58 € = 1 774,58 €",
+      "parcelas": [
+        "escada:medio-custo-empresa"
+      ]
+    },
+    {
+      "id": "soma-regular-empresa",
+      "unidade": "€",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "rotulo": "O que sai do que a empresa paga com o salário regular, num mês, antes de cair na conta: a parte do patrão, a tua Segurança Social e o IRS retido",
+      "valor": 650.58,
+      "conta": "340,58 € + 157,74 € + 152,26 € = 650,58 €",
+      "parcelas": [
+        "escada:medio-parte-patrao",
+        "escada:medio-ss",
+        "escada:medio-irs"
+      ]
+    },
+    {
+      "id": "soma-regular-por-100",
+      "unidade": "€",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "rotulo": "De cada 100 € que a empresa paga por ti com o salário regular, quanto sai antes de cair na conta",
+      "valor": 36.66,
+      "conta": "650,58 € ÷ 1 774,58 € × 100 € = 36,66 €",
+      "parcelas": [
+        "soma-regular-custo",
+        "soma-regular-empresa"
+      ]
+    },
+    {
+      "id": "soma-dobro",
+      "unidade": "€",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "rotulo": "O que sai do teu salário com o dobro do salário regular, num mês, antes de cair na conta: a tua Segurança Social e o IRS retido",
+      "valor": 927.98,
+      "conta": "315,48 € + 612,50 € = 927,98 €",
       "parcelas": [
         "escada:dobro-ss",
         "escada:dobro-irs"
+      ]
+    },
+    {
+      "id": "soma-dobro-custo",
+      "unidade": "€",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "rotulo": "O que a empresa paga por ti com o dobro do salário regular, num mês: o salário e a parte do patrão para a Segurança Social",
+      "valor": 3549.15,
+      "conta": "2 868,00 € + 681,15 € = 3 549,15 €",
+      "parcelas": [
+        "escada:dobro-custo-empresa"
+      ]
+    },
+    {
+      "id": "soma-dobro-empresa",
+      "unidade": "€",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "rotulo": "O que sai do que a empresa paga com o dobro do salário regular, num mês, antes de cair na conta: a parte do patrão, a tua Segurança Social e o IRS retido",
+      "valor": 1609.13,
+      "conta": "681,15 € + 315,48 € + 612,50 € = 1 609,13 €",
+      "parcelas": [
+        "escada:dobro-parte-patrao",
+        "escada:dobro-ss",
+        "escada:dobro-irs"
+      ]
+    },
+    {
+      "id": "soma-dobro-por-100",
+      "unidade": "€",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "rotulo": "De cada 100 € que a empresa paga por ti com o dobro do salário regular, quanto sai antes de cair na conta",
+      "valor": 45.34,
+      "conta": "1 609,13 € ÷ 3 549,15 € × 100 € = 45,34 €",
+      "parcelas": [
+        "soma-dobro-custo",
+        "soma-dobro-empresa"
       ]
     }
   ]
