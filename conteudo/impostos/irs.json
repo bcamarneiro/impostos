@@ -7,9 +7,10 @@
     "É o imposto sobre o que ganhas num ano."
   ],
   "de_onde_vem": [
-    "Quando te paga o salário, o patrão desconta uma parte do imposto. Entrega essa parte ao Estado.",
+    "Quando te paga o salário, o patrão desconta uma parte do imposto. Entrega essa parte ao Estado. O desconto de cada mês segue tabelas de retenção próprias, diferentes dos escalões abaixo.",
     "No ano seguinte, fazes a declaração dos rendimentos do ano anterior. Aí acertam-se as contas: recebes de volta o que ficou a mais, ou pagas o que falta.",
-    "A taxa sobe por escalões. Cada escalão é uma faixa de rendimento com a sua taxa. No 1.º escalão é de 12,2 %. No 9.º e último é de 48 %."
+    "O imposto final calcula-se sobre o rendimento coletável. A taxa sobe por escalões. Cada escalão é uma faixa desse rendimento, com a sua taxa. Cada taxa só incide na sua fatia, não em tudo. No 1.º escalão é de 12,2 %. No 9.º e último é de 48 %.",
+    "Para rendimentos mais altos, há ainda a taxa adicional de solidariedade."
   ],
   "para_que_serve": [
     "Quem recebe é o Estado.",
@@ -253,6 +254,14 @@
     {
       "termo": "escalão",
       "explicacao": "É uma faixa de rendimento com a sua taxa. A taxa sobe de faixa em faixa."
+    },
+    {
+      "termo": "rendimento coletável",
+      "explicacao": "É o rendimento do ano, depois de feitas as deduções e os abatimentos."
+    },
+    {
+      "termo": "taxa adicional de solidariedade",
+      "explicacao": "É uma taxa a mais, só para a parte do rendimento acima de um limite."
     }
   ],
   "apoio": [
@@ -300,6 +309,58 @@
         "O IRS deve ser pago no ano seguinte àquele a que respeitam os rendimentos",
         "As importâncias efetivamente retidas ou pagas nos termos dos artigos 98.º a 102.º são deduzidas ao valor do imposto"
       ]
+    },
+    {
+      "sobre": "O desconto de cada mês segue tabelas de retenção próprias, diferentes dos escalões abaixo.",
+      "fonte": "Despacho n.º 233-A/2026, de 6 de janeiro, n.º 1 e sumário (tabelas de retenção na fonte, trabalho dependente, continente)",
+      "url": "https://files.diariodarepublica.pt/2s/2026/01/003000001/0000200010.pdf",
+      "citacao": [
+        "Aprova as tabelas de retenção na fonte sobre rendimentos do trabalho dependente",
+        "São aprovadas as seguintes tabelas de retenção na fonte, em euros, para vigorarem a partir de 1 de janeiro de 2026"
+      ]
+    },
+    {
+      "sobre": "O imposto final calcula-se sobre o rendimento coletável.",
+      "fonte": "Código do IRS, artigo 22.º, n.º 1, Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs22.aspx",
+      "citacao": "O rendimento coletável em IRS é o que resulta do englobamento dos rendimentos das várias categorias auferidos em cada ano, depois de feitas as deduções e os abatimentos previstos nas secções seguintes"
+    },
+    {
+      "sobre": "O imposto final calcula-se sobre o rendimento coletável.",
+      "fonte": "Código do IRS, artigo 68.º, n.º 2, Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs68.aspx",
+      "citacao": "O quantitativo do rendimento coletável, quando superior a 8059 €, é dividido em duas partes"
+    },
+    {
+      "sobre": "Cada taxa só incide na sua fatia, não em tudo.",
+      "fonte": "Código do IRS, artigo 68.º, n.º 2, Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs68.aspx",
+      "citacao": [
+        "é dividido em duas partes",
+        "uma, igual ao limite do maior dos escalões que nele couber, à qual se aplica a taxa da coluna B correspondente a esse escalão",
+        "outra, igual ao excedente, a que se aplica a taxa da coluna A respeitante ao escalão imediatamente superior"
+      ]
+    },
+    {
+      "sobre": "Para rendimentos mais altos, há ainda a taxa adicional de solidariedade.",
+      "fonte": "Código do IRS, artigo 68.º-A, n.º 1, Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs68a.aspx",
+      "citacao": [
+        "Taxa adicional de solidariedade",
+        "ao quantitativo do rendimento coletável superior a (euro) 80 000 incidem as taxas adicionais de solidariedade"
+      ]
+    },
+    {
+      "sobre": "É uma taxa a mais, só para a parte do rendimento acima de um limite.",
+      "fonte": "Código do IRS, artigo 68.º-A, n.º 2, Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs68a.aspx",
+      "citacao": "O quantitativo da parte do rendimento coletável que exceda (euro) 80 000"
+    },
+    {
+      "sobre": "É o rendimento do ano, depois de feitas as deduções e os abatimentos.",
+      "fonte": "Código do IRS, artigo 22.º, n.º 1, Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs22.aspx",
+      "citacao": "depois de feitas as deduções e os abatimentos previstos nas secções seguintes"
     },
     {
       "sobre": "Quem recebe é o Estado.",
