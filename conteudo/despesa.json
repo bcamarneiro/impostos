@@ -3,10 +3,10 @@
   "id": "despesa",
   "titulo": "Para onde vai o dinheiro",
   "texto": [
-    "Esta página mostra para onde foi o dinheiro do Estado em 2026. Os valores vão de janeiro a agosto e estão repartidos por função. No total, a Administração Central gastou 64,04 mil milhões de euros. Nestes números a Segurança Social fica de fora.",
+    "Esta página mostra para onde foi o dinheiro do Estado em 2026. Os valores vão de janeiro a agosto e estão repartidos por função. No total, a Administração Central gastou 64,04 mil milhões de euros.",
+    "Nestes números a Segurança Social fica de fora. As pensões que a Segurança Social paga não estão aqui. Estão no orçamento da Segurança Social, que é à parte.",
     "Há quatro sítios maiores. Serviços gerais, com 22,3 mil milhões de euros. Saúde, com 12,4 mil milhões de euros. Proteção social, com 8,95 mil milhões de euros. Educação, com 7,45 mil milhões de euros.",
-    "Os juros da dívida já estão contados nos serviços gerais. Neste período foram 5,07 mil milhões de euros. Não os somes outra vez às funções.",
-    "Repartir por funções é uma convenção. O dinheiro vai todo para o mesmo bolo. É a execução que mostra onde foi gasto."
+    "Há ainda uma linha de ajustes contabilísticos de consolidação, com 63,3 milhões de euros. Com ela, as onze linhas somam o total. Repartir por funções é uma convenção. O dinheiro vai todo para o mesmo bolo. É a execução que mostra onde foi gasto."
   ],
   "numeros": [
     {
@@ -140,17 +140,17 @@
       "citacao": "Desporto, recreação, cultura e religião Valor executado 542200000 € 542 200 000,00 €"
     },
     {
-      "id": "despesa-juros",
-      "rotulo": "Despesa executada em Juros e outros encargos com créditos, de janeiro a agosto de 2026 (classificação por natureza, não por função)",
-      "valor": 5070600000,
+      "id": "despesa-ajustes",
+      "rotulo": "Ajustes contabilísticos de consolidação na despesa executada, de janeiro a agosto de 2026",
+      "valor": 63300000,
       "unidade": "euros",
       "ano": 2026,
       "ambito": "nacional",
       "tipo": "oficial",
-      "fonte": "Portal Mais Transparência, Execução do Orçamento do Estado 2026: Valores de despesa executados até ao momento (acumulado até agosto, atualização 31.08.2026)",
+      "fonte": "Portal Mais Transparência, Execução do Orçamento do Estado 2026: Valores da execução da despesa por função (acumulado até agosto, atualização 31.08.2026)",
       "url": "https://transparencia.gov.pt/pt/orcamento-do-estado/execucao/despesa-receita-execucao/2026/",
-      "consultado": "2026-11-15",
-      "citacao": "Juros e outros encargos com créditos Valor executado 5070600000 € 5 070 600 000,00 €"
+      "consultado": "2026-11-17",
+      "citacao": "Ajustes contabilísticos de consolidação Valor executado 63300000 € 63 300 000,00 €"
     },
     {
       "id": "despesa-total",
@@ -178,6 +178,24 @@
       "fonte": "Portal Mais Transparência, Execução do Orçamento do Estado 2026: A atualidade da execução",
       "url": "https://transparencia.gov.pt/pt/orcamento-do-estado/execucao/despesa-receita-execucao/2026/",
       "citacao": "sendo apresentada mensalmente uma descrição atualizada dos valores efetivos de receitas cobradas e despesas realizadas pela Administração Central."
+    },
+    {
+      "sobre": "As pensões que a Segurança Social paga não estão aqui.",
+      "fonte": "Guia Prático – Inscrição, Vinculação e Cessação Atividade Trabalhador/Estagiário por Conta de Outrem, ISS, I.P., v5.40, 19/05/2026",
+      "url": "https://www.seg-social.pt/ptss/pssd/documento/cmc1xlxpq00d9kl2y0p3inyft",
+      "citacao": [
+        "passa a ter direito a prestações atribuídas pela Segurança Social, nas seguintes situações",
+        "Velhice • Pensão por Velhice"
+      ]
+    },
+    {
+      "sobre": "Estão no orçamento da Segurança Social, que é à parte.",
+      "fonte": "Portal Mais Transparência, Sobre o Orçamento do Estado: O Orçamento e a Constituição (artigo 105.º)",
+      "url": "https://transparencia.gov.pt/pt/orcamento-do-estado/definicao/sobre-o-orcamento-do-estado/",
+      "citacao": [
+        "O Orçamento do Estado contém:",
+        "b) O orçamento da segurança social."
+      ]
     },
     {
       "sobre": "A Administração Central não inclui a Segurança Social.",
