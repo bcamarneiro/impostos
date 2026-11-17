@@ -847,7 +847,7 @@ def soma_boa():
         "texto": ["Juntas o que pagas em cada imposto."],
         "numeros": [
             oficial("taxa-s", 10),
-            calculado("total-s", 120, ["taxa-s", "escada:degrau-a"]),
+            calculado("total-s", 110, ["taxa-s", "escada:degrau-a"]),
         ],
     }
 
@@ -900,8 +900,10 @@ def test_soma_parcela_da_escada_sem_escada_ao_lado_falha(tmp_path):
 
 def test_soma_parcela_com_id_de_degrau_ou_de_numero_da_escada_passa(tmp_path):
     # `degrau-b` é um degrau calculado do caso; `salario-a` e `taxa-a` são `numeros` da escada.
+    valores = {"degrau-a": 110, "degrau-b": 890, "salario-a": 1000, "taxa-a": 11}
     for id_ in ("degrau-a", "degrau-b", "salario-a", "taxa-a"):
         soma = soma_boa()
+        soma["numeros"][1]["valor"] = valores[id_]
         soma["numeros"][1]["parcelas"] = ["taxa-s", f"escada:{id_}"]
         assert erros_da_soma(tmp_path, soma) == [], id_
 
@@ -950,3 +952,115 @@ def test_soma_numero_segue_as_regras_dos_numeros(tmp_path):
     erros = erros_da_soma(tmp_path, soma)
     assert any(e.startswith("numeros[0].url") for e in erros), erros
     assert not any(e.startswith("numeros[1]") for e in erros), erros
+
+
+# ---------- o tipo soma: o confronto com a escada ----------
+# O `valor` de um `calculado` é a soma dos valores dos degraus `escada:<id>` das `parcelas`
+# (tolerância de 0,005). Na `escada_boa()`: degrau-a = 110, degrau-b = 890, salario-a = 1000,
+# taxa-a = 11. As parcelas locais (como `taxa-s`) não entram na conta.
+
+def nao_batem(erros):
+    return [e for e in erros if "não bate com a escada" in e]
+
+
+def soma_com(valor, parcelas):
+    soma = soma_boa()
+    soma["numeros"][1]["valor"] = valor
+    soma["numeros"][1]["parcelas"] = parcelas
+    return soma
+
+
+def test_soma_valor_que_bate_com_a_escada_passa(tmp_path):
+    assert erros_da_soma(tmp_path, soma_com(110, ["escada:degrau-a"])) == []
+    # Com vários degraus, soma-se tudo: 110 + 890.
+    assert erros_da_soma(tmp_path, soma_com(1000, ["escada:degrau-a", "escada:degrau-b"])) == []
+    # Os `numeros` da escada também são degraus apontáveis: 1000 + 11.
+    assert erros_da_soma(tmp_path, soma_com(1011, ["escada:salario-a", "escada:taxa-a"])) == []
+
+
+def test_soma_valor_que_nao_bate_com_a_escada_falha(tmp_path):
+    erros = erros_da_soma(tmp_path, soma_com(111, ["escada:degrau-a"]))
+    assert any(e.startswith("numeros[1].valor") and "não bate com a escada" in e for e in erros), erros
+    # O erro diz os dois valores, o do número e o da escada.
+    assert any("111" in e and "110" in e for e in nao_batem(erros)), erros
+    # O número oficial ao lado não tem nada a ver com isto.
+    assert not any(e.startswith("numeros[0]") for e in erros), erros
+
+
+def test_soma_com_varios_degraus_falha_se_a_conta_nao_fecha(tmp_path):
+    # 110 + 890 = 1000, não 999 nem 1001.
+    for valor in (999, 1001, 110, 890):
+        erros = erros_da_soma(tmp_path, soma_com(valor, ["escada:degrau-a", "escada:degrau-b"]))
+        assert any(e.startswith("numeros[1].valor") for e in nao_batem(erros)), (valor, erros)
+
+
+def test_soma_confronto_tem_tolerancia_de_meio_cêntimo(tmp_path):
+    # Dentro de 0,005 passa, para um lado e para o outro.
+    for valor in (110.004, 109.996, 110.0):
+        erros = erros_da_soma(tmp_path, soma_com(valor, ["escada:degrau-a"]))
+        assert nao_batem(erros) == [], (valor, erros)
+    # Acima de 0,005 falha, para um lado e para o outro.
+    for valor in (110.01, 109.99, 110.006):
+        erros = erros_da_soma(tmp_path, soma_com(valor, ["escada:degrau-a"]))
+        assert any(e.startswith("numeros[1].valor") for e in nao_batem(erros)), (valor, erros)
+
+
+def test_soma_parcelas_locais_ficam_fora_da_conta(tmp_path):
+    # `taxa-s` vale 10, mas não conta: 10 + 110 não é 120.
+    parcelas = ["taxa-s", "escada:degrau-a"]
+    assert erros_da_soma(tmp_path, soma_com(110, parcelas)) == []
+    erros = erros_da_soma(tmp_path, soma_com(120, parcelas))
+    assert any(e.startswith("numeros[1].valor") for e in nao_batem(erros)), erros
+
+
+def test_soma_so_os_calculados_com_parcelas_da_escada_entram(tmp_path):
+    # Só parcelas locais: não há degraus para confrontar, o valor não se confere.
+    erros = erros_da_soma(tmp_path, soma_com(999, ["taxa-s"]))
+    assert nao_batem(erros) == [], erros
+    # Um número oficial não tem parcelas nem confronto, seja qual for o valor.
+    soma = soma_boa()
+    soma["numeros"][0]["valor"] = 999
+    soma["numeros"][0]["citacao"] = "O valor é de 999 %."
+    assert nao_batem(erros_da_soma(tmp_path, soma)) == []
+    # Um número oficial com `parcelas` por engano também não é conferido pela soma.
+    soma = soma_boa()
+    soma["numeros"][0]["parcelas"] = ["escada:degrau-a"]
+    soma["numeros"][0]["valor"] = 999
+    assert nao_batem(erros_da_soma(tmp_path, soma)) == []
+
+
+def test_soma_a_conta_em_texto_nao_se_valida(tmp_path):
+    soma = soma_com(110, ["escada:degrau-a"])
+    soma["numeros"][1]["conta"] = "Isto não é uma conta que bata com nada: 1 + 1 = 3."
+    assert erros_da_soma(tmp_path, soma) == []
+
+
+def test_soma_o_erro_aponta_o_numero_certo(tmp_path):
+    # Dois calculados: o primeiro bate, o segundo não; o erro é só do segundo.
+    soma = soma_boa()
+    soma["numeros"].append(calculado("outro-s", 1000, ["escada:degrau-a", "escada:degrau-b"]))
+    soma["numeros"][1]["valor"] = 110
+    soma["numeros"][2]["valor"] = 900
+    erros = erros_da_soma(tmp_path, soma)
+    assert any(e.startswith("numeros[2].valor") for e in nao_batem(erros)), erros
+    assert not any(e.startswith("numeros[1]") for e in erros), erros
+    # E ao contrário.
+    soma["numeros"][1]["valor"] = 100
+    soma["numeros"][2]["valor"] = 1000
+    erros = erros_da_soma(tmp_path, soma)
+    assert any(e.startswith("numeros[1].valor") for e in nao_batem(erros)), erros
+    assert not any(e.startswith("numeros[2]") for e in erros), erros
+
+
+def test_soma_sem_escada_ao_lado_nao_inventa_confronto(tmp_path):
+    # Sem escada o erro é o das parcelas (já testado); o confronto não corre nem rebenta.
+    erros = erros_da_soma(tmp_path, soma_com(999, ["escada:degrau-a"]), escada=False)
+    assert any(e.startswith("numeros[1].parcelas") for e in erros), erros
+    assert nao_batem(erros) == [], erros
+
+
+def test_soma_parcela_que_nao_existe_nao_conta_como_valor_a_menos(tmp_path):
+    # Um degrau que não existe é erro de `parcelas`; o confronto não o trata como zero.
+    erros = erros_da_soma(tmp_path, soma_com(110, ["escada:degrau-a", "escada:nao-existe"]))
+    assert any(e.startswith("numeros[1].parcelas") and "nao-existe" in e for e in erros), erros
+    assert nao_batem(erros) == [], erros
