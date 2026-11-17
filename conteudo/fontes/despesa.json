@@ -133,6 +133,19 @@
       "citacao": "Desporto, recreação, cultura e religião Valor executado 542200000 € 542 200 000,00 €"
     },
     {
+      "id": "despesa-ajustes",
+      "rotulo": "Ajustes contabilísticos de consolidação na despesa executada, de janeiro a agosto de 2026",
+      "valor": 63300000,
+      "unidade": "euros",
+      "ano": 2026,
+      "ambito": "nacional",
+      "tipo": "oficial",
+      "fonte": "Portal Mais Transparência, Execução do Orçamento do Estado 2026: Valores da execução da despesa por função (acumulado até agosto, atualização 31.08.2026)",
+      "url": "https://transparencia.gov.pt/pt/orcamento-do-estado/execucao/despesa-receita-execucao/2026/",
+      "consultado": "2026-11-17",
+      "citacao": "Ajustes contabilísticos de consolidação Valor executado 63300000 € 63 300 000,00 €"
+    },
+    {
       "id": "despesa-juros",
       "rotulo": "Despesa executada em Juros e outros encargos com créditos, de janeiro a agosto de 2026 (classificação por natureza, não por função)",
       "valor": 5070600000,
