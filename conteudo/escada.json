@@ -4,7 +4,7 @@
   "titulo": "Do que a empresa paga ao que te cai na conta",
   "texto": [
     "Esta página segue três salários de um mês de trabalho. Vai do que a empresa paga por ti ao que te cai na conta. Os três salários são o mínimo, o regular e o dobro do regular.",
-    "As contas supõem que és solteiro, sem dependentes, e trabalhas no continente. Os salários são pagos 14 vezes por ano: 12 meses e dois subsídios, de Natal e de férias. As contas são as de um mês normal, sem subsídios. O salário regular é a média do INE para um mês normal. Conta também quem trabalha a tempo parcial.",
+    "As contas supõem que és solteiro, sem dependentes, e trabalhas no continente. Os salários são pagos 14 vezes por ano: 12 meses e dois subsídios, de Natal e de férias. As contas são as de um mês normal, sem subsídios. O salário regular é a média do INE para um mês normal. Conta empregos, não pessoas, e não separa o tempo parcial do tempo completo.",
     "O IRS aqui é a retenção na fonte: o desconto do imposto que sai no salário, todos os meses. As contas finais do IRS fazem-se no ano seguinte, na declaração. A ficha do IRS já explica isso. Em 2026, a retenção mensal fica acima do IRS final. Quem descontou a mais vê a diferença na declaração do ano seguinte.",
     "Em novembro de 2026 retêm metade: só 50 % do IRS, de 1 a 30 de novembro. De 1 de dezembro volta a tabela cheia. No salário regular, são 76,13 € em vez de 152,26 €. No dobro, são 306,25 € em vez de 612,50 €. No salário mínimo, o IRS é 0 €."
   ],
@@ -30,7 +30,7 @@
     },
     {
       "id": "salario-regular-mensal-2026",
-      "rotulo": "Remuneração regular mensal média por trabalhador (por posto de trabalho, conta também quem trabalha a tempo parcial), num mês normal, sem subsídios de férias nem de Natal, trimestre terminado em setembro de 2026",
+      "rotulo": "Remuneração regular mensal média por trabalhador (por posto de trabalho, não separa o tempo parcial do tempo completo), num mês normal, sem subsídios de férias nem de Natal, trimestre terminado em setembro de 2026",
       "valor": 1434,
       "unidade": "€",
       "ano": 2026,
@@ -434,6 +434,16 @@
       "fonte": "Código do IRS, art. 68.º, n.º 1 (redação do Decreto-Lei n.º 212/2026, de 4 de novembro)",
       "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs68.aspx",
       "citacao": "Até 8 342 12,20 12,200"
+    },
+    {
+      "sobre": "O salário regular é a média do INE para um mês normal. Conta empregos, não pessoas, e não separa o tempo parcial do tempo completo.",
+      "fonte": "INE, Destaque «Remuneração bruta mensal média por trabalhador», 3.º trimestre de 2026, 13 de novembro de 2026, nota 1 e Nota Técnica",
+      "url": "https://ine.pt/ngt_server/attachfileu.jsp?att_display=n&att_download=y&look_parentBoui=828725406",
+      "citacao": [
+        "Cada trabalhador é contabilizado tantas vezes quanto o número de “empregos” registados na Segurança Social e na Caixa Geral de Aposentações, pelo que o total de trabalhadores corresponde ao total de postos de trabalho.",
+        "corresponde ao rácio entre o somatório do volume de remunerações pago pelas empresas e o total de trabalhadores nessas empresas",
+        "características não observadas nesta base de dados (a tempo parcial vs. a tempo completo;"
+      ]
     }
   ]
 }
