@@ -9,7 +9,8 @@
   "de_onde_vem": [
     "Pagas todos os anos, até ao fim do mês da matrícula.",
     "Nos carros mais recentes, a conta faz-se pelo tamanho do motor e pelo CO2.",
-    "Por exemplo, o primeiro degrau da tabela do tamanho do motor (até 1 250 cm³) é de 31,77 €. O primeiro degrau da tabela do CO2 é de 65,15 €. Estes dois valores são só um exemplo."
+    "Imagina um carro matriculado em 2020, com motor de 1 200 cm³ e 120 g/km de CO2 (método NEDC). Na tabela do tamanho do motor, fica no degrau «Até 1 250»: 31,77 €. Na tabela do CO2, fica no degrau «Até 120»: 65,15 €. Os dois degraus somam 92,92 €.",
+    "Matriculado depois de 1 de janeiro de 2017, o carro entra nas taxas adicionais. Estas só começam acima de 180 g/km, e este carro tem 120. Não há taxa adicional a somar. O valor final é a soma dos degraus vezes um coeficiente. Em carros de 2010 em diante, o coeficiente é 1,15. A conta é 92,92 € × 1,15 = 106,86 €."
   ],
   "para_que_serve": [
     "Uma parte do dinheiro é receita da câmara do município onde vives."
@@ -103,6 +104,62 @@
       "citacao": [
         "É da titularidade do município de residência do sujeito passivo ou equiparado a receita gerada pelo IUC",
         "70 % da componente relativa à cilindrada incidente sobre os veículos da categoria A e B"
+      ]
+    },
+    {
+      "sobre": "Na tabela do tamanho do motor, fica no degrau «Até 1 250»: 31,77 €.",
+      "fonte": "Lei n.º 82/2023, de 29 de dezembro (Diário da República, 1.ª série, n.º 250), artigo 10.º n.º 1 do Código do IUC",
+      "url": "https://files.diariodarepublica.pt/1s/2023/12/25000/0000200322.pdf",
+      "citacao": "Até 1 250 . . . . . . . . . . . . . . . . . . 31,77"
+    },
+    {
+      "sobre": "Na tabela do CO2, fica no degrau «Até 120»: 65,15 €.",
+      "fonte": "Lei n.º 82/2023, de 29 de dezembro (Diário da República, 1.ª série, n.º 250), artigo 10.º n.º 1 do Código do IUC",
+      "url": "https://files.diariodarepublica.pt/1s/2023/12/25000/0000200322.pdf",
+      "citacao": "Até 120 . . . . . . . . . . . . . . . . Até 140 . . . . . . . . . . . . . . . . . 65,15"
+    },
+    {
+      "sobre": "Matriculado depois de 1 de janeiro de 2017, o carro entra nas taxas adicionais.",
+      "fonte": "Código do IUC, artigo 10.º, n.º 2, Portal das Finanças (versão com a última atualização: Decreto-Lei n.º 161/2026)",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/Cod_download/Documents/CIUC_08_2025.pdf",
+      "citacao": "Aos veículos da categoria B cuja data da primeira matrícula no território nacional ou num Estado-Membro da União Europeia ou do Espaço Económico Europeu seja posterior a 1 de janeiro de 2017, aplicam-se as seguintes taxas adicionais"
+    },
+    {
+      "sobre": "Estas só começam acima de 180 g/km, e este carro tem 120.",
+      "fonte": "Lei n.º 82/2023, de 29 de dezembro (Diário da República, 1.ª série, n.º 250), artigo 10.º n.º 2 do Código do IUC (tabela das taxas adicionais)",
+      "url": "https://files.diariodarepublica.pt/1s/2023/12/25000/0000200322.pdf",
+      "citacao": [
+        "Mais de 180 até 250. . . . . . . . . . . . . . . . . . . . . . . . . Mais de 205 até 260  . . . . . . . . . . . . . . . . . . . . . . . 31,77",
+        "Mais de 250  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . Mais de 260. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 63,74"
+      ]
+    },
+    {
+      "sobre": "Não há taxa adicional a somar.",
+      "fonte": "Lei n.º 82/2023, de 29 de dezembro (Diário da República, 1.ª série, n.º 250), artigo 10.º n.º 2 do Código do IUC (tabela das taxas adicionais)",
+      "url": "https://files.diariodarepublica.pt/1s/2023/12/25000/0000200322.pdf",
+      "citacao": [
+        "Mais de 180 até 250. . . . . . . . . . . . . . . . . . . . . . . . . Mais de 205 até 260  . . . . . . . . . . . . . . . . . . . . . . . 31,77",
+        "Mais de 250  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . Mais de 260. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 63,74"
+      ]
+    },
+    {
+      "sobre": "O valor final é a soma dos degraus vezes um coeficiente.",
+      "fonte": "Código do IUC, artigo 10.º, n.º 3, Portal das Finanças (versão com a última atualização: Decreto-Lei n.º 161/2026)",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/Cod_download/Documents/CIUC_08_2025.pdf",
+      "citacao": [
+        "Na determinação do valor total do IUC, devem multiplicar -se à coleta obtida a partir das tabelas previstas nos números anteriores os seguintes coeficientes",
+        "em função do ano da primeira matrícula do veículo em território nacional ou num Estado -Membro da União Europeia ou do Espaço Económico Europeu"
+      ]
+    },
+    {
+      "sobre": "Em carros de 2010 em diante, o coeficiente é 1,15.",
+      "fonte": "Código do IUC, artigo 10.º, n.º 3, tabela dos coeficientes, Portal das Finanças (versão com a última atualização: Decreto-Lei n.º 161/2026)",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/Cod_download/Documents/CIUC_08_2025.pdf",
+      "citacao": [
+        "2007 1,00",
+        "2008 1,05",
+        "2009 1,10",
+        "2010 e seguintes 1,15"
       ]
     }
   ]
