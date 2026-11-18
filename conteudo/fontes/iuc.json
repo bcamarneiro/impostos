@@ -65,6 +65,41 @@
       "fonte": "Código do IUC, artigo 7.º, n.º 1, alínea b), Portal das Finanças",
       "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/iuc/Pages/iuc7.aspx",
       "citacao": "Quanto aos veículos da categoria B, a cilindrada e o nível de emissão de dióxido de carbono (CO2)"
+    },
+    {
+      "sobre": "Nos carros com a primeira matrícula depois de 1 de janeiro de 2017 há taxas adicionais.",
+      "fonte": "Código do IUC, artigo 10.º, n.º 2, Portal das Finanças (versão com a última atualização: Decreto-Lei n.º 161/2026)",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/Cod_download/Documents/CIUC_08_2025.pdf",
+      "citacao": "Aos veículos da categoria B cuja data da primeira matrícula no território nacional ou num Estado-Membro da União Europeia ou do Espaço Económico Europeu seja posterior a 1 de janeiro de 2017, aplicam-se as seguintes taxas adicionais"
+    },
+    {
+      "sobre": "A taxa adicional tem dois escalões de CO2: mais de 180 até 250 g/km NEDC (mais de 205 até 260 WLTP), 31,77 €; mais de 250 NEDC (mais de 260 WLTP), 63,74 €.",
+      "fonte": "Lei n.º 82/2023, de 29 de dezembro (Diário da República, 1.ª série, n.º 250), artigo 10.º n.º 2 do Código do IUC (tabela das taxas adicionais)",
+      "url": "https://files.diariodarepublica.pt/1s/2023/12/25000/0000200322.pdf",
+      "citacao": [
+        "Mais de 180 até 250. . . . . . . . . . . . . . . . . . . . . . . . . Mais de 205 até 260  . . . . . . . . . . . . . . . . . . . . . . . 31,77",
+        "Mais de 250  . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . Mais de 260. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 63,74"
+      ]
+    },
+    {
+      "sobre": "O valor final é a conta das tabelas multiplicada por um coeficiente que depende do ano da primeira matrícula.",
+      "fonte": "Código do IUC, artigo 10.º, n.º 3, Portal das Finanças (versão com a última atualização: Decreto-Lei n.º 161/2026)",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/Cod_download/Documents/CIUC_08_2025.pdf",
+      "citacao": [
+        "Na determinação do valor total do IUC, devem multiplicar -se à coleta obtida a partir das tabelas previstas nos números anteriores os seguintes coeficientes",
+        "em função do ano da primeira matrícula do veículo em território nacional ou num Estado -Membro da União Europeia ou do Espaço Económico Europeu"
+      ]
+    },
+    {
+      "sobre": "O coeficiente é 1,00 para 2007, 1,05 para 2008, 1,10 para 2009 e 1,15 de 2010 em diante.",
+      "fonte": "Código do IUC, artigo 10.º, n.º 3, tabela dos coeficientes, Portal das Finanças (versão com a última atualização: Decreto-Lei n.º 161/2026)",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/Cod_download/Documents/CIUC_08_2025.pdf",
+      "citacao": [
+        "2007 1,00",
+        "2008 1,05",
+        "2009 1,10",
+        "2010 e seguintes 1,15"
+      ]
     }
   ]
 }
