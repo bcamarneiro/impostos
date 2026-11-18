@@ -8,7 +8,7 @@
   ],
   "de_onde_vem": [
     "Quem é dono da casa ou do terreno em 31 de dezembro paga o IMI desse ano.",
-    "O imposto calcula-se sobre o valor patrimonial tributário. Todos os anos, as Finanças fazem essa conta.",
+    "O imposto calcula-se sobre o valor patrimonial tributário. Todos os anos, as Finanças liquidam o imposto com base nesse valor. Esse valor não é refeito todos os anos: atualiza-se de três em três anos, por um coeficiente fixado por portaria.",
     "Pagas em maio ou em prestações, conforme o valor do imposto. Duas prestações são em maio e novembro. Três são em maio, agosto e novembro.",
     "Cada município escolhe a taxa dos prédios urbanos, dentro de um intervalo fixado na lei."
   ],
@@ -96,10 +96,19 @@
       "citacao": "incide sobre o valor patrimonial tributário dos prédios rústicos e urbanos situados no território português"
     },
     {
-      "sobre": "Todos os anos, as Finanças fazem essa conta.",
+      "sobre": "Todos os anos, as Finanças liquidam o imposto com base nesse valor.",
       "fonte": "Código do IMI, artigo 113.º, n.º 1, Portal das Finanças",
       "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi113.aspx",
       "citacao": "O imposto é liquidado anualmente, em relação a cada município, pelos serviços centrais da Direcção-Geral dos Impostos, com base nos valores patrimoniais tributários dos prédios"
+    },
+    {
+      "sobre": "Esse valor não é refeito todos os anos: atualiza-se de três em três anos, por um coeficiente fixado por portaria.",
+      "fonte": "Código do IMI, artigo 138.º, n.os 1 a 3 (atualização periódica), Portal das Finanças",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cimi/Pages/cimi138.aspx",
+      "citacao": [
+        "são atualizados trienalmente por aplicação de um coeficiente correspondente a 75 % do fator de atualização",
+        "são os fixados anualmente por portaria do membro do Governo responsável pela área das finanças"
+      ]
     },
     {
       "sobre": "Pagas em maio ou em prestações, conforme o valor do imposto.",
