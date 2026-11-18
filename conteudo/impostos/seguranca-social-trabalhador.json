@@ -70,5 +70,10 @@
       "citacao": "11% são pagos pelo/a trabalhador/a."
     }
   ],
-  "glossario": []
+  "glossario": [
+    {
+      "termo": "prestações",
+      "explicacao": "É o dinheiro que a Segurança Social paga: subsídios e pensões."
+    }
+  ]
 }
