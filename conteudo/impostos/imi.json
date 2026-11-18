@@ -68,6 +68,10 @@
     {
       "termo": "valor patrimonial tributário",
       "explicacao": "É o valor da casa ou do terreno que serve de base para calcular o IMI."
+    },
+    {
+      "termo": "prestações",
+      "explicacao": "São os pagamentos divididos do IMI ao longo do ano, em vez de tudo de uma vez."
     }
   ],
   "apoio": [
