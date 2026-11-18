@@ -8,13 +8,14 @@
   ],
   "de_onde_vem": [
     "Já vem dentro do preço.",
-    "A taxa muda por portaria, quase de semana a semana.",
+    "A taxa muda por portaria. A de agora vale para a semana que começa a 16 de novembro. Vem com um desconto extraordinário e temporário. A taxa conta-se em € por 1 000 litros.",
+    "Na gasolina são 459,95 €, cerca de 0,46 € por litro. No gasóleo são 279,79 €, cerca de 0,28 € por litro. O adicionamento de CO2 paga-se à parte da taxa.",
     "Entregam o imposto as pessoas e empresas que a autoridade aduaneira autoriza ou regista para guardar ou receber combustível."
   ],
   "para_que_serve": [
     "Quem recebe é o Estado.",
-    "O ISP não tem um destino só dele.",
-    "Uma parte é para as estradas."
+    "O ISP vai para o Orçamento do Estado. Não tem um destino só dele.",
+    "Mas dentro da taxa vem uma parte marcada para as estradas: 87 € por 1 000 litros na gasolina e 111 € no gasóleo."
   ],
   "quem_recebe": "estado",
   "destino": {
@@ -78,13 +79,13 @@
       "citacao": "devendo incluir todos os impostos, taxas e outros encargos que nele sejam repercutidos, de modo que o consumidor possa conhecer o montante exacto que tem a pagar."
     },
     {
-      "sobre": "A taxa muda por portaria, quase de semana a semana.",
+      "sobre": "A taxa muda por portaria.",
       "fonte": "Portaria n.º 501-A/2026/1, de 13 de novembro, preâmbulo",
       "url": "https://files.diariodarepublica.pt/1s/2026/11/22101/0000200003.pdf",
       "citacao": "As taxas em vigor aplicáveis aos combustíveis rodoviários referidos decorrem, atualmente, do disposto na Portaria n.º 496-A/2026/1, de 6 de novembro."
     },
     {
-      "sobre": "Uma parte é para as estradas.",
+      "sobre": "Mas dentro da taxa vem uma parte marcada para as estradas: 87 € por 1 000 litros na gasolina e 111 € no gasóleo.",
       "fonte": "Portaria n.º 501-A/2026/1, de 13 de novembro, artigo 2.º, n.os 2 e 4 (consignação de serviço rodoviário)",
       "url": "https://files.diariodarepublica.pt/1s/2026/11/22101/0000200003.pdf",
       "citacao": [
@@ -102,6 +103,42 @@
         "a pessoa singular ou coletiva autorizada pela autoridade aduaneira, no exercício da sua atividade, a produzir, transformar, deter, armazenar, receber e expedir",
         "a pessoa singular ou coletiva autorizada pela autoridade aduaneira, no exercício da sua profissão e nas condições estabelecidas no presente Código, a receber",
         "a pessoa singular ou coletiva registada junto da autoridade aduaneira a fim de receber, no exercício da sua atividade, produtos sujeitos a impostos especiais de consumo"
+      ]
+    },
+    {
+      "sobre": "A de agora vale para a semana que começa a 16 de novembro.",
+      "fonte": "Portaria n.º 501-A/2026/1, de 13 de novembro, preâmbulo e artigo 4.º (entrada em vigor)",
+      "url": "https://files.diariodarepublica.pt/1s/2026/11/22101/0000200003.pdf",
+      "citacao": [
+        "Para a semana que se inicia em 16 de novembro, a condição é verificada no gasóleo rodoviário e na gasolina sem chumbo.",
+        "A presente portaria entra em vigor no dia 16 de novembro de 2026."
+      ]
+    },
+    {
+      "sobre": "Vem com um desconto extraordinário e temporário.",
+      "fonte": "Portaria n.º 501-A/2026/1, de 13 de novembro, preâmbulo",
+      "url": "https://files.diariodarepublica.pt/1s/2026/11/22101/0000200003.pdf",
+      "citacao": [
+        "foi decidido proceder a um desconto temporário e extraordinário do ISP",
+        "através de uma redução temporária das taxas unitárias do ISP aplicáveis, no continente, à gasolina sem chumbo e ao gasóleo rodoviário"
+      ]
+    },
+    {
+      "sobre": "A taxa conta-se em € por 1 000 litros. Na gasolina são 459,95 €, cerca de 0,46 € por litro. No gasóleo são 279,79 €, cerca de 0,28 € por litro.",
+      "fonte": "Portaria n.º 501-A/2026/1, de 13 de novembro, artigo 2.º, n.os 1 e 3 (o «por litro» é o valor dividido por 1 000)",
+      "url": "https://files.diariodarepublica.pt/1s/2026/11/22101/0000200003.pdf",
+      "citacao": [
+        "é fixada no valor de 459,95 € por 1000 litros.",
+        "é fixada no valor de 279,79 € por 1000 litros."
+      ]
+    },
+    {
+      "sobre": "O adicionamento de CO2 paga-se à parte da taxa.",
+      "fonte": "Código dos Impostos Especiais de Consumo, art. 92.º-A, n.º 1 (adicionamento sobre as emissões de CO2), PDF consolidado do Portal das Finanças",
+      "url": "https://info-aduaneiro.portaldasfinancas.gov.pt/pt/legislacao_aduaneira/codigos_aduaneiros/Documents/CIEC.pdf",
+      "citacao": [
+        "Para além das taxas previstas no artigo anterior, os produtos petrolíferos e energéticos",
+        "estão ainda sujeitos a um adicionamento resultante da aplicação de uma"
       ]
     }
   ]
