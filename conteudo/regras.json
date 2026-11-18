@@ -36,7 +36,11 @@
     ["ISP"],
     ["depositário autorizado", "depositários autorizados"],
     ["destinatário registado", "destinatários registados"],
-    ["destinatário certificado", "destinatários certificados"]
+    ["destinatário certificado", "destinatários certificados"],
+    ["remuneração", "remunerações"],
+    ["rendimento coletável", "rendimentos coletáveis", "rendimento colectável", "rendimentos colectáveis"],
+    ["consignação", "consignações"],
+    ["prestação", "prestações"]
   ],
   "opiniao": [
     "roubo", "roubos", "roubar", "roubam",
