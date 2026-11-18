@@ -77,6 +77,33 @@
         "São sujeitos passivos de impostos especiais de consumo",
         "O depositário autorizado, o destinatário registado e o destinatário certificado"
       ]
+    },
+    {
+      "sobre": "A taxa vale a semana que começa a 16 de novembro.",
+      "fonte": "Portaria n.º 501-A/2026/1, de 13 de novembro, preâmbulo e artigo 4.º (entrada em vigor)",
+      "url": "https://files.diariodarepublica.pt/1s/2026/11/22101/0000200003.pdf",
+      "citacao": [
+        "Para a semana que se inicia em 16 de novembro, a condição é verificada no gasóleo rodoviário e na gasolina sem chumbo.",
+        "A presente portaria entra em vigor no dia 16 de novembro de 2026."
+      ]
+    },
+    {
+      "sobre": "Vem com um desconto extraordinário e temporário.",
+      "fonte": "Portaria n.º 501-A/2026/1, de 13 de novembro, preâmbulo",
+      "url": "https://files.diariodarepublica.pt/1s/2026/11/22101/0000200003.pdf",
+      "citacao": [
+        "foi decidido proceder a um desconto temporário e extraordinário do ISP",
+        "através de uma redução temporária das taxas unitárias do ISP aplicáveis, no continente, à gasolina sem chumbo e ao gasóleo rodoviário"
+      ]
+    },
+    {
+      "sobre": "O adicionamento de CO2 paga-se à parte da taxa da portaria.",
+      "fonte": "Código dos Impostos Especiais de Consumo, art. 92.º-A, n.º 1 (adicionamento sobre as emissões de CO2), PDF consolidado do Portal das Finanças",
+      "url": "https://info-aduaneiro.portaldasfinancas.gov.pt/pt/legislacao_aduaneira/codigos_aduaneiros/Documents/CIEC.pdf",
+      "citacao": [
+        "Para além das taxas previstas no artigo anterior, os produtos petrolíferos e energéticos",
+        "estão ainda sujeitos a um adicionamento resultante da aplicação de uma"
+      ]
     }
   ]
 }
