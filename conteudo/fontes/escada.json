@@ -166,6 +166,16 @@
       "fonte": "Código do IRS, art. 68.º, n.º 1 (redação do Decreto-Lei n.º 212/2026, de 4 de novembro)",
       "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs68.aspx",
       "citacao": "Até 8 342 12,20 12,200"
+    },
+    {
+      "sobre": "A remuneração média do INE conta por posto de trabalho, não por pessoa, e não separa quem trabalha a tempo parcial de quem trabalha a tempo completo.",
+      "fonte": "INE, Destaque «Remuneração bruta mensal média por trabalhador», 3.º trimestre de 2026, 13 de novembro de 2026, nota 1 e Nota Técnica",
+      "url": "https://ine.pt/ngt_server/attachfileu.jsp?att_display=n&att_download=y&look_parentBoui=828725406",
+      "citacao": [
+        "Cada trabalhador é contabilizado tantas vezes quanto o número de “empregos” registados na Segurança Social e na Caixa Geral de Aposentações, pelo que o total de trabalhadores corresponde ao total de postos de trabalho.",
+        "corresponde ao rácio entre o somatório do volume de remunerações pago pelas empresas e o total de trabalhadores nessas empresas",
+        "características não observadas nesta base de dados (a tempo parcial vs. a tempo completo;"
+      ]
     }
   ]
 }
