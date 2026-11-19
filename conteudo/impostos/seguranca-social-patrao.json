@@ -9,9 +9,9 @@
   ],
   "de_onde_vem": [
     "Quem a paga é a empresa, à Segurança Social. Na maioria dos casos, a taxa é de 23,75%, aplicada ao salário.",
-    "A tua parte é outra, de 11%. As duas somadas dão 34,75%.",
-    "Há taxas diferentes da geral. As entidades sem fins lucrativos, como as IPSS, pagam a taxa de 22,3%.",
-    "O seguro de acidentes de trabalho é obrigatório. A empresa tem de transferir a responsabilidade para uma seguradora autorizada. É a empresa que responde pela reparação dos acidentes de trabalho dos trabalhadores ao seu serviço. O FGCT é o Fundo de Garantia de Compensação do Trabalho. As entregas da empresa são de 0,075% da retribuição base e diuturnidades. Estão suspensas durante o Acordo de médio prazo para a melhoria dos rendimentos, dos salários e da competitividade. O Governo e os parceiros sociais assinaram esse acordo a 9 de outubro de 2022."
+    "A tua parte é outra, de 11%. As duas somadas dão 34,75%. Há taxas diferentes da geral. As entidades sem fins lucrativos, como as IPSS, pagam a taxa de 22,3%.",
+    "O seguro de acidentes de trabalho é obrigatório. A empresa tem de transferir a responsabilidade para uma seguradora autorizada. É a empresa que responde pela reparação dos acidentes de trabalho dos trabalhadores ao seu serviço.",
+    "O FGCT é o Fundo de Garantia de Compensação do Trabalho. As entregas da empresa são de 0,075% da retribuição base e diuturnidades. Estão suspensas durante o Acordo de médio prazo para a melhoria dos rendimentos, dos salários e da competitividade. O Governo e os parceiros sociais assinaram esse acordo a 9 de outubro de 2022."
   ],
   "para_que_serve": [
     "Quem recebe é a Segurança Social.",
@@ -135,6 +135,17 @@
       "citacao": [
         "As entregas a efetuar pelas entidades empregadoras ao FGCT correspondem a 0,075% da retribuição base e diuturnidades por cada trabalhador abrangido.",
         "As entregas estão suspensas durante a vigência do Acordo de médio prazo para a melhoria dos rendimentos, dos salários e da competitividade"
+      ]
+    },
+    {
+      "sobre": "O Acordo de médio prazo para a melhoria dos rendimentos, dos salários e da competitividade é um compromisso do Governo com os parceiros sociais, firmado em 9 de outubro de 2022 na Concertação Social",
+      "fonte": "Resolução do Conselho de Ministros n.º 13/2024, de 12 de janeiro (Diário da República, 1.ª série, n.º 9)",
+      "url": "https://files.diariodarepublica.pt/1s/2024/01/00900/0000300030.pdf",
+      "citacao": [
+        "a celebração de um acordo de médio prazo de melhoria dos rendimentos,",
+        "o qual veio a ser firmado no dia 9 de",
+        "outubro de 2022, no âmbito da Comissão Permanente de Concertação Social.",
+        "um compromisso do Governo com os parceiros sociais"
       ]
     }
   ]
