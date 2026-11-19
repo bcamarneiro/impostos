@@ -9,13 +9,13 @@
   "de_onde_vem": [
     "Já vem dentro do preço.",
     "A taxa muda por portaria. A de agora vale para a semana que começa a 16 de novembro. Vem com um desconto extraordinário e temporário. A taxa conta-se em € por 1 000 litros.",
-    "Na gasolina são 459,95 €, cerca de 0,46 € por litro. No gasóleo são 279,79 €, cerca de 0,28 € por litro. O adicionamento de CO2 paga-se à parte da taxa.",
+    "Na gasolina são 459,95 €, cerca de 0,46 € por litro. No gasóleo são 279,79 €, cerca de 0,28 € por litro. O adicionamento de CO2 paga-se à parte da taxa. Em 2026, são 159,11 € por 1 000 litros na gasolina e 173,34 € no gasóleo. O desconto extraordinário é na taxa do ISP.",
     "Entregam o imposto as pessoas e empresas que a autoridade aduaneira autoriza ou regista para guardar ou receber combustível."
   ],
   "para_que_serve": [
     "Quem recebe é o Estado.",
-    "O ISP vai para o Orçamento do Estado. Não tem um destino só dele.",
-    "Mas dentro da taxa vem uma parte marcada para as estradas: 87 € por 1 000 litros na gasolina e 111 € no gasóleo."
+    "O ISP entra todo no Orçamento do Estado. Não é um imposto com destino só dele.",
+    "Dentro da taxa, a lei marca uma parte para as estradas: 87 € por 1 000 litros na gasolina e 111 € no gasóleo."
   ],
   "quem_recebe": "estado",
   "destino": {
@@ -63,6 +63,67 @@
         "url": "https://files.diariodarepublica.pt/1s/2026/11/22101/0000200003.pdf",
         "citacao": "Gasóleo rodoviário: 0,214 €"
       }
+    },
+    {
+      "id": "co2-taxa",
+      "rotulo": "Taxa do adicionamento sobre as emissões de CO2, em 2026",
+      "valor": 70.0405,
+      "unidade": "€ por tonelada de CO2",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Ofício Circulado n.º 25086, de 17/11/2025, da AT (publicitação da taxa do adicionamento sobre as emissões de CO2, CIEC art. 92.º-A, n.º 3)",
+      "url": "https://info-aduaneiro.portaldasfinancas.gov.pt/pt/legislacao_aduaneira/oficios_circulados_doclib/Documents/Oficio_circulado_25086_2025.pdf",
+      "consultado": "2026-11-19",
+      "citacao": "foi apurado o valor da taxa do Adicionamento sobre as emissões de CO2 para o ano de 2026, nos termos do n.º 2 do artigo 92.º-A do CIEC, de 70,0405 euros / tonelada de CO2."
+    },
+    {
+      "id": "co2-fator-gasolina",
+      "rotulo": "Fator de adicionamento da gasolina",
+      "valor": 2.271654,
+      "unidade": "fator",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Código dos Impostos Especiais de Consumo, art. 92.º-A, n.º 1 (tabela de fatores), PDF consolidado do Portal das Finanças",
+      "url": "https://info-aduaneiro.portaldasfinancas.gov.pt/pt/legislacao_aduaneira/codigos_aduaneiros/Documents/CIEC.pdf",
+      "consultado": "2026-11-19",
+      "citacao": "Gasolina 2,271654"
+    },
+    {
+      "id": "co2-fator-gasoleo",
+      "rotulo": "Fator de adicionamento do gasóleo",
+      "valor": 2.474862,
+      "unidade": "fator",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Código dos Impostos Especiais de Consumo, art. 92.º-A, n.º 1 (tabela de fatores), PDF consolidado do Portal das Finanças",
+      "url": "https://info-aduaneiro.portaldasfinancas.gov.pt/pt/legislacao_aduaneira/codigos_aduaneiros/Documents/CIEC.pdf",
+      "consultado": "2026-11-19",
+      "citacao": "Gasóleo (abrange gasóleo rodoviário, gasóleo colorido e marcado e gasóleo de aquecimento) 2,474862"
+    },
+    {
+      "id": "co2-gasolina",
+      "rotulo": "Adicionamento de CO2 na gasolina, em 2026",
+      "valor": 159.11,
+      "unidade": "€ por 1000 litros",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "conta": "70,0405 € por tonelada de CO2 × fator 2,271654 = 159,1078 €, arredondado a 159,11 € por 1000 litros (taxa e fator: art. 92.º-A, n.os 1 e 2 do CIEC)",
+      "parcelas": ["co2-taxa", "co2-fator-gasolina"]
+    },
+    {
+      "id": "co2-gasoleo",
+      "rotulo": "Adicionamento de CO2 no gasóleo, em 2026",
+      "valor": 173.34,
+      "unidade": "€ por 1000 litros",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "conta": "70,0405 € por tonelada de CO2 × fator 2,474862 = 173,3406 €, arredondado a 173,34 € por 1000 litros (taxa e fator: art. 92.º-A, n.os 1 e 2 do CIEC)",
+      "parcelas": ["co2-taxa", "co2-fator-gasoleo"]
     }
   ],
   "glossario": [
@@ -85,7 +146,7 @@
       "citacao": "As taxas em vigor aplicáveis aos combustíveis rodoviários referidos decorrem, atualmente, do disposto na Portaria n.º 496-A/2026/1, de 6 de novembro."
     },
     {
-      "sobre": "Mas dentro da taxa vem uma parte marcada para as estradas: 87 € por 1 000 litros na gasolina e 111 € no gasóleo.",
+      "sobre": "Dentro da taxa, a lei marca uma parte para as estradas: 87 € por 1 000 litros na gasolina e 111 € no gasóleo.",
       "fonte": "Portaria n.º 501-A/2026/1, de 13 de novembro, artigo 2.º, n.os 2 e 4 (consignação de serviço rodoviário)",
       "url": "https://files.diariodarepublica.pt/1s/2026/11/22101/0000200003.pdf",
       "citacao": [
@@ -137,9 +198,15 @@
       "fonte": "Código dos Impostos Especiais de Consumo, art. 92.º-A, n.º 1 (adicionamento sobre as emissões de CO2), PDF consolidado do Portal das Finanças",
       "url": "https://info-aduaneiro.portaldasfinancas.gov.pt/pt/legislacao_aduaneira/codigos_aduaneiros/Documents/CIEC.pdf",
       "citacao": [
-        "Para além das taxas previstas no artigo anterior, os produtos petrolíferos e energéticos",
-        "estão ainda sujeitos a um adicionamento resultante da aplicação de uma"
+        "Para além das taxas previstas no artigo anterior, os produtos petrolíferos e energéticos previstos na tabela seguinte estão ainda sujeitos a um adicionamento resultante da aplicação de uma",
+        "taxa, calculada nos termos do número seguinte, e de acordo com os fatores de adicionamento constantes da mesma tabela"
       ]
+    },
+    {
+      "sobre": "O desconto extraordinário é na taxa do ISP.",
+      "fonte": "Portaria n.º 501-A/2026/1, de 13 de novembro, preâmbulo",
+      "url": "https://files.diariodarepublica.pt/1s/2026/11/22101/0000200003.pdf",
+      "citacao": "Os descontos resultantes da aplicação deste mecanismo temporário e extraordinário na taxa do ISP aplicável, no continente, ao gasóleo rodoviário e à gasolina sem chumbo são de 81,81 € e de 37,57 € por 1000 litros, respetivamente."
     }
   ]
 }
