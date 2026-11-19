@@ -9,7 +9,7 @@
   "de_onde_vem": [
     "Quando te paga o salário, o patrão desconta uma parte do imposto. Entrega essa parte ao Estado. O desconto de cada mês segue tabelas de retenção próprias, diferentes dos escalões abaixo.",
     "No ano seguinte, fazes a declaração dos rendimentos do ano anterior. Aí acertam-se as contas: recebes de volta o que ficou a mais, ou pagas o que falta.",
-    "O imposto final calcula-se sobre o rendimento coletável. A taxa sobe por escalões. Cada escalão é uma faixa desse rendimento, com a sua taxa. Cada taxa só incide na sua fatia, não em tudo. No 1.º escalão é de 12,2 %. No 9.º e último é de 48 %.",
+    "O imposto final calcula-se sobre o rendimento coletável. Rendimento coletável é o que sobra do teu rendimento do ano, depois de tirar o que a lei deixa tirar. A taxa sobe por escalões. Cada escalão é uma faixa desse rendimento, com a sua taxa. Cada taxa só incide na sua fatia, não em tudo. No 1.º escalão é de 12,2 %. No 9.º e último é de 48 %.",
     "Para rendimentos mais altos, há ainda a taxa adicional de solidariedade."
   ],
   "para_que_serve": [
@@ -257,7 +257,7 @@
     },
     {
       "termo": "rendimento coletável",
-      "explicacao": "É o rendimento do ano, depois de feitas as deduções e os abatimentos."
+      "explicacao": "É o que sobra do rendimento do ano, depois de tirar o que a lei deixa tirar."
     },
     {
       "termo": "taxa adicional de solidariedade",
@@ -357,7 +357,7 @@
       "citacao": "O quantitativo da parte do rendimento coletável que exceda (euro) 80 000"
     },
     {
-      "sobre": "É o rendimento do ano, depois de feitas as deduções e os abatimentos.",
+      "sobre": "É o que sobra do rendimento do ano, depois de tirar o que a lei deixa tirar.",
       "fonte": "Código do IRS, artigo 22.º, n.º 1, Portal das Finanças",
       "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs22.aspx",
       "citacao": "depois de feitas as deduções e os abatimentos previstos nas secções seguintes"
