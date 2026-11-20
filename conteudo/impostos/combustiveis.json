@@ -14,8 +14,8 @@
   ],
   "para_que_serve": [
     "Quem recebe é o Estado.",
-    "O ISP entra todo no Orçamento do Estado. Não é um imposto com destino só dele.",
-    "Dentro da taxa, a lei marca uma parte para as estradas: 87 € por 1 000 litros na gasolina e 111 € no gasóleo."
+    "Quase todo o ISP vai para o Orçamento do Estado, sem destino próprio.",
+    "Uma parte fixa vai para as estradas: 87 € por 1 000 litros na gasolina e 111 € no gasóleo."
   ],
   "quem_recebe": "estado",
   "destino": {
@@ -146,7 +146,7 @@
       "citacao": "As taxas em vigor aplicáveis aos combustíveis rodoviários referidos decorrem, atualmente, do disposto na Portaria n.º 496-A/2026/1, de 6 de novembro."
     },
     {
-      "sobre": "Dentro da taxa, a lei marca uma parte para as estradas: 87 € por 1 000 litros na gasolina e 111 € no gasóleo.",
+      "sobre": "Uma parte fixa vai para as estradas: 87 € por 1 000 litros na gasolina e 111 € no gasóleo.",
       "fonte": "Portaria n.º 501-A/2026/1, de 13 de novembro, artigo 2.º, n.os 2 e 4 (consignação de serviço rodoviário)",
       "url": "https://files.diariodarepublica.pt/1s/2026/11/22101/0000200003.pdf",
       "citacao": [
