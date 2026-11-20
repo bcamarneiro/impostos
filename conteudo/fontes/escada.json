@@ -137,6 +137,20 @@
       "url": "https://files.diariodarepublica.pt/2s/2026/01/003000001/0000200010.pdf",
       "consultado": "2026-11-16",
       "citacao": "Até 3 305,00 38,36 % 487,66 21,43 23,6 %"
+    },
+    {
+      "id": "limite-penultimo-escalao-2026",
+      "rotulo": "Limite superior do penúltimo escalão da Tabela I de retenção de 2026",
+      "valor": 20221,
+      "unidade": "€ por mês",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Despacho n.º 233-A/2026, de 6 de janeiro, Tabela I (não casado sem dependentes ou casado dois titulares)",
+      "url": "https://files.diariodarepublica.pt/2s/2026/01/003000001/0000200010.pdf",
+      "consultado": "2026-11-20",
+      "citacao": "Até 20 221,00 44,95 % 823,40 21,43 40,9 %",
+      "sobre": "Acima deste limite mensal, o corte de 50 % de novembro não se aplica (Despacho n.º 12523-A/2026, n.º 3)."
     }
   ],
   "apoio": [
@@ -156,13 +170,16 @@
       "citacao": "O presente despacho entra em vigor no dia seguinte ao da sua publicação e produz efeitos a partir de 1 de janeiro de 2026."
     },
     {
-      "sobre": "Em novembro de 2026 retêm metade: o Despacho n.º 12523-A/2026 manda reter só 50 % de 1 a 30 de novembro (salvo salários muito altos); de 1 de dezembro volta a tabela cheia.",
+      "sobre": "Em novembro de 2026 retêm metade: o Despacho n.º 12523-A/2026 manda reter só 50 % de 1 a 30 de novembro (salvo quem ganha acima do limite do penúltimo escalão da tabela); de 1 de dezembro volta a tabela cheia.",
       "fonte": "Despacho n.º 12523-A/2026, de 14 de outubro",
       "url": "https://files.diariodarepublica.pt/2s/2026/10/199000001/0000200003.pdf",
-      "citacao": "sendo aplicável apenas 50 % desse valor."
+      "citacao": [
+        "sendo aplicável apenas 50 % desse valor.",
+        "Excetuam-se do disposto no número anterior os titulares de rendimentos cujo valor mensal exceda o limite superior do penúltimo escalão"
+      ]
     },
     {
-      "sobre": "As contas finais do IRS de 2026 usam os escalões novos do Decreto-Lei n.º 212/2026, mais baixos do que as taxas de retenção: quem descontou a mais ao mês vê a diferença na declaração do ano seguinte.",
+      "sobre": "As contas finais do IRS de 2026 usam os escalões novos do Decreto-Lei n.º 212/2026. Se ao longo do ano te retiveram mais do que o imposto final, a diferença volta na declaração.",
       "fonte": "Código do IRS, art. 68.º, n.º 1 (redação do Decreto-Lei n.º 212/2026, de 4 de novembro)",
       "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs68.aspx",
       "citacao": "Até 8 342 12,20 12,200"
