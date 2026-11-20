@@ -7,9 +7,9 @@
     "É a parte do teu salário que vai para a Segurança Social."
   ],
   "de_onde_vem": [
-    "É o patrão que paga à Segurança Social as contribuições relativas a ti.",
-    "A tua parte é descontada do teu salário.",
-    "É o patrão que a entrega à Segurança Social."
+    "O patrão paga a parte dele.",
+    "A tua parte sai do teu salário, e é o patrão que a entrega.",
+    "Quanto o patrão paga por ti está na ficha «Segurança Social (a parte do patrão)»."
   ],
   "para_que_serve": [
     "Quem recebe é a Segurança Social.",
@@ -36,22 +36,19 @@
   },
   "apoio": [
     {
-      "sobre": "É o patrão que paga à Segurança Social as contribuições relativas a ti.",
+      "sobre": "O patrão paga a parte dele.",
       "fonte": "Guia Prático – Inscrição, Vinculação e Cessação Atividade Trabalhador/Estagiário por Conta de Outrem, ISS, I.P., v5.40, 19/05/2026",
       "url": "https://www.seg-social.pt/ptss/pssd/documento/cmc1xlxpq00d9kl2y0p3inyft",
       "citacao": "A entidade empregadora tem de pagar as contribuições à Segurança Social relativas às pessoas que tem ao seu serviço"
     },
     {
-      "sobre": "A tua parte é descontada do teu salário.",
+      "sobre": "A tua parte sai do teu salário, e é o patrão que a entrega.",
       "fonte": "Código dos Regimes Contributivos do Sistema Previdencial de Segurança Social (Lei n.º 110/2009), artigo 42.º, n.º 2, redação em vigor, Direção-Geral da Segurança Social",
       "url": "https://sisscontent.seg-social.pt/documents/10152/113014/C%C3%B3digo%2Bcontributivo%2B-%2Breda%C3%A7%C3%A3o%2Bem%2Bvigor/1e56fad5-0e2a-42c2-b94c-194c4aa64f74",
-      "citacao": "As entidades contribuintes descontam nas remunerações dos trabalhadores ao seu serviço o valor das quotizações por estes devidas"
-    },
-    {
-      "sobre": "É o patrão que a entrega à Segurança Social.",
-      "fonte": "Código dos Regimes Contributivos do Sistema Previdencial de Segurança Social (Lei n.º 110/2009), artigo 42.º, n.º 2, redação em vigor, Direção-Geral da Segurança Social",
-      "url": "https://sisscontent.seg-social.pt/documents/10152/113014/C%C3%B3digo%2Bcontributivo%2B-%2Breda%C3%A7%C3%A3o%2Bem%2Bvigor/1e56fad5-0e2a-42c2-b94c-194c4aa64f74",
-      "citacao": "remetem-no, juntamente com o da sua própria contribuição, à instituição de segurança social competente"
+      "citacao": [
+        "As entidades contribuintes descontam nas remunerações dos trabalhadores ao seu serviço o valor das quotizações por estes devidas",
+        "remetem-no, juntamente com o da sua própria contribuição, à instituição de segurança social competente"
+      ]
     }
   ],
   "momentos": ["trabalho"],
