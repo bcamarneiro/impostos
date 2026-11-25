@@ -1,0 +1,190 @@
+---
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import Base from "../../layouts/Base.astro";
+
+interface Numero {
+  rotulo: string;
+  valor: number;
+  unidade: string;
+  ano: number;
+  ambito: string;
+  fonte?: string;
+  url?: string;
+  consultado?: string;
+  desde?: string;
+}
+
+interface Ficha {
+  id: string;
+  nome_oficial: string;
+  nome_simples: string;
+  o_que_e: string[];
+  de_onde_vem: string[];
+  para_que_serve: string[];
+  quem_recebe: string;
+  destino: {
+    tem_destino_proprio: boolean;
+    fonte: string;
+    url: string;
+    citacao: string | string[];
+  };
+  numeros: Numero[];
+  glossario: { termo: string; explicacao: string }[];
+}
+
+export function getStaticPaths() {
+  let raiz = fileURLToPath(new URL(".", import.meta.url));
+  while (!existsSync(join(raiz, "conteudo", "impostos"))) {
+    const pai = dirname(raiz);
+    if (pai === raiz) {
+      throw new Error("Não encontrei conteudo/impostos.");
+    }
+    raiz = pai;
+  }
+  const pasta = join(raiz, "conteudo", "impostos");
+  return readdirSync(pasta)
+    .filter((nome) => nome.endsWith(".json"))
+    .sort()
+    .map((nome) => JSON.parse(readFileSync(join(pasta, nome), "utf-8")) as Ficha)
+    .map((ficha) => ({ params: { id: ficha.id }, props: { ficha } }));
+}
+
+const { ficha } = Astro.props as { ficha: Ficha };
+
+// Rótulos legíveis para os códigos de quem_recebe.
+const quem: Record<string, string> = {
+  estado: "o Estado",
+  camara: "a câmara municipal",
+  misto: "o Estado e a câmara municipal",
+  seguranca_social: "a Segurança Social",
+};
+
+function mostraValor(valor: number): string {
+  const bruto = String(valor);
+  if (Number.isInteger(valor)) {
+    return bruto.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  }
+  return bruto.replace(".", ",");
+}
+
+function dataDoNumero(numero: Numero): string | null {
+  if (numero.desde) {
+    return `desde ${numero.desde}`;
+  }
+  if (numero.consultado) {
+    return `consultado a ${numero.consultado}`;
+  }
+  return null;
+}
+
+const citacoes = Array.isArray(ficha.destino.citacao)
+  ? ficha.destino.citacao
+  : [ficha.destino.citacao];
+---
+<Base titulo={ficha.nome_simples}>
+  <article>
+    <h1>{ficha.nome_simples}</h1>
+    {ficha.nome_oficial !== ficha.nome_simples && (
+      <p class="oficial">{ficha.nome_oficial}</p>
+    )}
+
+    <section>
+      <h2>O que é</h2>
+      {ficha.o_que_e.map((frase) => <p>{frase}</p>)}
+    </section>
+
+    <section>
+      <h2>De onde vem</h2>
+      {ficha.de_onde_vem.map((frase) => <p>{frase}</p>)}
+    </section>
+
+    <section>
+      <h2>Para que serve</h2>
+      {ficha.para_que_serve.map((frase) => <p>{frase}</p>)}
+    </section>
+
+    <section>
+      <h2>O destino</h2>
+      <p>Quem recebe: {quem[ficha.quem_recebe] ?? ficha.quem_recebe}.</p>
+      <p>
+        {ficha.destino.tem_destino_proprio
+          ? "Este imposto tem destino próprio."
+          : "Este imposto não tem destino próprio."}
+      </p>
+      <p class="fonte">Fonte: {ficha.destino.fonte} — {ficha.destino.url}</p>
+      {citacoes.map((citacao) => <blockquote>{citacao}</blockquote>)}
+    </section>
+
+    <section>
+      <h2>Os números</h2>
+      <ul>
+        {ficha.numeros.map((numero) => (
+          <li>
+            <p class="rotulo">{numero.rotulo}</p>
+            <p class="valor">{mostraValor(numero.valor)} {numero.unidade}</p>
+            <p class="quando">{numero.ano} · {numero.ambito}</p>
+            {numero.url && numero.fonte && (
+              <p class="fonte">
+                <a href={numero.url}>{numero.fonte}</a>
+                {dataDoNumero(numero) && <span> — {dataDoNumero(numero)}</span>}
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    {ficha.glossario.length > 0 && (
+      <section>
+        <h2>Glossário</h2>
+        <dl>
+          {ficha.glossario.map((entrada) => (
+            <Fragment>
+              <dt>{entrada.termo}</dt>
+              <dd>{entrada.explicacao}</dd>
+            </Fragment>
+          ))}
+        </dl>
+      </section>
+    )}
+  </article>
+</Base>
+
+<style>
+  .oficial {
+    color: #444;
+    font-size: 1.15rem;
+    margin-top: -0.5rem;
+  }
+  section {
+    margin-top: 2.5rem;
+  }
+  .valor {
+    font-size: 1.35rem;
+    font-weight: 700;
+    margin: 0.25rem 0;
+  }
+  .quando {
+    color: #555;
+  }
+  .fonte {
+    color: #555;
+    font-size: 0.95rem;
+  }
+  blockquote {
+    margin: 0.75rem 0 0;
+    padding-left: 1rem;
+    border-left: 3px solid #ccc;
+    color: #444;
+  }
+  dl dt {
+    font-weight: 600;
+    margin-top: 0.75rem;
+  }
+  dl dd {
+    margin: 0.25rem 0 0 1.25rem;
+    color: #333;
+  }
+</style>
