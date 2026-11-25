@@ -1,0 +1,153 @@
+"""Confere as regras do site construído. Só usa a biblioteca padrão."""
+import json
+import os
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+
+SITE = Path(__file__).resolve().parent
+DIST = SITE / "dist"
+IMPOSTOS = SITE.parent / "conteudo" / "impostos"
+POSTHOG = {"eu.i.posthog.com", "eu-assets.i.posthog.com"}
+
+
+class Pagina(HTMLParser):
+    """Texto visível e referências de uma página HTML."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.texto = []
+        self.referencias = []
+        self.escondido = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style"):
+            self.escondido += 1
+        for nome, valor in attrs:
+            if nome in ("href", "src") and valor:
+                self.referencias.append((tag, nome, valor))
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style") and self.escondido:
+            self.escondido -= 1
+
+    def handle_data(self, data):
+        if not self.escondido:
+            self.texto.append(data)
+
+
+def analisa(caminho):
+    pagina = Pagina()
+    pagina.feed(caminho.read_text(encoding="utf-8"))
+    pagina.close()
+    return pagina
+
+
+def formas_do_valor(valor):
+    """Aceita o número em JSON e a pontuação portuguesa equivalente."""
+    bruto = str(valor)
+    formas = {bruto}
+    if isinstance(valor, float):
+        formas.add(bruto.replace(".", ","))
+    if isinstance(valor, int) and not isinstance(valor, bool):
+        formas.add(f"{valor:,}".replace(",", " "))
+        formas.add(f"{valor:,}".replace(",", "."))
+    return formas
+
+
+def dominio(referencia):
+    """Devolve o domínio de uma referência absoluta, ou None."""
+    try:
+        return urlsplit(referencia).hostname
+    except ValueError:
+        return None
+
+
+def main():
+    fichas = [
+        json.loads(caminho.read_text(encoding="utf-8"))
+        for caminho in sorted(IMPOSTOS.glob("*.json"))
+    ]
+
+    # 1. Todas as fichas têm uma página estática.
+    falta = [ficha["id"] for ficha in fichas
+             if not (DIST / "imposto" / ficha["id"] / "index.html").is_file()]
+    if falta:
+        print(f"Faltam {len(falta)} páginas de ficha:")
+        print("\n".join(f"- dist/imposto/{ident}/index.html" for ident in falta))
+        return 1
+
+    # 2. Cada ficha mostra os números e liga às respectivas fontes.
+    problemas = []
+    paginas = {}
+    for ficha in fichas:
+        caminho = DIST / "imposto" / ficha["id"] / "index.html"
+        pagina = analisa(caminho)
+        paginas[caminho] = pagina
+        texto = " ".join(" ".join(pagina.texto).split())
+        hrefs = {valor for _, nome, valor in pagina.referencias if nome == "href"}
+        for numero in ficha["numeros"]:
+            if not any(forma in texto for forma in formas_do_valor(numero["valor"])):
+                problemas.append(
+                    f"{caminho}: numeros[{numero['id']}].valor: "
+                    f"não aparece {numero['valor']}"
+                )
+            url = numero.get("url")
+            if url and url not in hrefs:
+                problemas.append(
+                    f"{caminho}: numeros[{numero['id']}].url: "
+                    f"falta href {url}"
+                )
+    if problemas:
+        print("\n".join(problemas))
+        return 1
+
+    # 3. Fora as fontes exigidas acima, só o PostHog pode ser externo.
+    fontes = {
+        numero["url"]
+        for ficha in fichas
+        for numero in ficha["numeros"]
+        if numero.get("url")
+    }
+    problemas = []
+    dominios = set()
+    for caminho in sorted(DIST.rglob("*.html")):
+        pagina = paginas.get(caminho) or analisa(caminho)
+        for tag, atributo, referencia in pagina.referencias:
+            host = dominio(referencia)
+            if not host:
+                continue
+            dominios.add(host)
+            permitido = host in POSTHOG or (tag == "a" and referencia in fontes)
+            if not permitido:
+                problemas.append(
+                    f"{caminho}: {atributo} externo não permitido: {referencia}"
+                )
+    if problemas:
+        print("\n".join(problemas))
+        return 1
+
+    # 4. Sem chave pública, o PostHog não pode aparecer em ficheiro nenhum.
+    if not os.environ.get("PUBLIC_POSTHOG_KEY"):
+        problemas = [
+            f"{caminho}: referência a posthog sem PUBLIC_POSTHOG_KEY"
+            for caminho in sorted(p for p in DIST.rglob("*") if p.is_file())
+            if b"posthog" in caminho.read_bytes().lower()
+        ]
+        if problemas:
+            print("\n".join(problemas))
+            return 1
+        dominios.clear()
+
+    total_numeros = sum(len(ficha["numeros"]) for ficha in fichas)
+    total_paginas = sum(1 for _ in DIST.rglob("*.html"))
+    print(
+        f"OK {total_paginas} páginas ({len(fichas)} fichas), "
+        f"{total_numeros} números conferidos, domínios externos: {len(dominios)}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

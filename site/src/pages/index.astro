@@ -1,0 +1,41 @@
+---
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import Base from "../layouts/Base.astro";
+
+interface Ficha {
+  id: string;
+  nome_oficial: string;
+  nome_simples: string;
+  o_que_e: string[];
+}
+
+let raiz = fileURLToPath(new URL(".", import.meta.url));
+while (!existsSync(join(raiz, "conteudo", "impostos"))) {
+  const pai = dirname(raiz);
+  if (pai === raiz) throw new Error("Não encontrei conteudo/impostos.");
+  raiz = pai;
+}
+const pasta = join(raiz, "conteudo", "impostos");
+const fichas: Ficha[] = readdirSync(pasta)
+  .filter((nome) => nome.endsWith(".json"))
+  .sort()
+  .map((nome) => JSON.parse(readFileSync(join(pasta, nome), "utf-8")));
+---
+
+<Base titulo="Os impostos, explicados">
+  <h1>Os impostos, explicados</h1>
+  <p>O que pagas, de onde vem o dinheiro e para onde vai.</p>
+  <ul>
+    {
+      fichas.map((ficha) => (
+        <li>
+          <a href={`/imposto/${ficha.id}/`}>{ficha.nome_simples}</a>
+          {ficha.nome_simples !== ficha.nome_oficial && <span> — {ficha.nome_oficial}</span>}
+          <p>{ficha.o_que_e[0]}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Base>
