@@ -1,0 +1,204 @@
+---
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import Base from "../layouts/Base.astro";
+
+interface Numero {
+  id: string;
+  rotulo: string;
+  valor: number;
+  unidade: string;
+  tipo: string;
+  fonte?: string;
+  url?: string;
+  consultado?: string;
+  desde?: string;
+  conta?: string;
+  parcelas?: string[];
+}
+
+interface Apoio {
+  sobre: string;
+  fonte: string;
+  url: string;
+  citacao: string | string[];
+}
+
+interface Escada {
+  titulo: string;
+  texto: string[];
+  glossario: { termo: string; explicacao: string }[];
+  numeros: Numero[];
+  casos: { id: string; rotulo: string; salario: string; degraus: Numero[] }[];
+  apoio: Apoio[];
+}
+
+let raiz = fileURLToPath(new URL(".", import.meta.url));
+while (!existsSync(join(raiz, "conteudo", "escada.json"))) {
+  const pai = dirname(raiz);
+  if (pai === raiz) throw new Error("Não encontrei conteudo/escada.json.");
+  raiz = pai;
+}
+const escada: Escada = JSON.parse(
+  readFileSync(join(raiz, "conteudo", "escada.json"), "utf-8")
+);
+
+function numeroDe(id: string): Numero {
+  const numero = escada.numeros.find((cada) => cada.id === id);
+  if (!numero) throw new Error(`Falta o número ${id} na escada.`);
+  return numero;
+}
+
+// O mesmo formato dos valores e das datas que as páginas do dia e da ficha.
+function mostraValor(valor: number): string {
+  const bruto = String(valor);
+  if (Number.isInteger(valor)) {
+    return bruto.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  }
+  return bruto.replace(".", ",");
+}
+
+function dataDoNumero(numero: Numero): string | null {
+  if (numero.desde) {
+    return `desde ${numero.desde}`;
+  }
+  if (numero.consultado) {
+    return `consultado a ${numero.consultado}`;
+  }
+  return null;
+}
+
+interface CasoPronto {
+  rotulo: string;
+  salario: Numero;
+  degraus: Numero[];
+}
+
+const casos: CasoPronto[] = escada.casos.map((caso) => ({
+  rotulo: caso.rotulo,
+  salario: numeroDe(caso.salario),
+  degraus: caso.degraus,
+}));
+
+const citacoesDe = (citacao: string | string[]): string[] =>
+  Array.isArray(citacao) ? citacao : [citacao];
+---
+<Base titulo={escada.titulo}>
+  <article>
+    <h1>{escada.titulo}</h1>
+    {escada.texto.map((frase) => <p>{frase}</p>)}
+
+    <section>
+      <h2>Os números</h2>
+      <ul>
+        {escada.numeros.map((numero) => (
+          <li>
+            <p class="rotulo">{numero.rotulo}</p>
+            <p class="valor">{mostraValor(numero.valor)} {numero.unidade}</p>
+            {numero.url && numero.fonte && (
+              <p class="fonte">
+                <a href={numero.url}>{numero.fonte}</a>
+                {dataDoNumero(numero) && <span> — {dataDoNumero(numero)}</span>}
+              </p>
+            )}
+            {numero.tipo === "calculado" && numero.conta && (
+              <p class="conta">{numero.conta}</p>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    {casos.map((caso) => (
+      <section>
+        <h2>{caso.rotulo}</h2>
+        <aside>
+          <p class="rotulo">{caso.salario.rotulo}</p>
+          <p class="valor">{mostraValor(caso.salario.valor)} {caso.salario.unidade}</p>
+          {caso.salario.url && caso.salario.fonte && (
+            <p class="fonte">
+              <a href={caso.salario.url}>{caso.salario.fonte}</a>
+              {dataDoNumero(caso.salario) && <span> — {dataDoNumero(caso.salario)}</span>}
+            </p>
+          )}
+          {caso.salario.tipo === "calculado" && caso.salario.conta && (
+            <p class="conta">{caso.salario.conta}</p>
+          )}
+        </aside>
+        <ul>
+          {caso.degraus.map((degrau) => (
+            <li>
+              <p class="rotulo">{degrau.rotulo}</p>
+              <p class="valor">{mostraValor(degrau.valor)} {degrau.unidade}</p>
+              <p class="conta">{degrau.conta}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <section>
+      <h2>Glossário</h2>
+      <dl>
+        {escada.glossario.map((entrada) => (
+          <Fragment>
+            <dt>{entrada.termo}</dt>
+            <dd>{entrada.explicacao}</dd>
+          </Fragment>
+        ))}
+      </dl>
+    </section>
+
+    <section>
+      <h2>Apoio</h2>
+      {escada.apoio.map((entrada) => (
+        <div>
+          <p class="rotulo">{entrada.sobre}</p>
+          <p class="fonte">Fonte: {entrada.fonte}</p>
+          {citacoesDe(entrada.citacao).map((citacao) => (
+            <blockquote>{citacao}</blockquote>
+          ))}
+        </div>
+      ))}
+    </section>
+  </article>
+</Base>
+
+<style>
+  /* o mesmo tratamento dos valores e das fontes que a página da ficha */
+  .valor {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  .fonte {
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+    opacity: 0.85;
+  }
+  blockquote {
+    margin-top: 1.25rem;
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--cor-linha);
+    font-style: italic;
+    opacity: 0.95;
+  }
+  section + section {
+    margin-top: 4rem;
+  }
+  dd {
+    margin-top: 0.25rem;
+    margin-bottom: 1.5rem;
+  }
+  aside {
+    margin-top: 0.5rem;
+    margin-bottom: 1.5rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--cor-linha);
+  }
+  aside .rotulo {
+    font-size: 0.875rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+</style>

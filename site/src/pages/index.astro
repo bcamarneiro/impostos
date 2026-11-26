@@ -83,6 +83,7 @@ function dataDoNumero(numero: Numero): string | null {
 }
 
 interface MomentoPronto {
+  id: string;
   quando: string;
   texto: string;
   impostos: Ficha[];
@@ -96,7 +97,7 @@ const momentos: MomentoPronto[] = dia.momentos.map((momento) => {
     const ficha = fichaDe(momento.exemplo.ficha);
     exemplo = { ficha, numero: numeroDe(ficha, momento.exemplo.numero) };
   }
-  return { quando: momento.quando, texto: momento.texto, impostos, exemplo };
+  return { id: momento.id, quando: momento.quando, texto: momento.texto, impostos, exemplo };
 });
 ---
 
@@ -115,6 +116,12 @@ const momentos: MomentoPronto[] = dia.momentos.map((momento) => {
               <a href={`/imposto/${ficha.id}/`}>{ficha.nome_simples}</a>
             </Fragment>
           ))}
+          {momento.id === "trabalho" && (
+            <Fragment>
+              {momento.impostos.length > 0 && <span> · </span>}
+              <a href="/escada">A escada do salário</a>
+            </Fragment>
+          )}
         </p>
         {momento.exemplo && (
           <aside>
