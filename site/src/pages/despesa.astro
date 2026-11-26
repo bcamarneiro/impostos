@@ -1,0 +1,108 @@
+---
+import Base from "../layouts/Base.astro";
+import despesaJson from "../../../conteudo/despesa.json";
+
+const despesa = despesaJson;
+
+const mostraValor = (valor: number) =>
+  valor.toLocaleString("pt-PT", { maximumFractionDigits: 2 });
+
+const dataDoNumero = (numero: any) =>
+  numero.consultado ? `consultado a ${numero.consultado}` : null;
+
+const citacoesDe = (citacao: any) =>
+  Array.isArray(citacao) ? citacao : citacao ? [citacao] : [];
+---
+
+<Base titulo={`${despesa.titulo} — impostos`}>
+  <h1>{despesa.titulo}</h1>
+
+  <section>
+    {despesa.texto.map((paragrafo: string) => <p>{paragrafo}</p>)}
+  </section>
+
+  <section>
+    <h2>Os números</h2>
+    <ul>
+      {despesa.numeros.map((numero: any) => (
+        <li>
+          <p class="rotulo">{numero.rotulo}</p>
+          <p class="valor">{mostraValor(numero.valor)} {numero.unidade}</p>
+          <p class="quando">{numero.ano} · {numero.ambito}</p>
+          {numero.url && numero.fonte && (
+            <p class="fonte">
+              <a href={numero.url}>{numero.fonte}</a>
+              {dataDoNumero(numero) && <span> — {dataDoNumero(numero)}</span>}
+            </p>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h2>Apoio</h2>
+    {despesa.apoio.map((entrada: any) => (
+      <div>
+        <p class="rotulo">{entrada.sobre}</p>
+        <p class="fonte">Fonte: {entrada.fonte}</p>
+        {citacoesDe(entrada.citacao).map((citacao: string) => (
+          <blockquote>{citacao}</blockquote>
+        ))}
+      </div>
+    ))}
+  </section>
+</Base>
+
+<style>
+  h1 {
+    font-size: 2.4rem;
+    line-height: 1.15;
+    margin: 0 0 1.5rem;
+    max-width: 18ch;
+    text-wrap: balance;
+  }
+
+  section {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #ddd;
+  }
+
+  .rotulo {
+    margin-bottom: 0.25rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .valor {
+    margin-bottom: 0.25rem;
+    font-size: 1.375rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .quando {
+    margin-bottom: 0.25rem;
+    color: #555;
+  }
+
+  .fonte {
+    margin-bottom: 0;
+    font-size: 0.875rem;
+  }
+
+  blockquote {
+    margin: 1rem 0 2.5rem;
+    padding-left: 1.5rem;
+    border-left: 2px solid #ccc;
+    font-style: italic;
+    color: #555;
+    max-width: 75ch;
+    white-space: pre-line;
+  }
+
+  blockquote:last-child {
+    margin-bottom: 0;
+  }
+</style>

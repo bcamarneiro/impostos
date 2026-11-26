@@ -10,6 +10,7 @@ SITE = Path(__file__).resolve().parent
 DIST = Path(sys.argv[1]) if len(sys.argv) > 1 else SITE / "dist"
 IMPOSTOS = SITE.parent / "conteudo" / "impostos"
 ESCADA = SITE.parent / "conteudo" / "escada.json"
+DESPESA = SITE.parent / "conteudo" / "despesa.json"
 POSTHOG = {"eu.i.posthog.com", "eu-assets.i.posthog.com"}
 
 
@@ -72,8 +73,9 @@ def main():
     ]
     escada = json.loads(ESCADA.read_text(encoding="utf-8"))
     degraus = [degrau for caso in escada["casos"] for degrau in caso["degraus"]]
+    despesa = json.loads(DESPESA.read_text(encoding="utf-8"))
 
-    # 1. Todas as fichas têm uma página estática, e a escada também.
+    # 1. Todas as fichas têm uma página estática, e a escada e a despesa também.
     falta = [ficha["id"] for ficha in fichas
              if not (DIST / "imposto" / ficha["id"] / "index.html").is_file()]
     if falta:
@@ -82,6 +84,9 @@ def main():
         return 1
     if not (DIST / "escada" / "index.html").is_file():
         print("Falta a página /escada")
+        return 1
+    if not (DIST / "despesa" / "index.html").is_file():
+        print("Falta a página /despesa")
         return 1
 
     # 2. Cada página mostra os números e liga às respectivas fontes.
@@ -92,6 +97,7 @@ def main():
         for ficha in fichas
     ]
     alvos.append((DIST / "escada" / "index.html", "escada", escada["numeros"] + degraus))
+    alvos.append((DIST / "despesa" / "index.html", "despesa", despesa["numeros"]))
     for caminho, onde, numeros in alvos:
         pagina = analisa(caminho)
         paginas[caminho] = pagina
@@ -130,6 +136,16 @@ def main():
         for numero in escada["numeros"] + degraus
         if numero.get("url")
     }
+    fontes |= {
+        numero["url"]
+        for numero in despesa["numeros"]
+        if numero.get("url")
+    }
+    fontes |= {
+        entrada["url"]
+        for entrada in despesa["apoio"]
+        if entrada.get("url")
+    }
     problemas = []
     dominios = set()
     for caminho in sorted(DIST.rglob("*.html")):
@@ -139,7 +155,13 @@ def main():
             if not host:
                 continue
             dominios.add(host)
-            permitido = host in POSTHOG or (tag == "a" and referencia in fontes)
+            # As fontes oficiais são ligações, e o Portal Mais Transparência
+            # (a fonte da despesa) também se aceita por domínio.
+            permitido = (
+                host in POSTHOG
+                or (tag == "a" and referencia in fontes)
+                or host == "transparencia.gov.pt"
+            )
             if not permitido:
                 problemas.append(
                     f"{caminho}: {atributo} externo não permitido: {referencia}"
@@ -163,6 +185,7 @@ def main():
     total_numeros = (
         sum(len(ficha["numeros"]) for ficha in fichas)
         + len(escada["numeros"]) + len(degraus)
+        + len(despesa["numeros"])
     )
     total_paginas = sum(1 for _ in DIST.rglob("*.html"))
     print(
