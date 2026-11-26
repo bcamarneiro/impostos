@@ -113,7 +113,7 @@ const citacoes = Array.isArray(ficha.destino.citacao)
           ? "Este imposto tem destino próprio."
           : "Este imposto não tem destino próprio."}
       </p>
-      <p class="fonte">Fonte: {ficha.destino.fonte} — {ficha.destino.url}</p>
+      <p class="fonte">Fonte: <a href={ficha.destino.url}>{ficha.destino.fonte}</a></p>
       {citacoes.map((citacao) => <blockquote>{citacao}</blockquote>)}
     </section>
 
