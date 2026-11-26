@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 SITE = Path(__file__).resolve().parent
-DIST = SITE / "dist"
+DIST = Path(sys.argv[1]) if len(sys.argv) > 1 else SITE / "dist"
 IMPOSTOS = SITE.parent / "conteudo" / "impostos"
 POSTHOG = {"eu.i.posthog.com", "eu-assets.i.posthog.com"}
 
@@ -109,6 +109,11 @@ def main():
         for ficha in fichas
         for numero in ficha["numeros"]
         if numero.get("url")
+    }
+    fontes |= {
+        ficha["destino"]["url"]
+        for ficha in fichas
+        if ficha.get("destino", {}).get("url")
     }
     problemas = []
     dominios = set()
