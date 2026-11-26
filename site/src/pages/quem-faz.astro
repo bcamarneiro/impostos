@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+import quemFazJson from "../../../conteudo/paginas/quem-faz.json";
+
+const quemFaz = quemFazJson;
+// A última frase do 3.º parágrafo liga ao método; as linhas do último
+// parágrafo ficam texto, sem ligação.
+const terceiro = quemFaz.texto[2];
+const corte = terceiro.lastIndexOf(". ") + 2;
+const linhas = quemFaz.texto[3].split("\n");
+---
+
+<Base titulo={quemFaz.titulo}>
+  <article>
+    <h1>{quemFaz.titulo}</h1>
+    <p>{quemFaz.texto[0]}</p>
+    <p>{quemFaz.texto[1]}</p>
+    <p>{terceiro.slice(0, corte)}<a href="/metodo">{terceiro.slice(corte)}</a></p>
+    <p>{linhas[0]}<br />{linhas[1]}</p>
+  </article>
+</Base>
+
+<style>
+  h1 {
+    font-size: 1.5rem;
+    margin: 0 0 1.5rem;
+    text-wrap: balance;
+  }
+  p {
+    max-width: 60ch;
+  }
+</style>

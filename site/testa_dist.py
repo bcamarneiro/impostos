@@ -78,7 +78,7 @@ def main():
     soma = json.loads(SOMA.read_text(encoding="utf-8"))
 
     # 1. Todas as fichas têm uma página estática, e a escada, a despesa,
-    # a soma e o método também.
+    # a soma, o método e o quem-faz também.
     falta = [ficha["id"] for ficha in fichas
              if not (DIST / "imposto" / ficha["id"] / "index.html").is_file()]
     if falta:
@@ -96,6 +96,9 @@ def main():
         return 1
     if not (DIST / "metodo" / "index.html").is_file():
         print("Falta a página /metodo")
+        return 1
+    if not (DIST / "quem-faz" / "index.html").is_file():
+        print("Falta a página /quem-faz")
         return 1
 
     # 2. Cada página mostra os números e liga às respectivas fontes.
