@@ -11,6 +11,7 @@ DIST = Path(sys.argv[1]) if len(sys.argv) > 1 else SITE / "dist"
 IMPOSTOS = SITE.parent / "conteudo" / "impostos"
 ESCADA = SITE.parent / "conteudo" / "escada.json"
 DESPESA = SITE.parent / "conteudo" / "despesa.json"
+SOMA = SITE.parent / "conteudo" / "soma.json"
 POSTHOG = {"eu.i.posthog.com", "eu-assets.i.posthog.com"}
 
 
@@ -74,8 +75,9 @@ def main():
     escada = json.loads(ESCADA.read_text(encoding="utf-8"))
     degraus = [degrau for caso in escada["casos"] for degrau in caso["degraus"]]
     despesa = json.loads(DESPESA.read_text(encoding="utf-8"))
+    soma = json.loads(SOMA.read_text(encoding="utf-8"))
 
-    # 1. Todas as fichas têm uma página estática, e a escada e a despesa também.
+    # 1. Todas as fichas têm uma página estática, e a escada, a despesa e a soma também.
     falta = [ficha["id"] for ficha in fichas
              if not (DIST / "imposto" / ficha["id"] / "index.html").is_file()]
     if falta:
@@ -88,6 +90,9 @@ def main():
     if not (DIST / "despesa" / "index.html").is_file():
         print("Falta a página /despesa")
         return 1
+    if not (DIST / "soma" / "index.html").is_file():
+        print("Falta a página /soma")
+        return 1
 
     # 2. Cada página mostra os números e liga às respectivas fontes.
     problemas = []
@@ -98,6 +103,7 @@ def main():
     ]
     alvos.append((DIST / "escada" / "index.html", "escada", escada["numeros"] + degraus))
     alvos.append((DIST / "despesa" / "index.html", "despesa", despesa["numeros"]))
+    alvos.append((DIST / "soma" / "index.html", "soma", soma["numeros"]))
     for caminho, onde, numeros in alvos:
         pagina = analisa(caminho)
         paginas[caminho] = pagina
@@ -186,6 +192,7 @@ def main():
         sum(len(ficha["numeros"]) for ficha in fichas)
         + len(escada["numeros"]) + len(degraus)
         + len(despesa["numeros"])
+        + len(soma["numeros"])
     )
     total_paginas = sum(1 for _ in DIST.rglob("*.html"))
     print(

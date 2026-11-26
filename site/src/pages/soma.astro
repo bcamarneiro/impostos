@@ -1,0 +1,187 @@
+---
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import Base from "../layouts/Base.astro";
+
+interface Numero {
+  id: string;
+  rotulo: string;
+  valor: number;
+  unidade: string;
+  ano: number;
+  ambito: string;
+  conta?: string;
+  parcelas?: string[];
+}
+
+interface Soma {
+  titulo: string;
+  texto: string[];
+  glossario: { termo: string; explicacao: string }[];
+  numeros: Numero[];
+}
+
+let raiz = fileURLToPath(new URL(".", import.meta.url));
+while (!existsSync(join(raiz, "conteudo", "soma.json"))) {
+  const pai = dirname(raiz);
+  if (pai === raiz) throw new Error("Não encontrei conteudo/soma.json.");
+  raiz = pai;
+}
+const soma: Soma = JSON.parse(
+  readFileSync(join(raiz, "conteudo", "soma.json"), "utf-8")
+);
+const escada = JSON.parse(
+  readFileSync(join(raiz, "conteudo", "escada.json"), "utf-8")
+);
+
+// As parcelas são números: os da escada vêm com o prefixo «escada:», os outros são da soma.
+function parcelaDe(id: string): Numero {
+  const daEscada = id.startsWith("escada:");
+  const procurado = daEscada ? id.slice("escada:".length) : id;
+  const dentro: Numero[] = daEscada
+    ? [...escada.numeros, ...escada.casos.flatMap((caso: any) => caso.degraus)]
+    : soma.numeros;
+  const numero = dentro.find((cada) => cada.id === procurado);
+  if (!numero) throw new Error(`Falta o número ${id}.`);
+  return numero;
+}
+
+// O mesmo formato dos valores que as outras páginas.
+function mostraValor(valor: number): string {
+  const bruto = String(valor);
+  if (Number.isInteger(valor)) {
+    return bruto.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  }
+  return bruto.replace(".", ",");
+}
+
+// As referências entre «…» do texto são ligações às outras páginas.
+const ligacoes: Record<string, string> = {
+  "Do que a empresa paga ao que te cai na conta": "/escada",
+  "Para onde vai o dinheiro": "/despesa",
+  "Segurança Social (a tua parte)": "/imposto/seguranca-social-trabalhador",
+  "Segurança Social (a parte do patrão)": "/imposto/seguranca-social-patrao",
+};
+
+function comLigacoes(frase: string): { texto: string; destino?: string }[] {
+  return frase.split(/(«[^»]+»)/g).map((parte) => {
+    const referencia = parte.match(/^«([^»]+)»$/);
+    const destino = referencia ? ligacoes[referencia[1]] : undefined;
+    return { texto: destino ? referencia[1] : parte, destino };
+  });
+}
+---
+
+<Base titulo={soma.titulo}>
+  <article>
+    <h1>{soma.titulo}</h1>
+    {soma.texto.map((frase) => (
+      <p>
+        {comLigacoes(frase).map((parte) =>
+          parte.destino ? (
+            <Fragment>«<a href={parte.destino}>{parte.texto}</a>»</Fragment>
+          ) : (
+            parte.texto
+          )
+        )}
+      </p>
+    ))}
+
+    <section>
+      <h2>Os números</h2>
+      <ul>
+        {soma.numeros.map((numero) => (
+          <li>
+            <p class="rotulo">{numero.rotulo}</p>
+            <p class="valor">{mostraValor(numero.valor)} {numero.unidade}</p>
+            <p class="quando">{numero.ano} · {numero.ambito}</p>
+            {numero.conta && <p class="conta">{numero.conta}</p>}
+            {numero.parcelas && (
+              <ul class="parcelas">
+                {numero.parcelas.map((parcela) => {
+                  const p = parcelaDe(parcela);
+                  return <li>{mostraValor(p.valor)} {p.unidade} — {p.rotulo}</li>;
+                })}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <h2>Glossário</h2>
+      <dl>
+        {soma.glossario.map((entrada) => (
+          <Fragment>
+            <dt>{entrada.termo}</dt>
+            <dd>{entrada.explicacao}</dd>
+          </Fragment>
+        ))}
+      </dl>
+    </section>
+  </article>
+</Base>
+
+<style>
+  h1 {
+    font-size: 1.5rem;
+    margin: 0 0 1.5rem;
+    text-wrap: balance;
+  }
+  section {
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--cor-linha);
+    padding-top: 1.5rem;
+  }
+  h2 {
+    font-size: 0.95rem;
+    color: #666;
+    margin: 0 0 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .rotulo {
+    margin: 0 0 0.5rem;
+    max-width: 60ch;
+  }
+  .valor {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 0.25rem;
+  }
+  .quando {
+    margin: 0 0 0.5rem;
+    color: #666;
+    font-size: 0.875rem;
+  }
+  .conta {
+    margin: 0 0 0.5rem;
+    font-size: 0.9375rem;
+  }
+  .parcelas {
+    margin: 0 0 1.25rem;
+    padding: 0;
+    list-style: none;
+    font-size: 0.875rem;
+    color: #666;
+    max-width: 60ch;
+  }
+  .parcelas li {
+    margin-bottom: 0.25rem;
+  }
+  dt {
+    font-weight: 700;
+    margin-top: 1.25rem;
+    margin-bottom: 0.25rem;
+    max-width: 60ch;
+  }
+  dd {
+    margin: 0 0 0.5rem;
+    max-width: 60ch;
+    color: #333;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+</style>
