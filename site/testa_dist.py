@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 SITE = Path(__file__).resolve().parent
 DIST = Path(sys.argv[1]) if len(sys.argv) > 1 else SITE / "dist"
 IMPOSTOS = SITE.parent / "conteudo" / "impostos"
+ESCADA = SITE.parent / "conteudo" / "escada.json"
 POSTHOG = {"eu.i.posthog.com", "eu-assets.i.posthog.com"}
 
 
@@ -69,34 +70,43 @@ def main():
         json.loads(caminho.read_text(encoding="utf-8"))
         for caminho in sorted(IMPOSTOS.glob("*.json"))
     ]
+    escada = json.loads(ESCADA.read_text(encoding="utf-8"))
+    degraus = [degrau for caso in escada["casos"] for degrau in caso["degraus"]]
 
-    # 1. Todas as fichas têm uma página estática.
+    # 1. Todas as fichas têm uma página estática, e a escada também.
     falta = [ficha["id"] for ficha in fichas
              if not (DIST / "imposto" / ficha["id"] / "index.html").is_file()]
     if falta:
         print(f"Faltam {len(falta)} páginas de ficha:")
         print("\n".join(f"- dist/imposto/{ident}/index.html" for ident in falta))
         return 1
+    if not (DIST / "escada" / "index.html").is_file():
+        print("Falta a página /escada")
+        return 1
 
-    # 2. Cada ficha mostra os números e liga às respectivas fontes.
+    # 2. Cada página mostra os números e liga às respectivas fontes.
     problemas = []
     paginas = {}
-    for ficha in fichas:
-        caminho = DIST / "imposto" / ficha["id"] / "index.html"
+    alvos = [
+        (DIST / "imposto" / ficha["id"] / "index.html", "numeros", ficha["numeros"])
+        for ficha in fichas
+    ]
+    alvos.append((DIST / "escada" / "index.html", "escada", escada["numeros"] + degraus))
+    for caminho, onde, numeros in alvos:
         pagina = analisa(caminho)
         paginas[caminho] = pagina
         texto = " ".join(" ".join(pagina.texto).split())
         hrefs = {valor for _, nome, valor in pagina.referencias if nome == "href"}
-        for numero in ficha["numeros"]:
+        for numero in numeros:
             if not any(forma in texto for forma in formas_do_valor(numero["valor"])):
                 problemas.append(
-                    f"{caminho}: numeros[{numero['id']}].valor: "
+                    f"{caminho}: {onde}[{numero['id']}].valor: "
                     f"não aparece {numero['valor']}"
                 )
             url = numero.get("url")
             if url and url not in hrefs:
                 problemas.append(
-                    f"{caminho}: numeros[{numero['id']}].url: "
+                    f"{caminho}: {onde}[{numero['id']}].url: "
                     f"falta href {url}"
                 )
     if problemas:
@@ -114,6 +124,11 @@ def main():
         ficha["destino"]["url"]
         for ficha in fichas
         if ficha.get("destino", {}).get("url")
+    }
+    fontes |= {
+        numero["url"]
+        for numero in escada["numeros"] + degraus
+        if numero.get("url")
     }
     problemas = []
     dominios = set()
@@ -145,7 +160,10 @@ def main():
             return 1
         dominios.clear()
 
-    total_numeros = sum(len(ficha["numeros"]) for ficha in fichas)
+    total_numeros = (
+        sum(len(ficha["numeros"]) for ficha in fichas)
+        + len(escada["numeros"]) + len(degraus)
+    )
     total_paginas = sum(1 for _ in DIST.rglob("*.html"))
     print(
         f"OK {total_paginas} páginas ({len(fichas)} fichas), "
