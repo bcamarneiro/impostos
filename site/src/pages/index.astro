@@ -103,37 +103,261 @@ const momentos: MomentoPronto[] = dia.momentos.map((momento) => {
 
 <Base titulo={dia.titulo}>
   <article>
-    <h1>{dia.titulo}</h1>
-    <p>{dia.texto}</p>
-    {momentos.map((momento) => (
-      <section>
-        <h2>{momento.quando}</h2>
-        <p>{momento.texto}</p>
-        <p class="impostos">
-          {momento.impostos.map((ficha, i) => (
-            <Fragment>
-              {i > 0 && <span> · </span>}
-              <a href={`/imposto/${ficha.id}/`}>{ficha.nome_simples}</a>
-            </Fragment>
-          ))}
-          {momento.id === "trabalho" && (
-            <Fragment>
-              {momento.impostos.length > 0 && <span> · </span>}
-              <a href="/escada">A escada do salário</a>
-            </Fragment>
+    <header class="dia">
+      <h1>{dia.titulo}</h1>
+      <p class="abertura">{dia.texto}</p>
+      <ul class="horas">
+        {momentos.map((momento) => (
+          <li>
+            <a href={`#${momento.id}`}>{momento.quando.split(",")[0]}</a>
+          </li>
+        ))}
+      </ul>
+    </header>
+
+    <ol class="momentos">
+      {momentos.map((momento) => (
+        <li id={momento.id} class={momento.id === "trabalho" ? "destaque" : undefined}>
+          <h2>{momento.quando}</h2>
+          <p class="texto">{momento.texto}</p>
+          <ul class="fichas">
+            {momento.impostos.map((ficha) => (
+              <li>
+                <a href={`/imposto/${ficha.id}/`}>{ficha.nome_simples}</a>
+              </li>
+            ))}
+          </ul>
+          {momento.exemplo && (
+            <aside class="numero">
+              <p class="rotulo">{momento.exemplo.numero.rotulo}</p>
+              <p class="valor">
+                {mostraValor(momento.exemplo.numero.valor)}
+                <span class="unidade">{momento.exemplo.numero.unidade}</span>
+              </p>
+              <p class="fonte">
+                <a href={momento.exemplo.numero.url}>{momento.exemplo.numero.fonte}</a><span class="data">{dataDoNumero(momento.exemplo.numero) && `, ${dataDoNumero(momento.exemplo.numero)}`}</span>
+              </p>
+            </aside>
           )}
-        </p>
-        {momento.exemplo && (
-          <aside>
-            <p class="rotulo">{momento.exemplo.numero.rotulo}</p>
-            <p class="valor">{mostraValor(momento.exemplo.numero.valor)} {momento.exemplo.numero.unidade}</p>
-            <p class="fonte">
-              <a href={momento.exemplo.numero.url}>{momento.exemplo.numero.fonte}</a>
-              {dataDoNumero(momento.exemplo.numero) && <span> — {dataDoNumero(momento.exemplo.numero)}</span>}
+          {momento.id === "trabalho" && (
+            <p class="accao">
+              <a href="/escada">A escada do salário</a>
             </p>
-          </aside>
-        )}
-      </section>
-    ))}
+          )}
+        </li>
+      ))}
+    </ol>
   </article>
 </Base>
+
+<style is:inline>
+/* Escopado sob .inicio (só no /) para entrar inline no HTML: as capturas
+   servem-se por file:// e o CSS extraído em /_astro/ aí não carrega. */
+.inicio{
+  /* A proposta: o dia como régua de horas — os momentos numa linha do
+     tempo, um só momento forte (o «Trabalhas», em tom de sol), o resto
+     sóbrio. Tudo em tokens do Base.astro; pilha do sistema. */
+  .dia h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: var(--t6);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin: 0;
+    max-width: 11ch;
+  }
+
+  .abertura {
+    margin: var(--esp2) 0 0;
+    font-size: var(--t3);
+    line-height: 1.6;
+    max-width: 32rem;
+  }
+
+  .horas {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem 1.5rem;
+    margin: var(--esp3) 0 0;
+    padding: var(--esp2) 0 0;
+    border-top: 1px solid var(--linha);
+    font-family: var(--serif);
+    font-size: var(--t2);
+    color: var(--cinza);
+  }
+
+  .horas li + li {
+    margin-top: 0;
+  }
+
+  .horas a {
+    color: var(--cinza);
+  }
+
+  .horas a:hover {
+    color: var(--verde);
+  }
+
+  .momentos {
+    list-style: none;
+    position: relative;
+    margin: var(--esp4) 0 0;
+    padding: 0;
+  }
+
+  /* a linha do tempo do dia */
+  .momentos::before {
+    content: "";
+    position: absolute;
+    top: 0.75rem;
+    bottom: 0.75rem;
+    left: 0.36rem;
+    width: 2px;
+    background: var(--linha);
+  }
+
+  .momentos > li {
+    position: relative;
+    padding-left: 2.25rem;
+  }
+
+  .momentos > li + li {
+    margin-top: var(--esp4);
+  }
+
+  .momentos > li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.65rem;
+    width: 0.85rem;
+    height: 0.85rem;
+    border: 2px solid var(--verde);
+    border-radius: 50%;
+    background: var(--papel);
+  }
+
+  .momentos h2 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: var(--t4);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+
+  .texto {
+    margin: var(--esp1) 0 0;
+    font-size: var(--t2);
+    line-height: 1.65;
+    max-width: 32rem;
+  }
+
+  .fichas {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1.25rem;
+    margin: var(--esp2) 0 0;
+    padding: 0;
+  }
+
+  .fichas li + li {
+    margin-top: 0;
+  }
+
+  .numero {
+    margin: var(--esp2) 0 0;
+    padding-left: 1.15rem;
+    border-left: 2px solid var(--linha);
+    max-width: 30rem;
+  }
+
+  .numero .rotulo {
+    margin: 0;
+    font-size: var(--t1);
+    line-height: 1.5;
+    color: var(--cinza);
+  }
+
+  .numero .valor {
+    margin: 0.35rem 0 0;
+    font-family: var(--serif);
+    font-size: var(--t5);
+    line-height: 1.1;
+  }
+
+  .numero .unidade {
+    font-family: var(--sans);
+    font-size: var(--t2);
+    color: var(--cinza);
+  }
+
+  .numero .fonte {
+    margin: 0.45rem 0 0;
+    font-size: var(--t1);
+    color: var(--cinza);
+  }
+
+  /* o momento mais forte do dia: o «Trabalhas», em tom de sol */
+  .momentos > .destaque {
+    background: var(--sol);
+    border-radius: 0.25rem;
+    padding: var(--esp3) var(--esp3) var(--esp3) 2.25rem;
+  }
+
+  .momentos > .destaque::before {
+    background: var(--tinta);
+    border-color: var(--tinta);
+    top: calc(var(--esp3) + 0.65rem);
+  }
+
+  .momentos > .destaque h2 {
+    font-size: var(--t5);
+  }
+
+  .momentos > .destaque .texto {
+    font-size: var(--t3);
+    line-height: 1.55;
+    max-width: 26rem;
+  }
+
+  .destaque .fichas a,
+  .destaque .numero .fonte a {
+    color: var(--tinta);
+  }
+
+  .destaque .numero {
+    border-left-color: var(--tinta);
+    max-width: 26rem;
+  }
+
+  .destaque .numero .rotulo,
+  .destaque .numero .unidade,
+  .destaque .numero .fonte {
+    color: var(--tinta);
+  }
+
+  .destaque .numero .valor {
+    font-size: clamp(2.6rem, 11vw, 3.9rem);
+  }
+
+  .accao {
+    margin: var(--esp3) 0 0;
+  }
+
+  .accao a {
+    display: inline-block;
+    background: var(--tinta);
+    color: var(--papel);
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.65rem 1.15rem;
+    border-radius: 0.25rem;
+  }
+
+  .accao a:hover {
+    text-decoration: underline;
+  }}
+</style>
