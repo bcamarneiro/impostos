@@ -123,12 +123,12 @@ const citacoes = Array.isArray(ficha.destino.citacao)
         {ficha.numeros.map((numero) => (
           <li>
             <p class="rotulo">{numero.rotulo}</p>
-            <p class="valor">{mostraValor(numero.valor)} {numero.unidade}</p>
+            <p class="valor">{mostraValor(numero.valor)} <span class="unidade">{numero.unidade}</span></p>
             <p class="quando">{numero.ano} · {numero.ambito}</p>
             {numero.url && numero.fonte && (
               <p class="fonte">
                 <a href={numero.url}>{numero.fonte}</a>
-                {dataDoNumero(numero) && <span> — {dataDoNumero(numero)}</span>}
+                {dataDoNumero(numero) && <span class="data"> — {dataDoNumero(numero)}</span>}
               </p>
             )}
           </li>
@@ -153,38 +153,94 @@ const citacoes = Array.isArray(ficha.destino.citacao)
 </Base>
 
 <style>
+  /* A ficha de imposto: respostas, números, glossário e ligações.
+     Tudo em tokens do Base.astro; serif só nos títulos e nos valores. */
+  h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: var(--t6);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+  }
   .oficial {
-    color: #444;
-    font-size: 1.15rem;
-    margin-top: -0.5rem;
+    margin: var(--esp1) 0 0;
+    color: var(--cinza);
+    font-size: var(--t2);
+    line-height: 1.5;
   }
   section {
-    margin-top: 2.5rem;
+    margin: var(--esp3) 0 0;
+  }
+  h2 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: var(--t4);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  p,
+  dd {
+    max-width: 32rem;
+  }
+  .rotulo {
+    margin: 0;
+    color: var(--cinza);
+    font-size: var(--t2);
+    line-height: 1.5;
   }
   .valor {
-    font-size: 1.35rem;
-    font-weight: 700;
-    margin: 0.25rem 0;
+    margin: 0.35rem 0 0;
+    font-family: var(--serif);
+    font-size: var(--t5);
+    line-height: 1.1;
+  }
+  .unidade {
+    color: var(--cinza);
+    font-family: var(--sans);
+    font-size: var(--t2);
   }
   .quando {
-    color: #555;
+    margin: 0.35rem 0 0;
+    color: var(--cinza);
+    font-size: var(--t2);
+    line-height: 1.5;
   }
   .fonte {
-    color: #555;
-    font-size: 0.95rem;
+    margin: 0.45rem 0 0;
+    color: var(--cinza);
+    font-size: var(--t2);
+    line-height: 1.5;
+  }
+  .data {
+    white-space: nowrap;
+  }
+  ul {
+    margin: var(--esp2) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    margin: var(--esp2) 0 0;
+    max-width: 30rem;
+    padding-left: 1.15rem;
+    border-left: 2px solid var(--linha);
   }
   blockquote {
-    margin: 0.75rem 0 0;
-    padding-left: 1rem;
-    border-left: 3px solid #ccc;
-    color: #444;
+    margin: var(--esp2) 0 0;
+    max-width: 32rem;
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--linha);
+    font-style: italic;
   }
   dl dt {
+    margin: var(--esp2) 0 0;
     font-weight: 600;
-    margin-top: 0.75rem;
+    line-height: 1.4;
   }
   dl dd {
     margin: 0.25rem 0 0 1.25rem;
-    color: #333;
+    line-height: 1.5;
   }
 </style>
