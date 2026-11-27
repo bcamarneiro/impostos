@@ -276,7 +276,7 @@ const momentos: MomentoPronto[] = dia.momentos.map((momento) => {
 
   .numero .rotulo {
     margin: 0;
-    font-size: var(--t1);
+    font-size: var(--t2);
     line-height: 1.5;
     color: var(--cinza);
   }
@@ -296,8 +296,12 @@ const momentos: MomentoPronto[] = dia.momentos.map((momento) => {
 
   .numero .fonte {
     margin: 0.45rem 0 0;
-    font-size: var(--t1);
+    font-size: var(--t2);
     color: var(--cinza);
+  }
+
+  .numero .data {
+    white-space: nowrap;
   }
 
   /* o momento mais forte do dia: o «Trabalhas», em tom de sol */
