@@ -6,9 +6,13 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "captura": "astro build && node captura.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
     "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "playwright": "^1.58.0"
   }
 }
