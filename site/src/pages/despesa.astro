@@ -35,6 +35,9 @@ const citacoesDe = (citacao: any) =>
               {dataDoNumero(numero) && <span> — {dataDoNumero(numero)}</span>}
             </p>
           )}
+          {citacoesDe(numero.citacao).map((citacao: string) => (
+            <blockquote>{citacao}</blockquote>
+          ))}
         </li>
       ))}
     </ul>

@@ -16,6 +16,7 @@ interface Numero {
   desde?: string;
   conta?: string;
   parcelas?: string[];
+  citacao?: string | string[];
 }
 
 interface Apoio {
@@ -102,6 +103,9 @@ const citacoesDe = (citacao: string | string[]): string[] =>
                 {dataDoNumero(numero) && <span> — {dataDoNumero(numero)}</span>}
               </p>
             )}
+            {numero.citacao && citacoesDe(numero.citacao).map((citacao) => (
+              <blockquote>{citacao}</blockquote>
+            ))}
             {numero.tipo === "calculado" && numero.conta && (
               <p class="conta">{numero.conta}</p>
             )}
@@ -122,6 +126,9 @@ const citacoesDe = (citacao: string | string[]): string[] =>
               {dataDoNumero(caso.salario) && <span> — {dataDoNumero(caso.salario)}</span>}
             </p>
           )}
+          {caso.salario.citacao && citacoesDe(caso.salario.citacao).map((citacao) => (
+            <blockquote>{citacao}</blockquote>
+          ))}
           {caso.salario.tipo === "calculado" && caso.salario.conta && (
             <p class="conta">{caso.salario.conta}</p>
           )}
