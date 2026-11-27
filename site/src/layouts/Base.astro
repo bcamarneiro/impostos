@@ -7,7 +7,7 @@ const { titulo } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="pt-PT">
+<html lang="pt-PT" class={Astro.url.pathname === '/' ? 'inicio' : ''}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -22,11 +22,39 @@ const { titulo } = Astro.props;
 </html>
 
 <style is:global>
+  /* Tokens da proposta de aspecto: paleta, tipografia, escala e
+     espaçamento definidos uma vez, herdados por todas as páginas. */
   :root {
-    color: #202522;
-    background: #fafaf7;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    line-height: 1.55;
+    /* paleta */
+    --papel: #eff1ec;
+    --tinta: #1d2b26;
+    --cinza: #5a6b62;
+    --verde: #175b43;
+    --sol: #e9b949;
+    --linha: #cbd2c6;
+
+    /* tipografia: pilha do sistema, sem fontes externas */
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+    /* escala tipográfica, razão 1.25 */
+    --t1: 0.84rem;
+    --t2: 1.05rem;
+    --t3: 1.31rem;
+    --t4: 1.64rem;
+    --t5: 2.05rem;
+    --t6: clamp(2.55rem, 9vw, 3.6rem);
+
+    /* espaçamento */
+    --esp1: 0.65rem;
+    --esp2: 1.3rem;
+    --esp3: 2.1rem;
+    --esp4: 3.4rem;
+
+    color: var(--tinta);
+    background: var(--papel);
+    font-family: var(--sans);
+    line-height: 1.6;
   }
 
   * {
@@ -40,12 +68,17 @@ const { titulo } = Astro.props;
   main {
     width: min(46rem, calc(100% - 2rem));
     margin: 0 auto;
-    padding: 3rem 0;
+    padding: 3.5rem 0 4.5rem;
   }
 
   a {
-    color: #175b43;
+    color: var(--verde);
     text-underline-offset: 0.18em;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--verde);
+    outline-offset: 2px;
   }
 
   li + li {
