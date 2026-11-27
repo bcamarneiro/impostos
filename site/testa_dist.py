@@ -132,6 +132,36 @@ def main():
         print("\n".join(problemas))
         return 1
 
+    # 2b. Cada número oficial com citação mostra-a na página — a promessa
+    # do metodo e do quem-faz («ao lado do número está a frase exacta»).
+    salarios_dos_casos = [
+        next(numero for numero in escada["numeros"]
+             if numero["id"] == caso["salario"])
+        for caso in escada["casos"]
+    ]
+    problemas = []
+    for caminho, onde, numeros in (
+        (DIST / "escada" / "index.html", "escada",
+         escada["numeros"] + salarios_dos_casos),
+        (DIST / "despesa" / "index.html", "despesa", despesa["numeros"]),
+    ):
+        pagina = paginas[caminho]
+        texto = " ".join(" ".join(pagina.texto).split())
+        for numero in numeros:
+            citacoes = numero.get("citacao")
+            if isinstance(citacoes, str):
+                citacoes = [citacoes]
+            for citacao in citacoes or []:
+                if " ".join(citacao.split()) not in texto:
+                    problemas.append(
+                        f"{caminho}: {onde}[{numero['id']}].citacao: "
+                        f"não aparece «{citacao[:50]}…»"
+                    )
+    if problemas:
+        print(f"Faltam {len(problemas)} citações:")
+        print("\n".join(problemas))
+        return 1
+
     # 3. Fora as fontes exigidas acima, só o PostHog pode ser externo.
     fontes = {
         numero["url"]
