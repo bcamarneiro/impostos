@@ -123,7 +123,7 @@ const momentos: MomentoPronto[] = dia.momentos.map((momento) => {
           <ul class="fichas">
             {momento.impostos.map((ficha) => (
               <li>
-                <a href={`/imposto/${ficha.id}/`}>{ficha.nome_simples}</a>
+                <a href={`/imposto/${ficha.id}/`} data-evento="ficha" data-momento={momento.id} data-imposto={ficha.id}>{ficha.nome_simples}</a>
               </li>
             ))}
           </ul>
@@ -135,7 +135,7 @@ const momentos: MomentoPronto[] = dia.momentos.map((momento) => {
                 <span class="unidade">{momento.exemplo.numero.unidade}</span>
               </p>
               <p class="fonte">
-                <a href={momento.exemplo.numero.url}>{momento.exemplo.numero.fonte}</a><span class="data">{dataDoNumero(momento.exemplo.numero) && `, ${dataDoNumero(momento.exemplo.numero)}`}</span>
+                <a href={momento.exemplo.numero.url} data-evento="fonte" data-imposto={momento.exemplo.ficha.id} data-numero={momento.exemplo.numero.id}>{momento.exemplo.numero.fonte}</a><span class="data">{dataDoNumero(momento.exemplo.numero) && `, ${dataDoNumero(momento.exemplo.numero)}`}</span>
               </p>
             </aside>
           )}

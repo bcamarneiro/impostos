@@ -127,7 +127,7 @@ const citacoes = Array.isArray(ficha.destino.citacao)
             <p class="quando">{numero.ano} · {numero.ambito}</p>
             {numero.url && numero.fonte && (
               <p class="fonte">
-                <a href={numero.url}>{numero.fonte}</a>
+                <a href={numero.url} data-evento="fonte" data-imposto={ficha.id} data-numero={numero.id}>{numero.fonte}</a>
                 {dataDoNumero(numero) && <span class="data"> — {dataDoNumero(numero)}</span>}
               </p>
             )}
