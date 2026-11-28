@@ -72,12 +72,12 @@ function mostraValor(valor: number): string {
   return bruto.replace(".", ",");
 }
 
-function dataDoNumero(numero: Numero): string | null {
+function dataDoNumero(numero: Numero): { pre: string; dia: string } | null {
   if (numero.desde) {
-    return `desde ${numero.desde}`;
+    return { pre: "desde", dia: numero.desde };
   }
   if (numero.consultado) {
-    return `consultado a ${numero.consultado}`;
+    return { pre: "consultado a", dia: numero.consultado };
   }
   return null;
 }
@@ -87,7 +87,7 @@ interface MomentoPronto {
   quando: string;
   texto: string;
   impostos: Ficha[];
-  exemplo: { ficha: Ficha; numero: Numero } | null;
+  exemplo: { ficha: Ficha; numero: Numero; data: { pre: string; dia: string } | null } | null;
 }
 
 const momentos: MomentoPronto[] = dia.momentos.map((momento) => {
@@ -95,7 +95,8 @@ const momentos: MomentoPronto[] = dia.momentos.map((momento) => {
   let exemplo: MomentoPronto["exemplo"] = null;
   if (momento.exemplo) {
     const ficha = fichaDe(momento.exemplo.ficha);
-    exemplo = { ficha, numero: numeroDe(ficha, momento.exemplo.numero) };
+    const numero = numeroDe(ficha, momento.exemplo.numero);
+    exemplo = { ficha, numero, data: dataDoNumero(numero) };
   }
   return { id: momento.id, quando: momento.quando, texto: momento.texto, impostos, exemplo };
 });
@@ -135,7 +136,7 @@ const momentos: MomentoPronto[] = dia.momentos.map((momento) => {
                 <span class="unidade">{momento.exemplo.numero.unidade}</span>
               </p>
               <p class="fonte">
-                <a href={momento.exemplo.numero.url} data-evento="fonte" data-imposto={momento.exemplo.ficha.id} data-numero={momento.exemplo.numero.id}>{momento.exemplo.numero.fonte}</a><span class="data">{dataDoNumero(momento.exemplo.numero) && `, ${dataDoNumero(momento.exemplo.numero)}`}</span>
+                <a href={momento.exemplo.numero.url} data-evento="fonte" data-imposto={momento.exemplo.ficha.id} data-numero={momento.exemplo.numero.id}>{momento.exemplo.numero.fonte}</a>{momento.exemplo.data && (<span class="data">{`, ${momento.exemplo.data.pre} `}<span class="dia">{momento.exemplo.data.dia}</span></span>)}
               </p>
             </aside>
           )}
@@ -300,7 +301,7 @@ const momentos: MomentoPronto[] = dia.momentos.map((momento) => {
     color: var(--cinza);
   }
 
-  .numero .data {
+  .numero .data .dia {
     white-space: nowrap;
   }
 
