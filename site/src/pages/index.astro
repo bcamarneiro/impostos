@@ -9,10 +9,12 @@ interface Numero {
   rotulo: string;
   valor: number;
   unidade: string;
+  tipo: string;
   fonte?: string;
   url?: string;
   consultado?: string;
   desde?: string;
+  citacao?: string | string[];
 }
 
 interface Ficha {
@@ -82,6 +84,11 @@ function dataDoNumero(numero: Numero): { pre: string; dia: string } | null {
   return null;
 }
 
+// O mesmo critério da escada: a citação ao lado do número é uma frase
+// ou uma lista de frases.
+const citacoesDe = (citacao: string | string[]): string[] =>
+  Array.isArray(citacao) ? citacao : [citacao];
+
 interface MomentoPronto {
   id: string;
   quando: string;
@@ -138,6 +145,9 @@ const momentos: MomentoPronto[] = dia.momentos.map((momento) => {
               <p class="fonte">
                 <a href={momento.exemplo.numero.url} data-evento="fonte" data-imposto={momento.exemplo.ficha.id} data-numero={momento.exemplo.numero.id}>{momento.exemplo.numero.fonte}</a>{momento.exemplo.data && (<span class="data">{`, ${momento.exemplo.data.pre} `}<span class="dia">{momento.exemplo.data.dia}</span></span>)}
               </p>
+              {momento.exemplo.numero.citacao && citacoesDe(momento.exemplo.numero.citacao).map((citacao) => (
+                <blockquote>{citacao}</blockquote>
+              ))}
             </aside>
           )}
           {momento.id === "trabalho" && (
@@ -299,6 +309,14 @@ const momentos: MomentoPronto[] = dia.momentos.map((momento) => {
     margin: 0.45rem 0 0;
     font-size: var(--t2);
     color: var(--cinza);
+  }
+
+  .numero blockquote {
+    margin: var(--esp2) 0 0;
+    max-width: 32rem;
+    padding-left: 1.5rem;
+    border-left: 2px solid var(--linha);
+    font-style: italic;
   }
 
   .numero .data .dia {

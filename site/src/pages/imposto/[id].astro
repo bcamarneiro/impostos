@@ -5,15 +5,20 @@ import { fileURLToPath } from "node:url";
 import Base from "../../layouts/Base.astro";
 
 interface Numero {
+  id: string;
   rotulo: string;
   valor: number;
   unidade: string;
   ano: number;
   ambito: string;
+  tipo: string;
   fonte?: string;
   url?: string;
   consultado?: string;
   desde?: string;
+  citacao?: string | string[];
+  conta?: string;
+  parcelas?: string[];
 }
 
 interface Ficha {
@@ -79,6 +84,14 @@ function dataDoNumero(numero: Numero): string | null {
   return null;
 }
 
+// O mesmo critério da escada: a citação ao lado do número é uma frase
+// ou uma lista de frases.
+const citacoesDe = (citacao: string | string[]): string[] =>
+  Array.isArray(citacao) ? citacao : [citacao];
+
+const parcelaDe = (id: string): Numero | undefined =>
+  ficha.numeros.find((cada) => cada.id === id);
+
 const citacoes = Array.isArray(ficha.destino.citacao)
   ? ficha.destino.citacao
   : [ficha.destino.citacao];
@@ -129,6 +142,27 @@ const citacoes = Array.isArray(ficha.destino.citacao)
               <p class="fonte">
                 <a href={numero.url} data-evento="fonte" data-imposto={ficha.id} data-numero={numero.id}>{numero.fonte}</a>
                 {dataDoNumero(numero) && <span class="data"> — {dataDoNumero(numero)}</span>}
+              </p>
+            )}
+            {numero.citacao && citacoesDe(numero.citacao).map((citacao) => (
+              <blockquote>{citacao}</blockquote>
+            ))}
+            {numero.tipo === "calculado" && numero.conta && (
+              <p class="conta">{numero.conta}</p>
+            )}
+            {numero.tipo === "calculado" && numero.parcelas && numero.parcelas.length > 0 && (
+              <p class="fonte">
+                {numero.parcelas.map((pid, i) => {
+                  const parcela = parcelaDe(pid);
+                  if (!parcela) return null;
+                  return (
+                    <Fragment>
+                      {i > 0 && " · "}
+                      <a href={parcela.url} data-evento="fonte" data-imposto={ficha.id} data-numero={parcela.id}>{parcela.rotulo}</a>
+                      {dataDoNumero(parcela) && <span class="data"> — {dataDoNumero(parcela)}</span>}
+                    </Fragment>
+                  );
+                })}
               </p>
             )}
           </li>
@@ -207,7 +241,8 @@ const citacoes = Array.isArray(ficha.destino.citacao)
     font-size: var(--t2);
     line-height: 1.5;
   }
-  .fonte {
+  .fonte,
+  .conta {
     margin: 0.45rem 0 0;
     color: var(--cinza);
     font-size: var(--t2);
