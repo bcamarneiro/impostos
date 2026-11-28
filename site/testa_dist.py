@@ -67,6 +67,15 @@ def dominio(referencia):
         return None
 
 
+def data_do_numero(numero):
+    """«desde X» ou «consultado a X», como as páginas escrevem a data."""
+    if numero.get("desde"):
+        return f"desde {numero['desde']}"
+    if numero.get("consultado"):
+        return f"consultado a {numero['consultado']}"
+    return None
+
+
 def main():
     fichas = [
         json.loads(caminho.read_text(encoding="utf-8"))
@@ -140,12 +149,28 @@ def main():
         for caso in escada["casos"]
     ]
     problemas = []
-    for caminho, onde, numeros in (
+    dia = json.loads((SITE.parent / "conteudo" / "dia.json").read_text(encoding="utf-8"))
+    exemplos_do_dia = []
+    for momento in dia["momentos"]:
+        exemplo = momento.get("exemplo")
+        if not exemplo:
+            continue
+        ficha_do_dia = next(f for f in fichas if f["id"] == exemplo["ficha"])
+        exemplos_do_dia.append(
+            next(n for n in ficha_do_dia["numeros"] if n["id"] == exemplo["numero"])
+        )
+    alvos_2b = [
         (DIST / "escada" / "index.html", "escada",
          escada["numeros"] + salarios_dos_casos),
         (DIST / "despesa" / "index.html", "despesa", despesa["numeros"]),
-    ):
-        pagina = paginas[caminho]
+        (DIST / "index.html", "inicio", exemplos_do_dia),
+    ] + [
+        (DIST / "imposto" / ficha["id"] / "index.html", ficha["id"], ficha["numeros"])
+        for ficha in fichas
+    ]
+    for caminho, onde, numeros in alvos_2b:
+        pagina = paginas.get(caminho) or analisa(caminho)
+        paginas[caminho] = pagina
         texto = " ".join(" ".join(pagina.texto).split())
         for numero in numeros:
             citacoes = numero.get("citacao")
@@ -159,6 +184,61 @@ def main():
                     )
     if problemas:
         print(f"Faltam {len(problemas)} citações:")
+        print("\n".join(problemas))
+        return 1
+
+    # 2c. Cada número calculado mostra a conta e, no mesmo item da lista,
+    # liga às parcelas com a data à vista — a promessa do metodo
+    # («a multiplicação da taxa pelo fator») e o pedido do dono.
+    problemas = []
+    for ficha in fichas:
+        caminho = DIST / "imposto" / ficha["id"] / "index.html"
+        pagina = paginas.get(caminho) or analisa(caminho)
+        texto = " ".join(" ".join(pagina.texto).split())
+        html = caminho.read_text(encoding="utf-8")
+        por_id = {numero["id"]: numero for numero in ficha["numeros"]}
+        for numero in ficha["numeros"]:
+            if numero.get("tipo") != "calculado":
+                continue
+            conta = numero.get("conta")
+            if conta and " ".join(conta.split()) not in texto:
+                problemas.append(
+                    f"{caminho}: numeros[{numero['id']}].conta: não aparece"
+                )
+                continue
+            parcelas = numero.get("parcelas") or []
+            if not parcelas or not conta:
+                continue
+            item = next(
+                (s.split("</li>")[0] for s in html.split("<li") if conta in s),
+                None,
+            )
+            if item is None:
+                problemas.append(
+                    f"{caminho}: calculado[{numero['id']}]: sem item com a conta"
+                )
+                continue
+            for pid in parcelas:
+                parcela = por_id.get(pid)
+                if parcela is None:
+                    problemas.append(
+                        f"{caminho}: calculado[{numero['id']}]: "
+                        f"parcela {pid} não existe"
+                    )
+                    continue
+                if parcela.get("url") and f'href="{parcela["url"]}"' not in item:
+                    problemas.append(
+                        f"{caminho}: calculado[{numero['id']}]: "
+                        f"sem ligação à parcela {pid}"
+                    )
+                data = data_do_numero(parcela)
+                if data and data not in item:
+                    problemas.append(
+                        f"{caminho}: calculado[{numero['id']}]: "
+                        f"sem a data da parcela {pid}"
+                    )
+    if problemas:
+        print(f"Faltam {len(problemas)} rastreios de calculados:")
         print("\n".join(problemas))
         return 1
 
