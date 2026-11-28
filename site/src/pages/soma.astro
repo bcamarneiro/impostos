@@ -92,9 +92,9 @@ function comLigacoes(frase: string): { texto: string; destino?: string }[] {
       <h2>Os números</h2>
       <ul>
         {soma.numeros.map((numero) => (
-          <li>
+          <li class={numero.id === "soma-regular-por-100" ? "destaque" : undefined}>
             <p class="rotulo">{numero.rotulo}</p>
-            <p class="valor">{mostraValor(numero.valor)} {numero.unidade}</p>
+            <p class="valor">{mostraValor(numero.valor)} <span class="unidade">{numero.unidade}</span></p>
             <p class="quando">{numero.ano} · {numero.ambito}</p>
             {numero.conta && <p class="conta">{numero.conta}</p>}
             {numero.parcelas && (
@@ -125,63 +125,101 @@ function comLigacoes(frase: string): { texto: string; destino?: string }[] {
 </Base>
 
 <style>
+  /* A soma no desenho aprovado: os mesmos títulos, valores, notas e datas
+     das páginas da escada, das fichas e da despesa. */
   h1 {
-    font-size: 1.5rem;
-    margin: 0 0 1.5rem;
+    margin: 0;
+    font-family: var(--serif);
+    font-size: var(--t6);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    max-width: 18ch;
     text-wrap: balance;
   }
   section {
-    margin-top: 2.5rem;
-    border-top: 1px solid var(--cor-linha);
-    padding-top: 1.5rem;
+    margin: var(--esp3) 0 0;
+    border-top: 1px solid var(--linha);
+    padding-top: var(--esp2);
   }
   h2 {
-    font-size: 0.95rem;
-    color: #666;
-    margin: 0 0 1.5rem;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
+    margin: 0;
+    font-family: var(--serif);
+    font-size: var(--t4);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
   }
-  .rotulo {
-    margin: 0 0 0.5rem;
-    max-width: 60ch;
+  p,
+  dd {
+    max-width: 32rem;
   }
-  .valor {
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin: 0 0 0.25rem;
-  }
-  .quando {
-    margin: 0 0 0.5rem;
-    color: #666;
-    font-size: 0.875rem;
-  }
-  .conta {
-    margin: 0 0 0.5rem;
-    font-size: 0.9375rem;
-  }
-  .parcelas {
-    margin: 0 0 1.25rem;
+  ul {
+    margin: var(--esp2) 0 0;
     padding: 0;
     list-style: none;
-    font-size: 0.875rem;
-    color: #666;
-    max-width: 60ch;
+  }
+  li {
+    margin: var(--esp2) 0 0;
+    max-width: 30rem;
+    padding-left: 1.15rem;
+    border-left: 2px solid var(--linha);
+  }
+  .rotulo {
+    margin: 0;
+    color: var(--cinza);
+    font-size: var(--t2);
+    line-height: 1.5;
+  }
+  .valor {
+    margin: 0.35rem 0 0;
+    font-family: var(--serif);
+    font-size: var(--t5);
+    line-height: 1.1;
+  }
+  .unidade {
+    color: var(--cinza);
+    font-family: var(--sans);
+    font-size: var(--t2);
+  }
+  .quando {
+    margin: 0.35rem 0 0;
+    color: var(--cinza);
+    font-size: var(--t2);
+    line-height: 1.5;
+  }
+  .conta {
+    margin: 0.45rem 0 0;
+    color: var(--cinza);
+    font-size: var(--t2);
+    line-height: 1.5;
+  }
+  .parcelas {
+    margin: 0.45rem 0 0;
+    max-width: 32rem;
+    color: var(--cinza);
+    font-size: var(--t2);
+    line-height: 1.5;
   }
   .parcelas li {
-    margin-bottom: 0.25rem;
+    margin: 0.25rem 0 0;
+    padding-left: 0;
+    border-left: 0;
   }
-  dt {
-    font-weight: 700;
-    margin-top: 1.25rem;
-    margin-bottom: 0.25rem;
-    max-width: 60ch;
+  dl dt {
+    margin: var(--esp2) 0 0;
+    font-weight: 600;
+    line-height: 1.4;
   }
-  dd {
-    margin: 0 0 0.5rem;
-    max-width: 60ch;
-    color: #333;
-    font-size: 0.9375rem;
-    line-height: 1.55;
+  dl dd {
+    margin: 0.25rem 0 0 1.25rem;
+    line-height: 1.5;
+  }
+  /* o campo amarelo (sol) do desenho aprovado: destaque num só número,
+     o de cada 100 € que a empresa paga com o salário de referência */
+  li.destaque {
+    background: var(--sol);
+    border-radius: 0.125rem;
+    padding-right: var(--esp2);
   }
 </style>
