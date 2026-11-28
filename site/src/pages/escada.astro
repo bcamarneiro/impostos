@@ -96,11 +96,13 @@ const citacoesDe = (citacao: string | string[]): string[] =>
         {escada.numeros.map((numero) => (
           <li>
             <p class="rotulo">{numero.rotulo}</p>
-            <p class="valor">{mostraValor(numero.valor)} {numero.unidade}</p>
+            <p class="valor">
+              {mostraValor(numero.valor)} <span class="unidade">{numero.unidade}</span>
+            </p>
             {numero.url && numero.fonte && (
               <p class="fonte">
                 <a href={numero.url}>{numero.fonte}</a>
-                {dataDoNumero(numero) && <span> — {dataDoNumero(numero)}</span>}
+                {dataDoNumero(numero) && <span class="data"> — {dataDoNumero(numero)}</span>}
               </p>
             )}
             {numero.citacao && citacoesDe(numero.citacao).map((citacao) => (
@@ -119,11 +121,13 @@ const citacoesDe = (citacao: string | string[]): string[] =>
         <h2>{caso.rotulo}</h2>
         <aside>
           <p class="rotulo">{caso.salario.rotulo}</p>
-          <p class="valor">{mostraValor(caso.salario.valor)} {caso.salario.unidade}</p>
+          <p class="valor">
+            {mostraValor(caso.salario.valor)} <span class="unidade">{caso.salario.unidade}</span>
+          </p>
           {caso.salario.url && caso.salario.fonte && (
             <p class="fonte">
               <a href={caso.salario.url}>{caso.salario.fonte}</a>
-              {dataDoNumero(caso.salario) && <span> — {dataDoNumero(caso.salario)}</span>}
+              {dataDoNumero(caso.salario) && <span class="data"> — {dataDoNumero(caso.salario)}</span>}
             </p>
           )}
           {caso.salario.citacao && citacoesDe(caso.salario.citacao).map((citacao) => (
@@ -133,11 +137,13 @@ const citacoesDe = (citacao: string | string[]): string[] =>
             <p class="conta">{caso.salario.conta}</p>
           )}
         </aside>
-        <ul>
+        <ul class="escada">
           {caso.degraus.map((degrau) => (
-            <li>
+            <li class={degrau.id === "medio-cai-na-conta" ? "destaque" : undefined}>
               <p class="rotulo">{degrau.rotulo}</p>
-              <p class="valor">{mostraValor(degrau.valor)} {degrau.unidade}</p>
+              <p class="valor">
+                {mostraValor(degrau.valor)} <span class="unidade">{degrau.unidade}</span>
+              </p>
               <p class="conta">{degrau.conta}</p>
             </li>
           ))}
@@ -160,7 +166,7 @@ const citacoesDe = (citacao: string | string[]): string[] =>
     <section>
       <h2>Apoio</h2>
       {escada.apoio.map((entrada) => (
-        <div>
+        <div class="apoio">
           <p class="rotulo">{entrada.sobre}</p>
           <p class="fonte">Fonte: {entrada.fonte}</p>
           {citacoesDe(entrada.citacao).map((citacao) => (
@@ -173,39 +179,137 @@ const citacoesDe = (citacao: string | string[]): string[] =>
 </Base>
 
 <style>
-  /* o mesmo tratamento dos valores e das fontes que a página da ficha */
-  .valor {
-    font-size: 1.25rem;
-    font-weight: 700;
+  /* o mesmo tratamento dos títulos, valores, fontes e datas que as
+     páginas da ficha e da despesa; serif editorial, verde escuro e
+     amarelo só num degrau, onde o salário de referência cai na conta */
+  article {
+    padding-bottom: var(--esp3);
   }
-  .fonte {
-    font-size: 0.875rem;
-    margin-top: 0.25rem;
-    opacity: 0.85;
+  h1 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: var(--t6);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    max-width: 18ch;
+    text-wrap: balance;
+  }
+  section {
+    margin: var(--esp3) 0 0;
+  }
+  section:first-of-type {
+    margin-top: var(--esp1);
+  }
+  h2 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: var(--t4);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  p,
+  dd {
+    max-width: 32rem;
+  }
+  ul {
+    margin: var(--esp2) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  li,
+  aside,
+  .apoio {
+    margin: var(--esp2) 0 0;
+    max-width: 30rem;
+    padding-left: 1.15rem;
+    border-left: 2px solid var(--linha);
+  }
+  .apoio .rotulo {
+    color: var(--tinta);
   }
   blockquote {
-    margin-top: 1.25rem;
+    margin: var(--esp2) 0 0;
+    max-width: 32rem;
     padding-left: 1.5rem;
-    border-left: 2px solid var(--cor-linha);
+    border-left: 2px solid var(--linha);
     font-style: italic;
-    opacity: 0.95;
+    white-space: pre-line;
   }
-  section + section {
-    margin-top: 4rem;
+  dl dt {
+    margin: var(--esp2) 0 0;
+    font-weight: 600;
+    line-height: 1.4;
   }
-  dd {
-    margin-top: 0.25rem;
-    margin-bottom: 1.5rem;
+  dl dd {
+    margin: 0.25rem 0 0 1.25rem;
+    line-height: 1.5;
   }
-  aside {
-    margin-top: 0.5rem;
-    margin-bottom: 1.5rem;
-    padding-top: 0.75rem;
-    border-top: 1px solid var(--cor-linha);
+  .rotulo {
+    margin: 0;
+    color: var(--cinza);
+    font-size: var(--t2);
+    line-height: 1.5;
   }
-  aside .rotulo {
-    font-size: 0.875rem;
-    font-weight: 700;
-    margin-bottom: 0.25rem;
+  .valor {
+    margin: 0.35rem 0 0;
+    font-family: var(--serif);
+    font-size: var(--t5);
+    line-height: 1.1;
+  }
+  .unidade {
+    color: var(--cinza);
+    font-family: var(--sans);
+    font-size: var(--t2);
+  }
+  .fonte,
+  .conta {
+    margin: 0.45rem 0 0;
+    color: var(--cinza);
+    font-size: var(--t2);
+    line-height: 1.5;
+  }
+  .data {
+    white-space: nowrap;
+  }
+  /* a escada dos casos: o que o trabalho custa por cima, e cada
+     degrau a descer, um passo para a direita, até à conta */
+  .escada {
+    margin: 0;
+  }
+  .escada li {
+    position: relative;
+    margin: 0 0 0 0.75rem;
+    padding: var(--esp2) 0 var(--esp2) 1.15rem;
+  }
+  .escada li:nth-child(2) {
+    margin-left: 1.5rem;
+  }
+  .escada li:nth-child(3) {
+    margin-left: 2.25rem;
+  }
+  .escada li:nth-child(4) {
+    margin-left: 3rem;
+  }
+  .escada li:nth-child(5) {
+    margin-left: 3.75rem;
+  }
+  /* o espelho de cada degrau liga-o ao de cima */
+  .escada li::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc(-0.75rem - 2px);
+    width: calc(0.75rem + 2px);
+    height: 2px;
+    background: var(--linha);
+  }
+  /* o campo amarelo do desenho aprovado, um só em toda a página:
+     onde o salário de referência (o regular) cai na conta */
+  .escada li.destaque {
+    background: var(--sol);
+    border-radius: 0.125rem;
+    padding-right: var(--esp2);
   }
 </style>
