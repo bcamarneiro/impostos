@@ -19,6 +19,23 @@ interface Numero {
   citacao?: string | string[];
   conta?: string;
   parcelas?: string[];
+  exemplo?: Exemplo;
+}
+
+// O exemplo concreto de um número: a frase do dia a dia, a fonte
+// oficial que a sustenta e, quando existe, a citação exacta.
+interface Exemplo {
+  texto: string;
+  fonte?: string;
+  url?: string;
+  citacao?: string | string[];
+}
+
+interface Apoio {
+  sobre?: string;
+  fonte?: string;
+  url?: string;
+  citacao?: string | string[];
 }
 
 interface Ficha {
@@ -35,8 +52,10 @@ interface Ficha {
     url: string;
     citacao: string | string[];
   };
+  momentos?: string[];
   numeros: Numero[];
   glossario: { termo: string; explicacao: string }[];
+  apoio?: Apoio[];
 }
 
 export function getStaticPaths() {
@@ -49,14 +68,28 @@ export function getStaticPaths() {
     raiz = pai;
   }
   const pasta = join(raiz, "conteudo", "impostos");
+  // O dia inteiro: os momentos das fichas ligam ao seu ponto do dia
+  // (/inicio#momento) com a hora que o dia.json dá.
+  const dia = JSON.parse(readFileSync(join(raiz, "conteudo", "dia.json"), "utf-8")) as {
+    momentos: { id: string; quando?: string }[];
+  };
+  const quandoDoMomento = Object.fromEntries(
+    dia.momentos.map((momento) => [momento.id, momento.quando ?? ""])
+  );
   return readdirSync(pasta)
     .filter((nome) => nome.endsWith(".json"))
     .sort()
     .map((nome) => JSON.parse(readFileSync(join(pasta, nome), "utf-8")) as Ficha)
-    .map((ficha) => ({ params: { id: ficha.id }, props: { ficha } }));
+    .map((ficha) => ({
+      params: { id: ficha.id },
+      props: { ficha, quando: quandoDoMomento },
+    }));
 }
 
-const { ficha } = Astro.props as { ficha: Ficha };
+const { ficha, quando = {} } = Astro.props as {
+  ficha: Ficha;
+  quando?: Record<string, string>;
+};
 
 // Rótulos legíveis para os códigos de quem_recebe.
 const quem: Record<string, string> = {
@@ -95,6 +128,9 @@ const parcelaDe = (id: string): Numero | undefined =>
 const citacoes = Array.isArray(ficha.destino.citacao)
   ? ficha.destino.citacao
   : [ficha.destino.citacao];
+
+const apoio = ficha.apoio ?? [];
+const momentos = ficha.momentos ?? [];
 ---
 <Base titulo={ficha.nome_simples}>
   <article>
@@ -117,6 +153,19 @@ const citacoes = Array.isArray(ficha.destino.citacao)
       <h2>Para que serve</h2>
       {ficha.para_que_serve.map((frase) => <p>{frase}</p>)}
     </section>
+
+    {momentos.length > 0 && (
+      <section>
+        <h2>No dia</h2>
+        <ul>
+          {momentos.map((id) => (
+            <li>
+              <a href={`/inicio#${id}`}>{quando[id] ?? id}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
 
     <section>
       <h2>O destino</h2>
@@ -165,6 +214,20 @@ const citacoes = Array.isArray(ficha.destino.citacao)
                 })}
               </p>
             )}
+            {numero.exemplo && (
+              <p class="exemplo">
+                {numero.exemplo.texto}
+                {numero.exemplo.fonte && numero.exemplo.url && (
+                  <Fragment>
+                    {" "}
+                    <a href={numero.exemplo.url} data-evento="fonte" data-imposto={ficha.id} data-numero={numero.id}>{numero.exemplo.fonte}</a>
+                  </Fragment>
+                )}
+              </p>
+            )}
+            {numero.exemplo?.citacao && citacoesDe(numero.exemplo.citacao).map((citacao) => (
+              <blockquote>{citacao}</blockquote>
+            ))}
           </li>
         ))}
       </ul>
@@ -181,6 +244,21 @@ const citacoes = Array.isArray(ficha.destino.citacao)
             </Fragment>
           ))}
         </dl>
+      </section>
+    )}
+
+    {apoio.length > 0 && (
+      <section>
+        <h2>Apoio</h2>
+        {apoio.map((entrada) => (
+          <div class="apoio">
+            <p class="rotulo">{entrada.sobre}</p>
+            <p class="fonte">Fonte: <a href={entrada.url}>{entrada.fonte}</a></p>
+            {entrada.citacao && citacoesDe(entrada.citacao).map((citacao) => (
+              <blockquote>{citacao}</blockquote>
+            ))}
+          </div>
+        ))}
       </section>
     )}
   </article>
@@ -251,16 +329,23 @@ const citacoes = Array.isArray(ficha.destino.citacao)
   .data {
     white-space: nowrap;
   }
+  .exemplo {
+    margin: 0.45rem 0 0;
+  }
   ul {
     margin: var(--esp2) 0 0;
     padding: 0;
     list-style: none;
   }
-  li {
+  li,
+  .apoio {
     margin: var(--esp2) 0 0;
     max-width: 30rem;
     padding-left: 1.15rem;
     border-left: 2px solid var(--linha);
+  }
+  .apoio .rotulo {
+    color: var(--tinta);
   }
   blockquote {
     margin: var(--esp2) 0 0;
