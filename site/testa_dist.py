@@ -23,10 +23,15 @@ class Pagina(HTMLParser):
         self.texto = []
         self.referencias = []
         self.escondido = 0
+        self.valores = []
+        self.em_valor = 0
 
     def handle_starttag(self, tag, attrs):
         if tag in ("script", "style"):
             self.escondido += 1
+        if tag == "p" and "valor" in (dict(attrs).get("class") or "").split():
+            self.em_valor += 1
+            self.valores.append([])
         for nome, valor in attrs:
             if nome in ("href", "src") and valor:
                 self.referencias.append((tag, nome, valor))
@@ -34,10 +39,14 @@ class Pagina(HTMLParser):
     def handle_endtag(self, tag):
         if tag in ("script", "style") and self.escondido:
             self.escondido -= 1
+        if tag == "p" and self.em_valor:
+            self.em_valor -= 1
 
     def handle_data(self, data):
         if not self.escondido:
             self.texto.append(data)
+            if self.em_valor:
+                self.valores[-1].append(data)
 
 
 def analisa(caminho):
@@ -56,7 +65,28 @@ def formas_do_valor(valor):
     if isinstance(valor, int) and not isinstance(valor, bool):
         formas.add(f"{valor:,}".replace(",", " "))
         formas.add(f"{valor:,}".replace(",", "."))
+    _, norma = formas_do_valor_norma(valor)
+    if norma is not None:
+        formas.add(norma)
     return formas
+
+
+def formas_do_valor_norma(valor):
+    """(hoje, norma) do número: o que o mostraValor deita na página hoje
+    (decimais brutos com vírgula, sem milhar nem completar) e o que a
+    norma portuguesa exige (milhar com espaço, casas do JSON com o
+    mínimo de duas)."""
+    if isinstance(valor, bool) or not isinstance(valor, (int, float)):
+        return str(valor), None
+    if isinstance(valor, float) and valor.is_integer():
+        valor = int(valor)  # o JSON.parse do browser lê 310.0 como 310
+    if isinstance(valor, int):
+        hoje = f"{valor:,}".replace(",", " ")
+        return hoje, hoje
+    hoje = str(valor).replace(".", ",")
+    parte, decimais = str(valor).split(".")
+    parte = f"{int(parte):,}".replace(",", " ")
+    return hoje, f"{parte},{decimais.ljust(2, '0')}"
 
 
 def dominio(referencia):
@@ -111,7 +141,9 @@ def main():
         return 1
 
     # 2. Cada página mostra os números e liga às respectivas fontes.
+    #    E cada valor mostra-se no formato da norma (não no de hoje).
     problemas = []
+    fora_da_norma = []
     paginas = {}
     alvos = [
         (DIST / "imposto" / ficha["id"] / "index.html", "numeros", ficha["numeros"])
@@ -124,6 +156,7 @@ def main():
         pagina = analisa(caminho)
         paginas[caminho] = pagina
         texto = " ".join(" ".join(pagina.texto).split())
+        valores = [" ".join(" ".join(v).split()) for v in pagina.valores]
         hrefs = {valor for _, nome, valor in pagina.referencias if nome == "href"}
         for numero in numeros:
             if not any(forma in texto for forma in formas_do_valor(numero["valor"])):
@@ -137,8 +170,29 @@ def main():
                     f"{caminho}: {onde}[{numero['id']}].url: "
                     f"falta href {url}"
                 )
+            hoje, norma = formas_do_valor_norma(numero["valor"])
+            if norma is None or norma == hoje:
+                continue
+            unidade = numero.get("unidade")
+            exigida = f"{norma} {unidade}" if unidade else norma
+            # A forma de hoje é o que o mostraValor deita nos <p class=valor>;
+            # nas citações e nas contas o texto fica como a fonte o escreveu.
+            if unidade and any(f"{hoje} {unidade}" in v for v in valores):
+                fora_da_norma.append(
+                    f"{caminho}: {onde}[{numero['id']}].valor: "
+                    f"mostra «{hoje} {unidade}», devia mostrar «{exigida}»"
+                )
+            elif exigida not in texto:
+                fora_da_norma.append(
+                    f"{caminho}: {onde}[{numero['id']}].valor: "
+                    f"falta «{exigida}»"
+                )
     if problemas:
         print("\n".join(problemas))
+        return 1
+    if fora_da_norma:
+        print(f"Faltam {len(fora_da_norma)} números no formato da norma:")
+        print("\n".join(fora_da_norma))
         return 1
 
     # 2b. Cada número oficial com citação mostra-a na página — a promessa
