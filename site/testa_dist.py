@@ -242,6 +242,65 @@ def main():
         print("\n".join(problemas))
         return 1
 
+    # 2d. Nas fichas, o conteúdo que a página deita fora: o apoio, os
+    # exemplos dos números e os momentos do dia — a conferência final
+    # mostra que nem os 87 €/111 € da consignação do ISP nem os descontos
+    # afixados nos postos tinham fonte em página nenhuma.
+    problemas = []
+    faltam_apoio = faltam_exemplo = faltam_momento = 0
+    for ficha in fichas:
+        caminho = DIST / "imposto" / ficha["id"] / "index.html"
+        pagina = paginas.get(caminho) or analisa(caminho)
+        paginas[caminho] = pagina
+        texto = " ".join(" ".join(pagina.texto).split())
+        hrefs = {valor for _, nome, valor in pagina.referencias if nome == "href"}
+        for i, entrada in enumerate(ficha.get("apoio") or []):
+            faltas = []
+            sobre = " ".join(str(entrada.get("sobre", "")).split())
+            if sobre and sobre not in texto:
+                faltas.append(f"não aparece «{sobre[:50]}…»")
+            citacoes = entrada.get("citacao")
+            if isinstance(citacoes, str):
+                citacoes = [citacoes]
+            for citacao in citacoes or []:
+                if " ".join(citacao.split()) not in texto:
+                    faltas.append(f"não aparece a citação «{citacao[:50]}…»")
+            url = entrada.get("url")
+            if url and url not in hrefs:
+                faltas.append(f"falta href {url}")
+            if faltas:
+                faltam_apoio += 1
+                problemas.append(
+                    f"{caminho}: apoio[{i}]: {', '.join(faltas)}"
+                )
+        for numero in ficha["numeros"]:
+            exemplo = numero.get("exemplo") or {}
+            frase = " ".join(str(exemplo.get("texto", "")).split())
+            faltas = []
+            if frase and frase not in texto:
+                faltas.append(f"não aparece «{frase[:50]}…»")
+            url = exemplo.get("url")
+            if url and url not in hrefs:
+                faltas.append(f"falta href {url}")
+            if faltas:
+                faltam_exemplo += 1
+                problemas.append(
+                    f"{caminho}: numeros[{numero['id']}].exemplo: {', '.join(faltas)}"
+                )
+        for id_momento in ficha.get("momentos") or []:
+            if f"/inicio#{id_momento}" not in hrefs:
+                faltam_momento += 1
+                problemas.append(
+                    f"{caminho}: momentos: falta href /inicio#{id_momento}"
+                )
+    if problemas:
+        print(
+            f"Faltam {faltam_apoio} apoios, {faltam_exemplo} exemplos, "
+            f"{faltam_momento} momentos nas fichas:"
+        )
+        print("\n".join(problemas))
+        return 1
+
     # 3. Fora as fontes exigidas acima, só o PostHog pode ser externo.
     fontes = {
         numero["url"]
@@ -268,6 +327,18 @@ def main():
         entrada["url"]
         for entrada in despesa["apoio"]
         if entrada.get("url")
+    }
+    fontes |= {
+        entrada["url"]
+        for ficha in fichas
+        for entrada in ficha.get("apoio") or []
+        if entrada.get("url")
+    }
+    fontes |= {
+        numero["exemplo"]["url"]
+        for ficha in fichas
+        for numero in ficha["numeros"]
+        if numero.get("exemplo", {}).get("url")
     }
     problemas = []
     dominios = set()
