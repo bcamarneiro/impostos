@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import Base from "../layouts/Base.astro";
+import { mostraValor } from "../lib/formato";
 
 interface Numero {
   id: string;
@@ -45,15 +46,6 @@ function parcelaDe(id: string): Numero {
   const numero = dentro.find((cada) => cada.id === procurado);
   if (!numero) throw new Error(`Falta o número ${id}.`);
   return numero;
-}
-
-// O mesmo formato dos valores que as outras páginas.
-function mostraValor(valor: number): string {
-  const bruto = String(valor);
-  if (Number.isInteger(valor)) {
-    return bruto.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-  }
-  return bruto.replace(".", ",");
 }
 
 // As referências entre «…» do texto são ligações às outras páginas.
