@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import Base from "../layouts/Base.astro";
+import { mostraValor } from "../lib/formato";
 
 interface Numero {
   id: string;
@@ -63,15 +64,6 @@ function numeroDe(ficha: Ficha, id: string): Numero {
   const numero = ficha.numeros.find((cada) => cada.id === id);
   if (!numero) throw new Error(`Falta o número ${id} na ficha ${ficha.id}.`);
   return numero;
-}
-
-// O mesmo formato dos valores e das datas que a página da ficha.
-function mostraValor(valor: number): string {
-  const bruto = String(valor);
-  if (Number.isInteger(valor)) {
-    return bruto.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-  }
-  return bruto.replace(".", ",");
 }
 
 function dataDoNumero(numero: Numero): { pre: string; dia: string } | null {
