@@ -1,11 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
 import despesaJson from "../../../conteudo/despesa.json";
+import { mostraValor } from "../lib/formato";
 
 const despesa = despesaJson;
-
-const mostraValor = (valor: number) =>
-  valor.toLocaleString("pt-PT", { maximumFractionDigits: 2 });
 
 const dataDoNumero = (numero: any) =>
   numero.consultado ? `consultado a ${numero.consultado}` : null;
