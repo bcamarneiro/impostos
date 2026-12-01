@@ -11,31 +11,69 @@ const linhas = quemFaz.texto[3].split("\n");
 ---
 
 <Base titulo={quemFaz.titulo}>
-  <article>
-    <h1>{quemFaz.titulo}</h1>
-    <p>{quemFaz.texto[0]}</p>
-    <p>{quemFaz.texto[1]}</p>
-    <p>{terceiro.slice(0, corte)}<a href="/metodo">{terceiro.slice(corte)}</a></p>
-    <p>{linhas[0]}<br />{linhas[1]}</p>
+  <article class="pagina">
+    <nav class="caminho"><a href="/">O dia</a></nav>
+    <header class="cabeca">
+      <h1>{quemFaz.titulo}</h1>
+    </header>
+    <section class="blocos">
+      <div class="bloco"><p>{quemFaz.texto[0]}</p></div>
+      <div class="bloco"><p>{quemFaz.texto[1]}</p></div>
+      <div class="bloco">
+        <p>{terceiro.slice(0, corte)}<a href="/metodo">{terceiro.slice(corte)}</a></p>
+      </div>
+      <div class="bloco assinatura">
+        <p class="nome">{linhas[0]}</p>
+        <p class="site">{linhas[1]}</p>
+      </div>
+    </section>
   </article>
 </Base>
 
 <style>
-  /* o quem-faz no desenho aprovado: o título serif das outras páginas e
-     o corpo em sans, espaçado pelos tokens */
+  /* o quem-faz no aspecto novo: o título pesado da ficha e cada
+     parágrafo num bloco branco sobre o fundo */
+  .pagina {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .caminho a {
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .caminho a::before {
+    content: "‹ ";
+  }
   h1 {
     margin: 0;
-    font-family: var(--serif);
-    font-size: var(--t6);
-    font-weight: 400;
-    line-height: 1.05;
-    letter-spacing: -0.015em;
+    font-size: clamp(2.8rem, 10vw, 5rem);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
     max-width: 18ch;
     text-wrap: balance;
   }
-  p {
-    margin: var(--esp2) 0 0;
-    max-width: 32rem;
-    font-family: var(--sans);
+  .blocos {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+  .bloco {
+    background: var(--papel-branco);
+    padding: 1.3rem;
+    border-radius: 3px;
+  }
+  .bloco p {
+    margin: 0;
+    line-height: 1.55;
+  }
+  .assinatura .nome {
+    font-weight: 700;
+  }
+  .assinatura .site {
+    margin-top: 0.25rem;
+    font-family: var(--mono);
+    font-size: 0.92rem;
+    color: var(--cinza);
   }
 </style>
