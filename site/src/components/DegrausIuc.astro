@@ -1,0 +1,126 @@
+---
+// Os degraus do IUC (01/12): o papel do carro na ficha do IUC. O imposto
+// de um ligeiro de passageiros são dois degraus somados — a cilindrada
+// e o CO2 — e as taxas vêm da ficha. A soma é conta à vista. O imposto
+// vai a marcador. Sem JS: nada se mexe.
+import { ligaTexto, mostraValor } from "../lib/formato";
+
+interface Numero { id: string; rotulo: string; valor: number }
+interface Props { numeros: Numero[] }
+const { numeros } = Astro.props;
+const numero = (id: string) => numeros.find((cada) => cada.id === id)!;
+
+const cilindrada = numero("iuc-b-cilindrada-1");
+const co2 = numero("iuc-b-co2-1");
+const euros = (valor: number) => `${mostraValor(valor)}\u00a0€`;
+
+// A soma em cêntimos, para não herdar a vírgula flutuante dos euros.
+const soma =
+  (Math.round(cilindrada.valor * 100) + Math.round(co2.valor * 100)) / 100;
+
+const degraus = [
+  { coisa: "Cilindrada", taxa: cilindrada },
+  { coisa: "CO2", taxa: co2 },
+];
+---
+<figure class="degraus" data-papel="iuc">
+  <div class="papel">
+    <p class="titulo">O IUC do teu carro</p>
+    <ol>
+      {degraus.map(({ coisa, taxa: degrau }) => (
+        <li>
+          <div class="linha">
+            <span class="coisa">{coisa}</span>
+            <span class="valor">{euros(degrau.valor)}</span>
+          </div>
+          <div class="barra" aria-hidden="true">
+            <span class="imposto" style={`flex-grow:${degrau.valor}`}></span>
+            <span class="resto" style={`flex-grow:${soma - degrau.valor}`}></span>
+          </div>
+          <p class="rotulo">{ligaTexto(degrau.rotulo)}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="soma">
+      <span>Soma</span>
+      <span><mark>{euros(soma)}</mark> por ano</span>
+    </p>
+    <p class="conta">
+      {euros(cilindrada.valor)} + {euros(co2.valor)} = {euros(soma)}
+    </p>
+  </div>
+  <figcaption>
+    O IUC de um ligeiro de passageiros é dois degraus somados: a cilindrada
+    e o CO2. As taxas são as da ficha, mais abaixo.
+  </figcaption>
+</figure>
+
+<style>
+  .degraus {
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+    justify-items: center;
+  }
+  .papel {
+    width: min(100%, 25rem);
+    background: var(--papel-branco);
+    padding: 1.6rem 1.4rem 2.2rem;
+    font-family: var(--mono);
+    font-size: 0.92rem;
+    color: var(--tinta);
+    box-shadow: 0 1px 0 #c3cad1, 0 14px 30px -18px #1b243066;
+    /* o rasgo do papel, em baixo */
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 95% 100%, 90% calc(100% - 8px), 85% 100%, 80% calc(100% - 8px), 75% 100%, 70% calc(100% - 8px), 65% 100%, 60% calc(100% - 8px), 55% 100%, 50% calc(100% - 8px), 45% 100%, 40% calc(100% - 8px), 35% 100%, 30% calc(100% - 8px), 25% 100%, 20% calc(100% - 8px), 15% 100%, 10% calc(100% - 8px), 5% 100%, 0 calc(100% - 8px));
+    transform: rotate(-0.6deg);
+  }
+  .titulo {
+    margin: 0 0 1rem;
+    text-align: center;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    padding: 0.9rem 0;
+    border-bottom: 1px dashed var(--linha);
+  }
+  .linha {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.8rem;
+  }
+  .valor { white-space: nowrap; }
+  .barra {
+    display: flex;
+    height: 0.55rem;
+    margin: 0.5rem 0 0.4rem;
+    gap: 2px;
+  }
+  .resto { background: #dfe4e9; }
+  .imposto { background: var(--marcador); outline: 1px solid #e6c400; }
+  .rotulo { margin: 0; color: var(--cinza); font-size: 0.82rem; }
+  .soma {
+    display: flex;
+    justify-content: space-between;
+    margin: 0.9rem 0 0;
+    font-weight: 600;
+  }
+  mark {
+    background: linear-gradient(transparent 12%, var(--marcador) 12%, var(--marcador) 88%, transparent 88%);
+    padding: 0 0.2em;
+    color: inherit;
+    font-weight: 600;
+  }
+  .conta { margin: 0.2rem 0 0; color: var(--cinza); font-size: 0.82rem; }
+  figcaption {
+    max-width: 25rem;
+    color: var(--cinza);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+</style>
