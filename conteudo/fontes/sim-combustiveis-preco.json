@@ -1,0 +1,65 @@
+{
+  "tipo": "fontes",
+  "id": "sim-combustiveis-preco",
+  "numeros": [
+    {
+      "id": "preco-gasolina-95",
+      "rotulo": "Preço médio de venda ao público da gasolina 95, a 30 de novembro de 2026",
+      "valor": 1.823,
+      "unidade": "€ por litro",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "DGEG, Preços dos Combustíveis Online, preço médio diário de 30 de novembro de 2026",
+      "url": "https://precoscombustiveis.dgeg.gov.pt/api/PrecoComb/PMD?idsTiposComb=2101,3201&dataIni=2026-11-30&dataFim=2026-11-30&qtdPorPagina=100&pagina=1&orderDesc=1",
+      "consultado": "2026-12-01",
+      "citacao": "\"Data\":\"2026-11-30\",\"TipoCombustivel\":\"Gasolina simples 95\",\"UnidadeMedida\":\"litro\",\"NumPostos\":1740,\"PrecoMedio\":\"1,823 €\"",
+      "excepcao": true,
+      "motivo": "Fonte oficial da DGEG; o domínio dgeg.gov.pt não consta da lista de domínios oficiais."
+    },
+    {
+      "id": "preco-gasoleo-rodoviario",
+      "rotulo": "Preço médio de venda ao público do gasóleo rodoviário, a 30 de novembro de 2026",
+      "valor": 1.986,
+      "unidade": "€ por litro",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "DGEG, Preços dos Combustíveis Online, preço médio diário de 30 de novembro de 2026",
+      "url": "https://precoscombustiveis.dgeg.gov.pt/api/PrecoComb/PMD?idsTiposComb=2101,3201&dataIni=2026-11-30&dataFim=2026-11-30&qtdPorPagina=100&pagina=1&orderDesc=1",
+      "consultado": "2026-12-01",
+      "citacao": "\"Data\":\"2026-11-30\",\"TipoCombustivel\":\"Gasóleo simples\",\"UnidadeMedida\":\"litro\",\"NumPostos\":1630,\"PrecoMedio\":\"1,986 €\"",
+      "excepcao": true,
+      "motivo": "Fonte oficial da DGEG; o domínio dgeg.gov.pt não consta da lista de domínios oficiais."
+    }
+  ],
+  "apoio": [
+    {
+      "sobre": "Como se apura o preço médio diário: com os preços comunicados pelos postos, ponderados pelas quantidades vendidas, já com os descontos praticados.",
+      "fonte": "DGEG, Preços dos Combustíveis Online, página do preço médio diário",
+      "url": "https://precoscombustiveis.dgeg.gov.pt/estatistica/preco-medio-diario/",
+      "citacao": "Os preços médios diários são apurados com base nos preços comunicados pelos postos de combustível, ponderados com as quantidades vendidas do último período conhecido, incorporando os descontos praticados nos postos de abastecimento como cartões frota e outros.",
+      "excepcao": true,
+      "motivo": "Fonte oficial da DGEG; o domínio dgeg.gov.pt não consta da lista de domínios oficiais."
+    },
+    {
+      "sobre": "É a média diária do continente.",
+      "fonte": "DGEG, Preços dos Combustíveis Online, página do preço médio diário",
+      "url": "https://precoscombustiveis.dgeg.gov.pt/estatistica/preco-medio-diario/",
+      "citacao": "Preço Médio Diário (Continente)",
+      "excepcao": true,
+      "motivo": "Fonte oficial da DGEG; o domínio dgeg.gov.pt não consta da lista de domínios oficiais."
+    },
+    {
+      "sobre": "A DGEG publica os preços dos combustíveis rodoviários como série estatística, actualizada todas as terças-feiras; desde 2009, a informação vem do site Preços dos Combustíveis Online.",
+      "fonte": "DGEG, Preços de energia: preços de combustíveis em Portugal Continental",
+      "url": "https://www.dgeg.gov.pt/pt/estatistica/energia/precos-de-energia/precos-de-combustiveis-em-portugal-continental/",
+      "citacao": [
+        "Semanais - atualizado todas as terças-feiras às 17h00 (salvo exceções)",
+        "(A partir de 2009, a informação resulta do site https://precoscombustiveis.dgeg.gov.pt, item \"Estatísticas\")"
+      ],
+      "excepcao": true,
+      "motivo": "Fonte oficial da DGEG; o domínio dgeg.gov.pt não consta da lista de domínios oficiais."
+    }
+  ]
+}
