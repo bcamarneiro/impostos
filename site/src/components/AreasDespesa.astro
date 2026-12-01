@@ -1,0 +1,174 @@
+---
+// As onze áreas da despesa em quadrados (fase 3): a área de cada quadrado
+// é proporcional ao valor executado — os lados saem da raiz quadrada do
+// valor, calculados aqui, sem JS. Os quadrados são papel sobre a tinta e
+// os três maiores levam o valor a marcador.
+import despesaJson from "../../../conteudo/despesa.json";
+import { ligaTexto, mostraValor } from "../lib/formato";
+
+interface Numero {
+  id: string;
+  rotulo: string;
+  valor: number;
+  unidade: string;
+}
+
+const numeros = despesaJson.numeros as Numero[];
+const onze = numeros.filter((numero) => numero.id !== "despesa-total");
+const total = numeros.find((numero) => numero.id === "despesa-total");
+if (!total) throw new Error("Falta o despesa-total em conteudo/despesa.json.");
+
+// O nome da área está no rótulo: «Despesa executada em X, de janeiro…» → X.
+const nomeDe = (numero: Numero) =>
+  numero.rotulo.split(", de ")[0].replace(/^Despesa executada em /, "");
+
+const maior = Math.max(...onze.map((numero) => numero.valor));
+const quadrados = onze.map((numero) => {
+  // lado em % da largura do palco: a área (lado²) fica proporcional ao valor.
+  const lado = Math.sqrt(numero.valor / maior) * 58;
+  return {
+    id: numero.id,
+    nome: nomeDe(numero),
+    lado: lado.toFixed(2),
+    dentro: lado >= 33, // os grandes levam o rótulo dentro do quadrado
+    valor: numero.valor,
+    unidade: numero.unidade,
+    marcado: false,
+  };
+});
+// Os três maiores levam o valor a marcador.
+const ordem = [...quadrados.keys()].sort((a, b) => quadrados[b].valor - quadrados[a].valor);
+for (const i of ordem.slice(0, 3)) quadrados[i].marcado = true;
+
+const ajustes = quadrados.find((quadrado) => quadrado.id === "despesa-ajustes");
+if (!ajustes) throw new Error("Falta o despesa-ajustes em conteudo/despesa.json.");
+const parteDeAjustes = ((100 * ajustes.valor) / total.valor).toFixed(1).replace(".", ",");
+---
+
+<figure class="areas" data-papel="despesa">
+  <div class="papel">
+    <div class="palco">
+      {quadrados.map((quadrado) => (
+        <div
+          class:list={["area", quadrado.dentro ? "dentro" : "lado"]}
+          id={quadrado.id}
+          style={`--lado:${quadrado.lado}%`}
+        >
+          <div class="quadrado"></div>
+          <p class="rotulo">
+            <span class="nome">{ligaTexto(quadrado.nome)}</span>
+            <span class="valor">
+              {quadrado.marcado ? (
+                <mark>{mostraValor(quadrado.valor)}</mark>
+              ) : (
+                mostraValor(quadrado.valor)
+              )}
+              {"\u00a0"}<span class="unidade">{ligaTexto(quadrado.unidade)}</span>
+            </span>
+          </p>
+        </div>
+      ))}
+    </div>
+  </div>
+  <figcaption>
+    A área de cada quadrado é proporcional à despesa da área; as onze somam o total:
+    {mostraValor(total.valor)}{"\u00a0"}<span class="unidade">{ligaTexto(total.unidade)}</span>.
+    Os ajustes contabilísticos são quase invisíveis ({parteDeAjustes}{"\u00a0"}%) e o seu
+    quadrado fica com o mínimo de 2 px.
+  </figcaption>
+</figure>
+
+<style>
+  .areas {
+    margin: var(--esp3) 0 0;
+    display: grid;
+    gap: 1rem;
+    justify-items: center;
+  }
+  .papel {
+    width: min(100%, 42rem);
+    background: var(--papel-branco);
+    padding: 1.4rem 1.3rem 2rem;
+    color: var(--tinta);
+    box-shadow: 0 1px 0 #c3cad1, 0 14px 30px -18px #1b243066;
+    /* o rasgo do papel, tal e qual o talão */
+    clip-path: polygon(
+      0 0, 100% 0, 100% 95%, 95% 97%, 90% 95%, 85% 98%, 80% 96%, 75% 99%, 70% 96%,
+      65% 98%, 60% 95%, 55% 99%, 50% 96%, 45% 98%, 40% 95%, 35% 99%, 30% 96%,
+      25% 98%, 20% 95%, 15% 99%, 10% 96%, 5% 98%, 0 95%
+    );
+    transform: rotate(-0.6deg);
+  }
+  .palco {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1.1rem;
+    background: var(--tinta);
+  }
+  .area {
+    position: relative;
+    width: var(--lado);
+    min-width: 2px;
+    flex: 0 0 auto;
+  }
+  .quadrado {
+    width: 100%;
+    aspect-ratio: 1;
+    min-height: 2px;
+    background: var(--papel-branco);
+  }
+  .rotulo {
+    margin: 0;
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    line-height: 1.35;
+    color: var(--papel-branco);
+  }
+  .nome {
+    display: block;
+  }
+  .valor {
+    white-space: nowrap;
+    font-weight: 600;
+  }
+  .unidade {
+    font-size: 0.72rem;
+    opacity: 0.75;
+  }
+  /* dentro dos grandes, ao lado dos pequenos */
+  .dentro .rotulo {
+    position: absolute;
+    left: 0.55rem;
+    right: 0.55rem;
+    bottom: 0.55rem;
+    color: var(--tinta);
+  }
+  .lado {
+    margin-right: 9.5rem;
+  }
+  .lado .rotulo {
+    position: absolute;
+    left: calc(100% + 0.55rem);
+    bottom: 0;
+    width: 8.5rem;
+  }
+  mark {
+    background: linear-gradient(transparent 12%, var(--marcador) 12%, var(--marcador) 88%, transparent 88%);
+    padding: 0 0.2em;
+    color: inherit;
+    font-weight: 600;
+  }
+  figcaption {
+    max-width: 30rem;
+    color: var(--cinza);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  @media (max-width: 480px) {
+    .rotulo {
+      font-size: 0.62rem;
+    }
+  }
+</style>
