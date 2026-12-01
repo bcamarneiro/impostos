@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import despesaJson from "../../../conteudo/despesa.json";
-import { mostraValor } from "../lib/formato";
+import { ligaTexto, mostraValor } from "../lib/formato";
 
 const despesa = despesaJson;
 
@@ -12,11 +12,11 @@ const citacoesDe = (citacao: any) =>
   Array.isArray(citacao) ? citacao : citacao ? [citacao] : [];
 ---
 
-<Base titulo={`${despesa.titulo} — impostos`}>
-  <h1>{despesa.titulo}</h1>
+<Base titulo={ligaTexto(`${despesa.titulo} — impostos`)}>
+  <h1>{ligaTexto(despesa.titulo)}</h1>
 
   <section>
-    {despesa.texto.map((paragrafo: string) => <p>{paragrafo}</p>)}
+    {despesa.texto.map((paragrafo: string) => <p>{ligaTexto(paragrafo)}</p>)}
   </section>
 
   <section>
@@ -24,13 +24,13 @@ const citacoesDe = (citacao: any) =>
     <ul>
       {despesa.numeros.map((numero: any) => (
         <li>
-          <p class="rotulo">{numero.rotulo}</p>
-          <p class="valor">{mostraValor(numero.valor)} <span class="unidade">{numero.unidade}</span></p>
-          <p class="quando">{numero.ano} · {numero.ambito}</p>
+          <p class="rotulo">{ligaTexto(numero.rotulo)}</p>
+          <p class="valor">{mostraValor(numero.valor)}{"\u00a0"}<span class="unidade">{ligaTexto(numero.unidade)}</span></p>
+          <p class="quando">{numero.ano} · {ligaTexto(numero.ambito)}</p>
           {numero.url && numero.fonte && (
             <p class="fonte">
-              <a href={numero.url}>{numero.fonte}</a>
-              {dataDoNumero(numero) && <span class="data"> — {dataDoNumero(numero)}</span>}
+              <a href={numero.url}>{ligaTexto(numero.fonte)}</a>
+              {dataDoNumero(numero) && <span class="data"> — {ligaTexto(dataDoNumero(numero))}</span>}
             </p>
           )}
           {citacoesDe(numero.citacao).map((citacao: string) => (
@@ -45,8 +45,8 @@ const citacoesDe = (citacao: any) =>
     <h2>Apoio</h2>
     {despesa.apoio.map((entrada: any) => (
       <div class="apoio">
-        <p class="rotulo">{entrada.sobre}</p>
-        <p class="fonte">Fonte: {entrada.fonte}</p>
+        <p class="rotulo">{ligaTexto(entrada.sobre)}</p>
+        <p class="fonte">Fonte: {ligaTexto(entrada.fonte)}</p>
         {citacoesDe(entrada.citacao).map((citacao: string) => (
           <blockquote>{citacao}</blockquote>
         ))}
@@ -124,6 +124,13 @@ const citacoesDe = (citacao: any) =>
     color: var(--cinza);
     font-family: var(--sans);
     font-size: var(--t2);
+  }
+
+  /* valores ligados (NBSP) não quebram linha — em ecrã estreito, reduz */
+  @media (max-width: 480px) {
+    .valor {
+      font-size: var(--t4);
+    }
   }
 
   .quando {

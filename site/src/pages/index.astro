@@ -3,7 +3,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import Base from "../layouts/Base.astro";
-import { mostraValor } from "../lib/formato";
+import { ligaTexto, mostraValor } from "../lib/formato";
 
 interface Numero {
   id: string;
@@ -101,15 +101,15 @@ const momentos: MomentoPronto[] = dia.momentos.map((momento) => {
 });
 ---
 
-<Base titulo={dia.titulo}>
+<Base titulo={ligaTexto(dia.titulo)}>
   <article>
     <header class="dia">
-      <h1>{dia.titulo}</h1>
-      <p class="abertura">{dia.texto}</p>
+      <h1>{ligaTexto(dia.titulo)}</h1>
+      <p class="abertura">{ligaTexto(dia.texto)}</p>
       <ul class="horas">
         {momentos.map((momento) => (
           <li>
-            <a href={`#${momento.id}`}>{momento.quando.split(",")[0]}</a>
+            <a href={`#${momento.id}`}>{ligaTexto(momento.quando.split(",")[0])}</a>
           </li>
         ))}
       </ul>
@@ -118,24 +118,23 @@ const momentos: MomentoPronto[] = dia.momentos.map((momento) => {
     <ol class="momentos">
       {momentos.map((momento) => (
         <li id={momento.id} class={momento.id === "trabalho" ? "destaque" : undefined}>
-          <h2>{momento.quando}</h2>
-          <p class="texto">{momento.texto}</p>
+          <h2>{ligaTexto(momento.quando)}</h2>
+          <p class="texto">{ligaTexto(momento.texto)}</p>
           <ul class="fichas">
             {momento.impostos.map((ficha) => (
               <li>
-                <a href={`/imposto/${ficha.id}/`} data-evento="ficha" data-momento={momento.id} data-imposto={ficha.id}>{ficha.nome_simples}</a>
+                <a href={`/imposto/${ficha.id}/`} data-evento="ficha" data-momento={momento.id} data-imposto={ficha.id}>{ligaTexto(ficha.nome_simples)}</a>
               </li>
             ))}
           </ul>
           {momento.exemplo && (
             <aside class="numero">
-              <p class="rotulo">{momento.exemplo.numero.rotulo}</p>
+              <p class="rotulo">{ligaTexto(momento.exemplo.numero.rotulo)}</p>
               <p class="valor">
-                {mostraValor(momento.exemplo.numero.valor)}
-                <span class="unidade">{momento.exemplo.numero.unidade}</span>
+                {mostraValor(momento.exemplo.numero.valor)}{"\u00a0"}<span class="unidade">{ligaTexto(momento.exemplo.numero.unidade)}</span>
               </p>
               <p class="fonte">
-                <a href={momento.exemplo.numero.url} data-evento="fonte" data-imposto={momento.exemplo.ficha.id} data-numero={momento.exemplo.numero.id}>{momento.exemplo.numero.fonte}</a>{momento.exemplo.data && (<span class="data">{`, ${momento.exemplo.data.pre} `}<span class="dia">{momento.exemplo.data.dia}</span></span>)}
+                <a href={momento.exemplo.numero.url} data-evento="fonte" data-imposto={momento.exemplo.ficha.id} data-numero={momento.exemplo.numero.id}>{ligaTexto(momento.exemplo.numero.fonte)}</a>{momento.exemplo.data && (<span class="data">{ligaTexto(`, ${momento.exemplo.data.pre} `)}<span class="dia">{ligaTexto(momento.exemplo.data.dia)}</span></span>)}
               </p>
               {momento.exemplo.numero.citacao && citacoesDe(momento.exemplo.numero.citacao).map((citacao) => (
                 <blockquote>{citacao}</blockquote>

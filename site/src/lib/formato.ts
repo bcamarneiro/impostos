@@ -1,10 +1,16 @@
-// O formato português dos valores: milhar com espaço, vírgula decimal
-// e, nos decimais, pelo menos duas casas (as extra ficam como no JSON).
+// O valor como a norma portuguesa escreve: vírgula decimal e espaço de
+// milhar não quebrável — o valor não se parte entre linhas nem deixa o
+// € órfão.
+const milhar = /\B(?=(\d{3})+(?!\d))/g;
+
 export function mostraValor(valor: number): string {
-  const bruto = String(valor);
-  if (Number.isInteger(valor)) {
-    return bruto.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-  }
-  const [parte, decimais] = bruto.split(".");
-  return `${parte.replace(/\B(?=(\d{3})+(?!\d))/g, " ")},${decimais.padEnd(2, "0")}`;
+  const [, inteiro, decimais] = valor.toFixed(2).match(/^(-?\d+)(?:\.(\d+))?$/)!;
+  return inteiro.replace(milhar, "\u00a0") + "," + decimais;
+}
+
+// Liga as posições em que a prosa se pode partir — o milhar e antes do
+// € ou do % — com NBSP. As citações ficam de fora: o texto é o literal
+// da fonte.
+export function ligaTexto(texto: string): string {
+  return texto.replace(/(\d)[ \t\n\r\f\v]+(?=\d{3}(?!\d)|[€%])/g, "$1\u00a0");
 }
