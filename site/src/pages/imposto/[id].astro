@@ -177,10 +177,12 @@ const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patr
     </div>
 
     <section class="perguntas">
-      <div class="pergunta">
-        <h2>O que é</h2>
-        {ficha.o_que_e.slice(1).map((frase) => <p>{ligaTexto(frase)}</p>)}
-      </div>
+      {ficha.o_que_e.length > 1 && (
+        <div class="pergunta">
+          <h2>O que é</h2>
+          {ficha.o_que_e.slice(1).map((frase) => <p>{ligaTexto(frase)}</p>)}
+        </div>
+      )}
       <div class="pergunta">
         <h2>De onde vem</h2>
         <ol class="fluxo">

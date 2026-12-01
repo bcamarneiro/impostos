@@ -16,14 +16,18 @@ const citacoesDe = (citacao: any) =>
 <Base titulo={ligaTexto(`${despesa.titulo} — impostos`)}>
   <h1>{ligaTexto(despesa.titulo)}</h1>
 
-  <section>
-    {despesa.texto.map((paragrafo: string) => <p>{ligaTexto(paragrafo)}</p>)}
-  </section>
+  <p class="entrada">{ligaTexto(despesa.texto[0])}</p>
+  {despesa.texto.length > 1 && (
+    <details class="tudo">
+      <summary>O que entra e o que fica de fora</summary>
+      {despesa.texto.slice(1).map((paragrafo: string) => <p>{ligaTexto(paragrafo)}</p>)}
+    </details>
+  )}
 
   <AreasDespesa />
 
-  <section>
-    <h2>Os números</h2>
+  <details class="tudo">
+    <summary>Ver os números e as fontes</summary>
     <ul>
       {despesa.numeros.map((numero: any) => (
         <li>
@@ -42,10 +46,10 @@ const citacoesDe = (citacao: any) =>
         </li>
       ))}
     </ul>
-  </section>
+  </details>
 
-  <section>
-    <h2>Apoio</h2>
+  <details class="tudo">
+    <summary>De onde vem cada frase desta página</summary>
     {despesa.apoio.map((entrada: any) => (
       <div class="apoio">
         <p class="rotulo">{ligaTexto(entrada.sobre)}</p>
@@ -55,7 +59,7 @@ const citacoesDe = (citacao: any) =>
         ))}
       </div>
     ))}
-  </section>
+  </details>
 </Base>
 
 <style>

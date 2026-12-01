@@ -82,10 +82,16 @@ const citacoesDe = (citacao: string | string[]): string[] =>
 <Base titulo={ligaTexto(escada.titulo)}>
   <article>
     <h1>{ligaTexto(escada.titulo)}</h1>
-    {escada.texto.map((frase) => <p>{ligaTexto(frase)}</p>)}
+    <p class="entrada">{ligaTexto(escada.texto[0])}</p>
+    {escada.texto.length > 1 && (
+      <details class="tudo">
+        <summary>Como se fizeram as contas</summary>
+        {escada.texto.slice(1).map((frase) => <p>{ligaTexto(frase)}</p>)}
+      </details>
+    )}
 
-    <section>
-      <h2>Os números</h2>
+    <details class="tudo">
+      <summary>Ver os números e as fontes</summary>
       <ul>
         {escada.numeros.map((numero) => (
           <li>
@@ -108,7 +114,7 @@ const citacoesDe = (citacao: string | string[]): string[] =>
           </li>
         ))}
       </ul>
-    </section>
+    </details>
 
     {casos.map((caso) => (
       <section>
@@ -151,8 +157,8 @@ const citacoesDe = (citacao: string | string[]): string[] =>
       </section>
     ))}
 
-    <section>
-      <h2>Glossário</h2>
+    <details class="tudo">
+      <summary>Palavras</summary>
       <dl>
         {escada.glossario.map((entrada) => (
           <Fragment>
@@ -161,10 +167,10 @@ const citacoesDe = (citacao: string | string[]): string[] =>
           </Fragment>
         ))}
       </dl>
-    </section>
+    </details>
 
-    <section>
-      <h2>Apoio</h2>
+    <details class="tudo">
+      <summary>De onde vem cada frase desta página</summary>
       {escada.apoio.map((entrada) => (
         <div class="apoio">
           <p class="rotulo">{ligaTexto(entrada.sobre)}</p>
@@ -174,7 +180,7 @@ const citacoesDe = (citacao: string | string[]): string[] =>
           ))}
         </div>
       ))}
-    </section>
+    </details>
   </article>
 </Base>
 

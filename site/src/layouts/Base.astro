@@ -112,6 +112,21 @@ const chave = import.meta.env.PUBLIC_POSTHOG_KEY;
     outline-offset: 2px;
   }
 
+  details.tudo {
+    margin: 2rem 0 0;
+    padding: 1rem 1.2rem;
+    background: var(--papel-branco);
+    border-radius: 3px;
+    max-width: 46rem;
+  }
+  details.tudo > summary {
+    cursor: pointer;
+    color: var(--caneta);
+    font-weight: 600;
+  }
+  details.tudo[open] > summary { margin-bottom: 1rem; }
+  .entrada { font-size: 1.3rem; line-height: 1.45; font-weight: 500; max-width: 40rem; }
+
   li + li {
     margin-top: 1.5rem;
   }
