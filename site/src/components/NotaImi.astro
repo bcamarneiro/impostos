@@ -1,0 +1,201 @@
+---
+// A nota de cobrança do IMI (01/12): o papel da câmara na ficha do IMI.
+// A taxa da câmara mexe-se entre o mínimo e o máximo da lei e o valor
+// patrimonial é um exemplo que a pessoa escolhe, como o preço do TalaoIva.
+// As taxas vêm da ficha e o IMI do ano conta-se à vista, por inteiro.
+import { mostraValor } from "../lib/formato";
+
+interface Numero {
+  id: string;
+  valor: number;
+}
+
+interface Props {
+  numeros: Numero[];
+}
+
+const { numeros } = Astro.props;
+const daFicha = (id: string) => numeros.find((numero) => numero.id === id)?.valor ?? 0;
+
+const taxaMin = daFicha("imi-urbanos-min"); // 0,3 %
+const taxaMax = daFicha("imi-urbanos-max"); // 0,45 %
+const rusticos = daFicha("imi-rusticos"); // 0,8 %
+
+const euros = (valor: number) => `${mostraValor(valor)}\u00a0€`;
+const percentagem = (valor: number) => `${mostraValor(valor)}\u00a0%`;
+
+// O valor patrimonial é um exemplo que se escolhe, como o PRECO do TalaoIva:
+// 150 000 €, e a taxa da câmara começa no mínimo da lei.
+const patrimonial = 150000;
+const taxa = taxaMin;
+// O IMI do ano conta-se em cêntimos, para a conta sair exacta.
+const imi = Math.round(patrimonial * taxa) / 100;
+---
+
+<figure class="nota" data-papel="imi" data-nota>
+  <div class="papel">
+    <p class="titulo">Nota de cobrança — prédio urbano</p>
+    <p class="escolhe">
+      <label for="nota-valor">valor patrimonial</label>
+      <output for="nota-valor" data-valor>{euros(patrimonial)}</output>
+      <input
+        type="range"
+        id="nota-valor"
+        data-valor-escolhe
+        min="25000"
+        max="500000"
+        step="5000"
+        value={patrimonial}
+        aria-label="Valor patrimonial, em euros"
+      />
+    </p>
+    <p class="escolhe">
+      <label for="nota-taxa">taxa da tua câmara</label>
+      <output for="nota-taxa" data-taxa>{percentagem(taxa)}</output>
+      <input
+        type="range"
+        id="nota-taxa"
+        data-taxa-escolhe
+        min={taxaMin}
+        max={taxaMax}
+        step="0.01"
+        value={taxa}
+        aria-label="Taxa da câmara, em percentagem"
+      />
+      <span class="pontas">
+        <span>mínimo {percentagem(taxaMin)}</span>
+        <span>máximo {percentagem(taxaMax)}</span>
+      </span>
+    </p>
+    <p class="soma">
+      <span>IMI do ano</span>
+      <span><mark data-imi>{euros(imi)}</mark></span>
+    </p>
+    <p class="conta" data-conta>{euros(patrimonial)} × {mostraValor(taxa)} ÷ 100 = {euros(imi)}</p>
+  </div>
+  <figcaption>
+    Cada câmara fixa a taxa entre o mínimo e o máximo da lei — mexe-lhe. Os rústicos ({percentagem(rusticos)}) estão nas taxas, mais abaixo.
+  </figcaption>
+</figure>
+
+<script>
+  // O do TalaoIva adaptado (01/12): lê o valor patrimonial e a taxa da câmara
+  // e actualiza a conta e o IMI do ano, contado em cêntimos para sair exacto.
+  const mostra = (v: number) => {
+    const [inteiro, decimais] = String(v).split(".");
+    const parte = inteiro.replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+    return decimais === undefined ? parte : `${parte},${decimais.padEnd(2, "0")}`;
+  };
+  const euros = (v: number) => `${mostra(v)}\u00a0€`;
+  for (const nota of document.querySelectorAll<HTMLElement>("[data-nota]")) {
+    const patrimonial = nota.querySelector<HTMLInputElement>("[data-valor-escolhe]")!;
+    const camera = nota.querySelector<HTMLInputElement>("[data-taxa-escolhe]")!;
+    const actualiza = () => {
+      const valor = Number(patrimonial.value);
+      const taxa = Number(camera.value);
+      const imi = Math.round(valor * taxa) / 100;
+      nota.querySelector("[data-valor]")!.textContent = euros(valor);
+      nota.querySelector("[data-taxa]")!.textContent = `${taxa.toFixed(2).replace(".", ",")}\u00a0%`;
+      nota.querySelector("[data-imi]")!.textContent = euros(imi);
+      nota.querySelector("[data-conta]")!.textContent =
+        `${euros(valor)} × ${taxa.toFixed(2).replace(".", ",")} ÷ 100 = ${euros(imi)}`;
+    };
+    patrimonial.addEventListener("input", actualiza);
+    camera.addEventListener("input", actualiza);
+  }
+</script>
+
+<style>
+  .nota {
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+    justify-items: center;
+  }
+
+  .papel {
+    width: min(100%, 25rem);
+    padding: 1.6rem 1.4rem 2rem;
+    background: var(--papel-branco);
+    border: 1px solid var(--linha);
+    border-radius: 2px;
+    color: var(--tinta);
+    font-family: var(--mono);
+    font-size: 0.95rem;
+    line-height: 1.55;
+    box-shadow: 0 10px 24px rgb(30 24 16 / 0.12);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), 92% 100%, 84% calc(100% - 10px), 76% 100%, 68% calc(100% - 10px), 60% 100%, 52% calc(100% - 10px), 44% 100%, 36% calc(100% - 10px), 28% 100%, 20% calc(100% - 10px), 12% 100%, 4% calc(100% - 10px), 0 100%);
+    rotate: -0.6deg;
+  }
+
+  .titulo {
+    margin: 0 0 1rem;
+    text-align: center;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-size: 0.82rem;
+    color: var(--cinza);
+  }
+
+  .escolhe {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.3rem 1rem;
+    margin: 0;
+    padding: 0.8rem 0;
+    border-block: 1px dashed var(--linha);
+  }
+
+  .escolhe + .escolhe {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .escolhe output {
+    font-weight: 600;
+  }
+
+  .escolhe input {
+    grid-column: 1 / -1;
+    width: 100%;
+    accent-color: var(--caneta);
+  }
+
+  .pontas {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    color: var(--cinza);
+    font-size: 0.82rem;
+  }
+
+  .soma {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0.9rem 0 0;
+    font-weight: 600;
+  }
+
+  mark {
+    background: linear-gradient(transparent 12%, var(--marcador) 12%, var(--marcador) 88%, transparent 88%);
+    padding: 0 0.2em;
+    color: inherit;
+    font-weight: 600;
+  }
+
+  .conta {
+    margin: 0.3rem 0 0;
+    color: var(--cinza);
+    font-size: 0.82rem;
+    line-height: 1.45;
+    text-align: right;
+  }
+
+  figcaption {
+    max-width: min(100%, 32rem);
+    text-align: center;
+    color: var(--cinza);
+  }
+</style>
