@@ -1,0 +1,162 @@
+---
+// O recibo de vencimento (01/12): o papel do salário nas fichas do IRS e
+// da Segurança Social. Os rótulos são os do papel; os valores e as contas
+// vêm do caso «caso-medio» do escada.json; a conta de cada degrau mostra-se
+// à vista.
+// O desconto da própria ficha vai a marcador e, por baixo do total, vem
+// a parte do patrão. Sem JS: nada se mexe.
+import escada from "../../../conteudo/escada.json";
+import { ligaTexto, mostraValor } from "../lib/formato";
+
+interface Props {
+  destaque: string;
+}
+const { destaque } = Astro.props;
+
+const caso = escada.casos.find((cada) => cada.id === "caso-medio")!;
+const numero = (id: string) => escada.numeros.find((cada) => cada.id === id)!;
+const degrau = (id: string) => caso.degraus.find((cada) => cada.id === id)!;
+
+const salario = numero(caso.salario);
+const ss = degrau("medio-ss");
+const irs = degrau("medio-irs");
+const liquido = degrau("medio-cai-na-conta");
+const parte = degrau("medio-parte-patrao");
+const custo = degrau("medio-custo-empresa");
+
+const euros = (valor: number) => `${mostraValor(valor)}\u00a0€`;
+
+interface Linha {
+  rotulo: string;
+  valor: number;
+  conta?: string;
+  marca?: boolean;
+  soma?: boolean;
+}
+
+// O recibo parte-se em bruto, descontos e líquido; depois do separador
+// vem a parte do patrão.
+const linhas: Linha[] = [
+  { rotulo: "Salário bruto", valor: salario.valor },
+  {
+    rotulo: "Segurança Social — a tua parte (11 %)",
+    valor: ss.valor,
+    conta: ss.conta,
+    marca: destaque === "seguranca-social-trabalhador",
+  },
+  {
+    rotulo: "IRS retido (24,1 %, tabela cheia)",
+    valor: irs.valor,
+    conta: irs.conta,
+    marca: destaque === "irs",
+  },
+  { rotulo: "Cai na conta", valor: liquido.valor, conta: liquido.conta, soma: true },
+];
+const patrao: Linha[] = [
+  {
+    rotulo: "A empresa ainda paga por cima: Segurança Social do patrão (23,75 %)",
+    valor: parte.valor,
+    conta: parte.conta,
+    marca: destaque === "seguranca-social-patrao",
+  },
+  { rotulo: "Custa à empresa, por mês", valor: custo.valor, conta: custo.conta, soma: true },
+];
+---
+<figure class="recibo" data-papel="recibo">
+  <div class="papel">
+    <p class="titulo">O teu recibo de vencimento</p>
+    <ul>
+      {linhas.map((linha) => (
+        <li>
+          <div class:list={["linha", { soma: linha.soma }]}>
+            <span class="rotulo">{ligaTexto(linha.rotulo)}</span>
+            <span class="valor">
+              {linha.marca ? <mark>{euros(linha.valor)}</mark> : euros(linha.valor)}
+            </span>
+          </div>
+          {linha.conta && <p class="conta">{ligaTexto(linha.conta)}</p>}
+        </li>
+      ))}
+    </ul>
+    <hr class="separador" />
+    <ul>
+      {patrao.map((linha) => (
+        <li>
+          <div class:list={["linha", { soma: linha.soma }]}>
+            <span class="rotulo">{ligaTexto(linha.rotulo)}</span>
+            <span class="valor">
+              {linha.marca ? <mark>{euros(linha.valor)}</mark> : euros(linha.valor)}
+            </span>
+          </div>
+          {linha.conta && <p class="conta">{ligaTexto(linha.conta)}</p>}
+        </li>
+      ))}
+    </ul>
+  </div>
+  <figcaption>
+    O recibo é o salário regular de 2026; as taxas são as da ficha, mais abaixo, e a lei
+    fica um toque abaixo de cada número.
+  </figcaption>
+</figure>
+
+<style>
+  .recibo {
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+    justify-items: center;
+  }
+  .papel {
+    width: min(100%, 25rem);
+    background: var(--papel-branco);
+    padding: 1.6rem 1.4rem 2.2rem;
+    font-family: var(--mono);
+    font-size: 0.92rem;
+    color: var(--tinta);
+    box-shadow: 0 1px 0 #c3cad1, 0 14px 30px -18px #1b243066;
+    /* o rasgo do papel, em baixo */
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 95% 100%, 90% calc(100% - 8px), 85% 100%, 80% calc(100% - 8px), 75% 100%, 70% calc(100% - 8px), 65% 100%, 60% calc(100% - 8px), 55% 100%, 50% calc(100% - 8px), 45% 100%, 40% calc(100% - 8px), 35% 100%, 30% calc(100% - 8px), 25% 100%, 20% calc(100% - 8px), 15% 100%, 10% calc(100% - 8px), 5% 100%, 0 calc(100% - 8px));
+    transform: rotate(-0.6deg);
+  }
+  .titulo {
+    margin: 0 0 1rem;
+    text-align: center;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    padding: 0.9rem 0;
+    border-bottom: 1px dashed var(--linha);
+  }
+  li:last-child { border-bottom: 0; }
+  .linha {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.8rem;
+  }
+  .linha.soma .rotulo, .linha.soma .valor { font-weight: 600; }
+  .valor { white-space: nowrap; }
+  .conta { margin: 0.2rem 0 0; color: var(--cinza); font-size: 0.82rem; }
+  mark {
+    background: linear-gradient(transparent 12%, var(--marcador) 12%, var(--marcador) 88%, transparent 88%);
+    padding: 0 0.2em;
+    color: inherit;
+    font-weight: 600;
+  }
+  .separador {
+    border: 0;
+    border-top: 1px dashed var(--linha);
+    margin: 0.2rem 0;
+  }
+  figcaption {
+    max-width: 25rem;
+    color: var(--cinza);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+</style>

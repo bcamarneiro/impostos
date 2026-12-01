@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import Base from "../../layouts/Base.astro";
 import TalaoIva from "../../components/TalaoIva.astro";
+import ReciboVencimento from "../../components/ReciboVencimento.astro";
 import { ligaTexto, mostraValor } from "../../lib/formato";
 
 interface Numero {
@@ -125,11 +126,16 @@ const citacoes = Array.isArray(ficha.destino.citacao)
 
 const apoio = ficha.apoio ?? [];
 const momentos = ficha.momentos ?? [];
+
+// O papel do topo: o talão do IVA e o recibo de vencimento das três
+// fichas do salário.
+const comPapel = ["iva", "irs", "seguranca-social-trabalhador", "seguranca-social-patrao"];
+const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patrao"];
 ---
 <Base titulo={ligaTexto(ficha.nome_simples)}>
   <article class="ficha">
     <nav class="caminho"><a href="/">O dia</a></nav>
-    <div class={ficha.id === "iva" ? "topo com-papel" : "topo"}>
+    <div class={comPapel.includes(ficha.id) ? "topo com-papel" : "topo"}>
     <header class="cabeca">
       <h1>{ligaTexto(ficha.nome_simples)}</h1>
       {ficha.nome_oficial !== ficha.nome_simples && (
@@ -141,6 +147,11 @@ const momentos = ficha.momentos ?? [];
     {ficha.id === "iva" && (
       <section class="palco">
         <TalaoIva numeros={ficha.numeros} />
+      </section>
+    )}
+    {comRecibo.includes(ficha.id) && (
+      <section class="palco">
+        <ReciboVencimento destaque={ficha.id} />
       </section>
     )}
     </div>
