@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import Base from "../layouts/Base.astro";
-import { mostraValor } from "../lib/formato";
+import { ligaTexto, mostraValor } from "../lib/formato";
 
 interface Numero {
   id: string;
@@ -78,31 +78,31 @@ const casos: CasoPronto[] = escada.casos.map((caso) => ({
 const citacoesDe = (citacao: string | string[]): string[] =>
   Array.isArray(citacao) ? citacao : [citacao];
 ---
-<Base titulo={escada.titulo}>
+<Base titulo={ligaTexto(escada.titulo)}>
   <article>
-    <h1>{escada.titulo}</h1>
-    {escada.texto.map((frase) => <p>{frase}</p>)}
+    <h1>{ligaTexto(escada.titulo)}</h1>
+    {escada.texto.map((frase) => <p>{ligaTexto(frase)}</p>)}
 
     <section>
       <h2>Os números</h2>
       <ul>
         {escada.numeros.map((numero) => (
           <li>
-            <p class="rotulo">{numero.rotulo}</p>
+            <p class="rotulo">{ligaTexto(numero.rotulo)}</p>
             <p class="valor">
-              {mostraValor(numero.valor)} <span class="unidade">{numero.unidade}</span>
+              {mostraValor(numero.valor)}{"\u00a0"}<span class="unidade">{ligaTexto(numero.unidade)}</span>
             </p>
             {numero.url && numero.fonte && (
               <p class="fonte">
-                <a href={numero.url}>{numero.fonte}</a>
-                {dataDoNumero(numero) && <span class="data"> — {dataDoNumero(numero)}</span>}
+                <a href={numero.url}>{ligaTexto(numero.fonte)}</a>
+                {dataDoNumero(numero) && <span class="data"> — {ligaTexto(dataDoNumero(numero))}</span>}
               </p>
             )}
             {numero.citacao && citacoesDe(numero.citacao).map((citacao) => (
               <blockquote>{citacao}</blockquote>
             ))}
             {numero.tipo === "calculado" && numero.conta && (
-              <p class="conta">{numero.conta}</p>
+              <p class="conta">{ligaTexto(numero.conta)}</p>
             )}
           </li>
         ))}
@@ -111,33 +111,33 @@ const citacoesDe = (citacao: string | string[]): string[] =>
 
     {casos.map((caso) => (
       <section>
-        <h2>{caso.rotulo}</h2>
+        <h2>{ligaTexto(caso.rotulo)}</h2>
         <aside>
-          <p class="rotulo">{caso.salario.rotulo}</p>
+          <p class="rotulo">{ligaTexto(caso.salario.rotulo)}</p>
           <p class="valor">
-            {mostraValor(caso.salario.valor)} <span class="unidade">{caso.salario.unidade}</span>
+            {mostraValor(caso.salario.valor)}{"\u00a0"}<span class="unidade">{ligaTexto(caso.salario.unidade)}</span>
           </p>
           {caso.salario.url && caso.salario.fonte && (
             <p class="fonte">
-              <a href={caso.salario.url}>{caso.salario.fonte}</a>
-              {dataDoNumero(caso.salario) && <span class="data"> — {dataDoNumero(caso.salario)}</span>}
+              <a href={caso.salario.url}>{ligaTexto(caso.salario.fonte)}</a>
+              {dataDoNumero(caso.salario) && <span class="data"> — {ligaTexto(dataDoNumero(caso.salario))}</span>}
             </p>
           )}
           {caso.salario.citacao && citacoesDe(caso.salario.citacao).map((citacao) => (
             <blockquote>{citacao}</blockquote>
           ))}
           {caso.salario.tipo === "calculado" && caso.salario.conta && (
-            <p class="conta">{caso.salario.conta}</p>
+            <p class="conta">{ligaTexto(caso.salario.conta)}</p>
           )}
         </aside>
         <ul class="escada">
           {caso.degraus.map((degrau) => (
             <li class={degrau.id === "medio-cai-na-conta" ? "destaque" : undefined}>
-              <p class="rotulo">{degrau.rotulo}</p>
+              <p class="rotulo">{ligaTexto(degrau.rotulo)}</p>
               <p class="valor">
-                {mostraValor(degrau.valor)} <span class="unidade">{degrau.unidade}</span>
+                {mostraValor(degrau.valor)}{"\u00a0"}<span class="unidade">{ligaTexto(degrau.unidade)}</span>
               </p>
-              <p class="conta">{degrau.conta}</p>
+              <p class="conta">{ligaTexto(degrau.conta)}</p>
             </li>
           ))}
         </ul>
@@ -149,8 +149,8 @@ const citacoesDe = (citacao: string | string[]): string[] =>
       <dl>
         {escada.glossario.map((entrada) => (
           <Fragment>
-            <dt>{entrada.termo}</dt>
-            <dd>{entrada.explicacao}</dd>
+            <dt>{ligaTexto(entrada.termo)}</dt>
+            <dd>{ligaTexto(entrada.explicacao)}</dd>
           </Fragment>
         ))}
       </dl>
@@ -160,8 +160,8 @@ const citacoesDe = (citacao: string | string[]): string[] =>
       <h2>Apoio</h2>
       {escada.apoio.map((entrada) => (
         <div class="apoio">
-          <p class="rotulo">{entrada.sobre}</p>
-          <p class="fonte">Fonte: {entrada.fonte}</p>
+          <p class="rotulo">{ligaTexto(entrada.sobre)}</p>
+          <p class="fonte">Fonte: {ligaTexto(entrada.fonte)}</p>
           {citacoesDe(entrada.citacao).map((citacao) => (
             <blockquote>{citacao}</blockquote>
           ))}

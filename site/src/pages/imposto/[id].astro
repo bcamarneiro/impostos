@@ -3,7 +3,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import Base from "../../layouts/Base.astro";
-import { mostraValor } from "../../lib/formato";
+import { ligaTexto, mostraValor } from "../../lib/formato";
 
 interface Numero {
   id: string;
@@ -125,26 +125,26 @@ const citacoes = Array.isArray(ficha.destino.citacao)
 const apoio = ficha.apoio ?? [];
 const momentos = ficha.momentos ?? [];
 ---
-<Base titulo={ficha.nome_simples}>
+<Base titulo={ligaTexto(ficha.nome_simples)}>
   <article>
-    <h1>{ficha.nome_simples}</h1>
+    <h1>{ligaTexto(ficha.nome_simples)}</h1>
     {ficha.nome_oficial !== ficha.nome_simples && (
-      <p class="oficial">{ficha.nome_oficial}</p>
+      <p class="oficial">{ligaTexto(ficha.nome_oficial)}</p>
     )}
 
     <section>
       <h2>O que é</h2>
-      {ficha.o_que_e.map((frase) => <p>{frase}</p>)}
+      {ficha.o_que_e.map((frase) => <p>{ligaTexto(frase)}</p>)}
     </section>
 
     <section>
       <h2>De onde vem</h2>
-      {ficha.de_onde_vem.map((frase) => <p>{frase}</p>)}
+      {ficha.de_onde_vem.map((frase) => <p>{ligaTexto(frase)}</p>)}
     </section>
 
     <section>
       <h2>Para que serve</h2>
-      {ficha.para_que_serve.map((frase) => <p>{frase}</p>)}
+      {ficha.para_que_serve.map((frase) => <p>{ligaTexto(frase)}</p>)}
     </section>
 
     {momentos.length > 0 && (
@@ -153,7 +153,7 @@ const momentos = ficha.momentos ?? [];
         <ul>
           {momentos.map((id) => (
             <li>
-              <a href={`/inicio#${id}`}>{quando[id] ?? id}</a>
+              <a href={`/inicio#${id}`}>{ligaTexto(quando[id] ?? id)}</a>
             </li>
           ))}
         </ul>
@@ -162,13 +162,13 @@ const momentos = ficha.momentos ?? [];
 
     <section>
       <h2>O destino</h2>
-      <p>Quem recebe: {quem[ficha.quem_recebe] ?? ficha.quem_recebe}.</p>
+      <p>Quem recebe: {ligaTexto(quem[ficha.quem_recebe] ?? ficha.quem_recebe)}.</p>
       <p>
         {ficha.destino.tem_destino_proprio
           ? "Este imposto tem destino próprio."
           : "Este imposto não tem destino próprio."}
       </p>
-      <p class="fonte">Fonte: <a href={ficha.destino.url}>{ficha.destino.fonte}</a></p>
+      <p class="fonte">Fonte: <a href={ficha.destino.url}>{ligaTexto(ficha.destino.fonte)}</a></p>
       {citacoes.map((citacao) => <blockquote>{citacao}</blockquote>)}
     </section>
 
@@ -177,20 +177,20 @@ const momentos = ficha.momentos ?? [];
       <ul>
         {ficha.numeros.map((numero) => (
           <li>
-            <p class="rotulo">{numero.rotulo}</p>
-            <p class="valor">{mostraValor(numero.valor)} <span class="unidade">{numero.unidade}</span></p>
-            <p class="quando">{numero.ano} · {numero.ambito}</p>
+            <p class="rotulo">{ligaTexto(numero.rotulo)}</p>
+            <p class="valor">{mostraValor(numero.valor)}{"\u00a0"}<span class="unidade">{ligaTexto(numero.unidade)}</span></p>
+            <p class="quando">{numero.ano} · {ligaTexto(numero.ambito)}</p>
             {numero.url && numero.fonte && (
               <p class="fonte">
-                <a href={numero.url} data-evento="fonte" data-imposto={ficha.id} data-numero={numero.id}>{numero.fonte}</a>
-                {dataDoNumero(numero) && <span class="data"> — {dataDoNumero(numero)}</span>}
+                <a href={numero.url} data-evento="fonte" data-imposto={ficha.id} data-numero={numero.id}>{ligaTexto(numero.fonte)}</a>
+                {dataDoNumero(numero) && <span class="data"> — {ligaTexto(dataDoNumero(numero))}</span>}
               </p>
             )}
             {numero.citacao && citacoesDe(numero.citacao).map((citacao) => (
               <blockquote>{citacao}</blockquote>
             ))}
             {numero.tipo === "calculado" && numero.conta && (
-              <p class="conta">{numero.conta}</p>
+              <p class="conta">{ligaTexto(numero.conta)}</p>
             )}
             {numero.tipo === "calculado" && numero.parcelas && numero.parcelas.length > 0 && (
               <p class="fonte">
@@ -200,8 +200,8 @@ const momentos = ficha.momentos ?? [];
                   return (
                     <Fragment>
                       {i > 0 && " · "}
-                      <a href={parcela.url} data-evento="fonte" data-imposto={ficha.id} data-numero={parcela.id}>{parcela.rotulo}</a>
-                      {dataDoNumero(parcela) && <span class="data"> — {dataDoNumero(parcela)}</span>}
+                      <a href={parcela.url} data-evento="fonte" data-imposto={ficha.id} data-numero={parcela.id}>{ligaTexto(parcela.rotulo)}</a>
+                      {dataDoNumero(parcela) && <span class="data"> — {ligaTexto(dataDoNumero(parcela))}</span>}
                     </Fragment>
                   );
                 })}
@@ -209,11 +209,11 @@ const momentos = ficha.momentos ?? [];
             )}
             {numero.exemplo && (
               <p class="exemplo">
-                {numero.exemplo.texto}
+                {ligaTexto(numero.exemplo.texto)}
                 {numero.exemplo.fonte && numero.exemplo.url && (
                   <Fragment>
                     {" "}
-                    <a href={numero.exemplo.url} data-evento="fonte" data-imposto={ficha.id} data-numero={numero.id}>{numero.exemplo.fonte}</a>
+                    <a href={numero.exemplo.url} data-evento="fonte" data-imposto={ficha.id} data-numero={numero.id}>{ligaTexto(numero.exemplo.fonte)}</a>
                   </Fragment>
                 )}
               </p>
@@ -232,8 +232,8 @@ const momentos = ficha.momentos ?? [];
         <dl>
           {ficha.glossario.map((entrada) => (
             <Fragment>
-              <dt>{entrada.termo}</dt>
-              <dd>{entrada.explicacao}</dd>
+              <dt>{ligaTexto(entrada.termo)}</dt>
+              <dd>{ligaTexto(entrada.explicacao)}</dd>
             </Fragment>
           ))}
         </dl>
@@ -245,8 +245,8 @@ const momentos = ficha.momentos ?? [];
         <h2>Apoio</h2>
         {apoio.map((entrada) => (
           <div class="apoio">
-            <p class="rotulo">{entrada.sobre}</p>
-            <p class="fonte">Fonte: <a href={entrada.url}>{entrada.fonte}</a></p>
+            <p class="rotulo">{ligaTexto(entrada.sobre)}</p>
+            <p class="fonte">Fonte: <a href={entrada.url}>{ligaTexto(entrada.fonte)}</a></p>
             {entrada.citacao && citacoesDe(entrada.citacao).map((citacao) => (
               <blockquote>{citacao}</blockquote>
             ))}

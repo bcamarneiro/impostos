@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import Base from "../layouts/Base.astro";
-import { mostraValor } from "../lib/formato";
+import { ligaTexto, mostraValor } from "../lib/formato";
 
 interface Numero {
   id: string;
@@ -65,16 +65,16 @@ function comLigacoes(frase: string): { texto: string; destino?: string }[] {
 }
 ---
 
-<Base titulo={soma.titulo}>
+<Base titulo={ligaTexto(soma.titulo)}>
   <article>
-    <h1>{soma.titulo}</h1>
+    <h1>{ligaTexto(soma.titulo)}</h1>
     {soma.texto.map((frase) => (
       <p>
         {comLigacoes(frase).map((parte) =>
           parte.destino ? (
-            <Fragment>«<a href={parte.destino}>{parte.texto}</a>»</Fragment>
+            <Fragment>«<a href={parte.destino}>{ligaTexto(parte.texto)}</a>»</Fragment>
           ) : (
-            parte.texto
+            ligaTexto(parte.texto)
           )
         )}
       </p>
@@ -85,15 +85,15 @@ function comLigacoes(frase: string): { texto: string; destino?: string }[] {
       <ul>
         {soma.numeros.map((numero) => (
           <li class={numero.id === "soma-regular-por-100" ? "destaque" : undefined}>
-            <p class="rotulo">{numero.rotulo}</p>
-            <p class="valor">{mostraValor(numero.valor)} <span class="unidade">{numero.unidade}</span></p>
-            <p class="quando">{numero.ano} · {numero.ambito}</p>
-            {numero.conta && <p class="conta">{numero.conta}</p>}
+            <p class="rotulo">{ligaTexto(numero.rotulo)}</p>
+            <p class="valor">{mostraValor(numero.valor)}{"\u00a0"}<span class="unidade">{ligaTexto(numero.unidade)}</span></p>
+            <p class="quando">{numero.ano} · {ligaTexto(numero.ambito)}</p>
+            {numero.conta && <p class="conta">{ligaTexto(numero.conta)}</p>}
             {numero.parcelas && (
               <ul class="parcelas">
                 {numero.parcelas.map((parcela) => {
                   const p = parcelaDe(parcela);
-                  return <li>{mostraValor(p.valor)} {p.unidade} — {p.rotulo}</li>;
+                  return <li>{mostraValor(p.valor)}{"\u00a0"}{ligaTexto(p.unidade)} — {ligaTexto(p.rotulo)}</li>;
                 })}
               </ul>
             )}
@@ -107,8 +107,8 @@ function comLigacoes(frase: string): { texto: string; destino?: string }[] {
       <dl>
         {soma.glossario.map((entrada) => (
           <Fragment>
-            <dt>{entrada.termo}</dt>
-            <dd>{entrada.explicacao}</dd>
+            <dt>{ligaTexto(entrada.termo)}</dt>
+            <dd>{ligaTexto(entrada.explicacao)}</dd>
           </Fragment>
         ))}
       </dl>
