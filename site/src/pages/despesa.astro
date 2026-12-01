@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import AreasDespesa from "../components/AreasDespesa.astro";
 import despesaJson from "../../../conteudo/despesa.json";
 import { ligaTexto, mostraValor } from "../lib/formato";
 
@@ -18,6 +19,8 @@ const citacoesDe = (citacao: any) =>
   <section>
     {despesa.texto.map((paragrafo: string) => <p>{ligaTexto(paragrafo)}</p>)}
   </section>
+
+  <AreasDespesa />
 
   <section>
     <h2>Os números</h2>
