@@ -7,6 +7,7 @@ import TalaoIva from "../../components/TalaoIva.astro";
 import ReciboVencimento from "../../components/ReciboVencimento.astro";
 import DegrausIuc from "../../components/DegrausIuc.astro";
 import NotaImi from "../../components/NotaImi.astro";
+import TalaoCombustiveis from "../../components/TalaoCombustiveis.astro";
 import { ligaTexto, mostraValor } from "../../lib/formato";
 
 interface Numero {
@@ -130,8 +131,9 @@ const apoio = ficha.apoio ?? [];
 const momentos = ficha.momentos ?? [];
 
 // O papel do topo: o talão do IVA, o recibo de vencimento das três
-// fichas do salário, os degraus do IUC e a nota de cobrança do IMI.
-const comPapel = ["iva", "irs", "seguranca-social-trabalhador", "seguranca-social-patrao", "iuc", "imi"];
+// fichas do salário, os degraus do IUC, a nota de cobrança do IMI e o
+// talão da bomba dos combustíveis.
+const comPapel = ["iva", "irs", "seguranca-social-trabalhador", "seguranca-social-patrao", "iuc", "imi", "combustiveis"];
 const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patrao"];
 ---
 <Base titulo={ligaTexto(ficha.nome_simples)}>
@@ -159,6 +161,11 @@ const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patr
     {ficha.id === "iuc" && (
       <section class="palco">
         <DegrausIuc numeros={ficha.numeros} />
+      </section>
+    )}
+    {ficha.id === "combustiveis" && (
+      <section class="palco">
+        <TalaoCombustiveis numeros={ficha.numeros} />
       </section>
     )}
     {ficha.id === "imi" && (
