@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import Base from "../../layouts/Base.astro";
 import TalaoIva from "../../components/TalaoIva.astro";
 import ReciboVencimento from "../../components/ReciboVencimento.astro";
+import DegrausIuc from "../../components/DegrausIuc.astro";
 import { ligaTexto, mostraValor } from "../../lib/formato";
 
 interface Numero {
@@ -127,9 +128,9 @@ const citacoes = Array.isArray(ficha.destino.citacao)
 const apoio = ficha.apoio ?? [];
 const momentos = ficha.momentos ?? [];
 
-// O papel do topo: o talão do IVA e o recibo de vencimento das três
-// fichas do salário.
-const comPapel = ["iva", "irs", "seguranca-social-trabalhador", "seguranca-social-patrao"];
+// O papel do topo: o talão do IVA, o recibo de vencimento das três
+// fichas do salário e os degraus do IUC.
+const comPapel = ["iva", "irs", "seguranca-social-trabalhador", "seguranca-social-patrao", "iuc"];
 const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patrao"];
 ---
 <Base titulo={ligaTexto(ficha.nome_simples)}>
@@ -152,6 +153,11 @@ const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patr
     {comRecibo.includes(ficha.id) && (
       <section class="palco">
         <ReciboVencimento destaque={ficha.id} />
+      </section>
+    )}
+    {ficha.id === "iuc" && (
+      <section class="palco">
+        <DegrausIuc numeros={ficha.numeros} />
       </section>
     )}
     </div>
