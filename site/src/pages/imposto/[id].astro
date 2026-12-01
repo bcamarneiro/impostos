@@ -129,6 +129,7 @@ const momentos = ficha.momentos ?? [];
 <Base titulo={ligaTexto(ficha.nome_simples)}>
   <article class="ficha">
     <nav class="caminho"><a href="/">O dia</a></nav>
+    <div class={ficha.id === "iva" ? "topo com-papel" : "topo"}>
     <header class="cabeca">
       <h1>{ligaTexto(ficha.nome_simples)}</h1>
       {ficha.nome_oficial !== ficha.nome_simples && (
@@ -142,6 +143,7 @@ const momentos = ficha.momentos ?? [];
         <TalaoIva numeros={ficha.numeros} />
       </section>
     )}
+    </div>
 
     <section class="perguntas">
       <div class="pergunta">
@@ -263,6 +265,11 @@ const momentos = ficha.momentos ?? [];
   .caminho a { font-weight: 600; text-decoration: none; }
   .caminho a::before { content: "‹ "; }
   .cabeca { max-width: 38rem; }
+  .topo { display: grid; gap: 2.5rem; }
+  @media (min-width: 56rem) {
+    .com-papel { grid-template-columns: 1fr 25rem; align-items: start; }
+    .com-papel .palco { margin-top: -1rem; }
+  }
   h1 {
     margin: 0;
     font-size: clamp(4rem, 18vw, 8.5rem);

@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/inicio", "destination": "/", "permanent": true },
+    { "source": "/inicio/", "destination": "/", "permanent": true }
+  ]
+}
