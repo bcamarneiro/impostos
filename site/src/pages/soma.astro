@@ -2,6 +2,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import BarraCusto from "../components/BarraCusto.astro";
 import Base from "../layouts/Base.astro";
 import { ligaTexto, mostraValor } from "../lib/formato";
 
@@ -35,6 +36,8 @@ const soma: Soma = JSON.parse(
 const escada = JSON.parse(
   readFileSync(join(raiz, "conteudo", "escada.json"), "utf-8")
 );
+const casoMedio = escada.casos.find((caso: any) => caso.id === "caso-medio");
+if (!casoMedio) throw new Error("Falta o caso-medio na escada.");
 
 // As parcelas são números: os da escada vêm com o prefixo «escada:», os outros são da soma.
 function parcelaDe(id: string): Numero {
@@ -84,20 +87,25 @@ function comLigacoes(frase: string): { texto: string; destino?: string }[] {
       <h2>Os números</h2>
       <ul>
         {soma.numeros.map((numero) => (
-          <li class={numero.id === "soma-regular-por-100" ? "destaque" : undefined}>
-            <p class="rotulo">{ligaTexto(numero.rotulo)}</p>
-            <p class="valor">{mostraValor(numero.valor)}{"\u00a0"}<span class="unidade">{ligaTexto(numero.unidade)}</span></p>
-            <p class="quando">{numero.ano} · {ligaTexto(numero.ambito)}</p>
-            {numero.conta && <p class="conta">{ligaTexto(numero.conta)}</p>}
-            {numero.parcelas && (
-              <ul class="parcelas">
-                {numero.parcelas.map((parcela) => {
-                  const p = parcelaDe(parcela);
-                  return <li>{mostraValor(p.valor)}{"\u00a0"}{ligaTexto(p.unidade)} — {ligaTexto(p.rotulo)}</li>;
-                })}
-              </ul>
+          <Fragment>
+            <li class={numero.id === "soma-regular-por-100" ? "destaque" : undefined}>
+              <p class="rotulo">{ligaTexto(numero.rotulo)}</p>
+              <p class="valor">{mostraValor(numero.valor)}{"\u00a0"}<span class="unidade">{ligaTexto(numero.unidade)}</span></p>
+              <p class="quando">{numero.ano} · {ligaTexto(numero.ambito)}</p>
+              {numero.conta && <p class="conta">{ligaTexto(numero.conta)}</p>}
+              {numero.parcelas && (
+                <ul class="parcelas">
+                  {numero.parcelas.map((parcela) => {
+                    const p = parcelaDe(parcela);
+                    return <li>{mostraValor(p.valor)}{"\u00a0"}{ligaTexto(p.unidade)} — {ligaTexto(p.rotulo)}</li>;
+                  })}
+                </ul>
+              )}
+            </li>
+            {numero.id === "soma-regular-por-100" && (
+              <li class="com-barra"><BarraCusto caso={casoMedio} /></li>
             )}
-          </li>
+          </Fragment>
         ))}
       </ul>
     </section>
@@ -213,5 +221,11 @@ function comLigacoes(frase: string): { texto: string; destino?: string }[] {
     background: var(--sol);
     border-radius: 0.125rem;
     padding-right: var(--esp2);
+  }
+  /* a barra do custo junto ao destaque: sem o traço da lista */
+  li.com-barra {
+    max-width: none;
+    padding-left: 0;
+    border-left: 0;
   }
 </style>

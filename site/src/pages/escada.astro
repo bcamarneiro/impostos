@@ -2,6 +2,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import BarraCusto from "../components/BarraCusto.astro";
 import Base from "../layouts/Base.astro";
 import { ligaTexto, mostraValor } from "../lib/formato";
 
@@ -112,6 +113,7 @@ const citacoesDe = (citacao: string | string[]): string[] =>
     {casos.map((caso) => (
       <section>
         <h2>{ligaTexto(caso.rotulo)}</h2>
+        <BarraCusto caso={caso} />
         <aside>
           <p class="rotulo">{ligaTexto(caso.salario.rotulo)}</p>
           <p class="valor">
