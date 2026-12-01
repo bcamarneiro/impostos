@@ -1,0 +1,161 @@
+---
+// Os escalões do IRS como uma escada: um degrau por escalão, a largura
+// de cada degrau a faixa de rendimento que ele cobre (do limite de baixo
+// ao de cima) e a altura a taxa. A taxa fica no degrau a marcador; cada
+// valor continua no texto da página com a sua ligação e a citação da lei,
+// tal como nos cartões que este desenho substitui.
+import { ligaTexto, mostraValor } from "../lib/formato";
+
+interface Numero {
+  id: string;
+  rotulo: string;
+  valor: number;
+  unidade: string;
+  url: string;
+  fonte: string;
+  ano: number;
+  ambito: string;
+  citacao?: string;
+}
+
+interface Degrau {
+  taxa: Numero;
+  limite: Numero | null;
+  largura: number;
+  altura: number;
+}
+
+const { numeros } = Astro.props as { numeros: Numero[] };
+
+const taxas = numeros.filter((n) => n.id.endsWith("-taxa"));
+const limites = numeros.filter((n) => n.id.endsWith("-limite"));
+const maior = Math.max(...taxas.map((t) => t.valor));
+
+const degraus: Degrau[] = taxas.map((taxa, i) => {
+  const limite = limites[i] ?? null;
+  const baixo = i === 0 ? 0 : (limites[i - 1]?.valor ?? 0);
+  return {
+    taxa,
+    limite,
+    largura: limite ? limite.valor - baixo : 0,
+    altura: (taxa.valor / maior) * 100,
+  };
+});
+
+// As citações dos números, sem repetições.
+const citacoes = [
+  ...new Set(
+    degraus
+      .flatMap((d) => [d.taxa.citacao, d.limite?.citacao])
+      .filter((c): c is string => Boolean(c)),
+  ),
+];
+---
+
+<figure class="escada-irs">
+  <ol class="degraus">
+    {degraus.map((d, i) => (
+      <li class="degrau" style={i === degraus.length - 1 ? "flex: 0 0 4.5rem" : `flex: ${d.largura} 1 0`}>
+        <a class="barra" href={d.taxa.url} data-evento="fonte" data-imposto="irs" data-numero={d.taxa.id} style={`height: ${d.altura}%`}>
+          <span class="taxa"><mark>{mostraValor(d.taxa.valor)}{" "}<span class="unidade">{ligaTexto(d.taxa.unidade)}</span></mark></span>
+          {i === degraus.length - 1 && <span class="emais">e mais</span>}
+        </a>
+      </li>
+    ))}
+  </ol>
+  <figcaption>A largura de cada degrau é a faixa de rendimento que ele cobre; a altura, a taxa. O último degrau não tem limite de cima.</figcaption>
+</figure>
+
+<details class="lei">
+  <summary>Ver a lei</summary>
+  <ol>
+    {degraus.map((d) => (
+      <li>
+        <p class="valor"><a href={d.taxa.url} data-evento="fonte" data-imposto="irs" data-numero={d.taxa.id}><mark>{mostraValor(d.taxa.valor)}{" "}<span class="unidade">{ligaTexto(d.taxa.unidade)}</span></mark></a></p>
+        <p class="rotulo">{ligaTexto(d.taxa.rotulo)}</p>
+        {d.limite && (
+          <>
+            <p class="valor"><a href={d.limite.url} data-evento="fonte" data-imposto="irs" data-numero={d.limite.id}><mark>{mostraValor(d.limite.valor)}{" "}<span class="unidade">{ligaTexto(d.limite.unidade)}</span></mark></a></p>
+            <p class="rotulo">{ligaTexto(d.limite.rotulo)}</p>
+          </>
+        )}
+        <p class="quando">{d.taxa.ano}, {ligaTexto(d.taxa.ambito)}</p>
+        <p class="fonte">
+          <a href={d.taxa.url} data-evento="fonte" data-imposto="irs" data-numero={d.taxa.id}>{ligaTexto(d.taxa.fonte)}</a>
+          {d.limite && (
+            <Fragment>; <a href={d.limite.url} data-evento="fonte" data-imposto="irs" data-numero={d.limite.id}>{ligaTexto(d.limite.fonte)}</a></Fragment>
+          )}
+        </p>
+        {[d.taxa.citacao, d.limite?.citacao]
+          .filter((c, i, todos) => Boolean(c) && todos.indexOf(c) === i)
+          .map((citacao) => <blockquote>{citacao}</blockquote>)}
+      </li>
+    ))}
+  </ol>
+</details>
+
+<style>
+  .escada-irs { margin: 0; }
+  .degraus {
+    display: flex;
+    align-items: flex-end;
+    height: 15rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 2px solid var(--tinta);
+  }
+  .degrau { display: flex; align-items: flex-end; height: 100%; }
+  .barra {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+    padding-bottom: 0.35rem;
+    background: var(--papel-branco);
+    border: 1.5px solid var(--tinta);
+    border-bottom: none;
+    border-radius: 3px 3px 0 0;
+    box-sizing: border-box;
+    overflow: visible;
+    text-decoration: none;
+    color: var(--tinta);
+  }
+  .taxa {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    white-space: nowrap;
+    font-size: 0.72rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .emais { font-size: 0.68rem; font-weight: 600; white-space: nowrap; }
+  mark {
+    background: linear-gradient(transparent 12%, var(--marcador) 12%, var(--marcador) 88%, transparent 88%);
+    padding: 0 0.2em;
+    color: inherit;
+    font-weight: 600;
+  }
+  figcaption {
+    margin-top: 0.6rem;
+    color: var(--cinza);
+    font-size: 0.85rem;
+    line-height: 1.45;
+  }
+  .lei { margin-top: 1rem; }
+  .lei ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+  .lei p { margin: 0 0 0.35rem; }
+  .lei .valor { font-size: 1.15rem; font-weight: 700; }
+  .lei .rotulo { color: var(--cinza); }
+  .lei .quando, .lei .fonte { font-size: 0.9rem; color: var(--caneta); }
+  .lei a { color: inherit; }
+  .lei blockquote {
+    margin: 0.35rem 0 0;
+    padding-left: 0.8rem;
+    border-left: 2px solid var(--linha);
+    color: var(--caneta);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+</style>
