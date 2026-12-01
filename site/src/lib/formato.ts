@@ -4,8 +4,11 @@
 const milhar = /\B(?=(\d{3})+(?!\d))/g;
 
 export function mostraValor(valor: number): string {
-  const [, inteiro, decimais] = valor.toFixed(2).match(/^(-?\d+)(?:\.(\d+))?$/)!;
-  return inteiro.replace(milhar, "\u00a0") + "," + decimais;
+  // Inteiros sem casas; decimais com as casas do JSON e pelo menos duas
+  // (0,189 fica 0,189; 31,7 fica 31,70). Nunca arredonda.
+  const [inteiro, decimais] = String(valor).split(".");
+  const parte = inteiro.replace(milhar, "\u00a0");
+  return decimais === undefined ? parte : `${parte},${decimais.padEnd(2, "0")}`;
 }
 
 // Liga as posições em que a prosa se pode partir — o milhar e antes do
