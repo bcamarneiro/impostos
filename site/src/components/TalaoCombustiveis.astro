@@ -1,0 +1,231 @@
+---
+// O talão da bomba (01/12): o papel da ficha dos combustíveis. Os litros
+// do abastecimento são um exemplo que a pessoa escolhe, como o preço do
+// TalaoIva; as taxas do ISP vêm da ficha e a conta mostra-se por inteiro.
+// O imposto vai a marcador. Os valores ligam-se com NBSP (mostraValor,
+// ligaTexto); os totais vão com toFixed(2), como no TalaoIva.
+import { ligaTexto, mostraValor } from "../lib/formato";
+
+interface Numero {
+  id: string;
+  valor: number;
+}
+interface Props {
+  numeros: Numero[];
+}
+const { numeros } = Astro.props;
+const daFicha = (id: string) => numeros.find((numero) => numero.id === id)?.valor ?? 0;
+
+const gasolina = daFicha("isp-gasolina-sem-chumbo"); // 459,95 € por 1 000 litros
+const gasoleo = daFicha("isp-gasoleo-rodoviario"); // 279,79 € por 1 000 litros
+const DIVISOR = 1000; // a conta da ficha é por 1 000 litros
+const LITROS = 40; // um exemplo, como o PRECO do TalaoIva
+
+const linhas = [
+  { nome: "Gasolina sem chumbo", taxa: gasolina },
+  { nome: "Gasóleo rodoviário", taxa: gasoleo },
+];
+const euros = (valor: number) => `${valor.toFixed(2).replace(".", ",")}\u00a0€`;
+const contaLitro = (taxa: number) =>
+  ligaTexto(`${mostraValor(taxa)} € ÷ ${mostraValor(DIVISOR)} l = `);
+const contaAbastecimento = (litros: number, taxa: number) =>
+  ligaTexto(`${mostraValor(litros)} l × ${mostraValor(taxa)} € ÷ ${mostraValor(DIVISOR)} l =`);
+---
+<figure class="talao" data-papel="combustiveis">
+  <div class="papel">
+    <p class="loja">O talão da bomba</p>
+
+    <label class="preco">
+      <span>Litros</span>
+      <output data-litros>{ligaTexto(`${mostraValor(LITROS)} l`)}</output>
+      <input type="range" min="1" max="100" step="0.5" value={LITROS} aria-label="Litros do abastecimento" data-escolhe />
+    </label>
+
+    <ol>
+      {linhas.map((l) => (
+        <li data-taxa={l.taxa}>
+          <div class="linha">
+            <span class="coisa">{l.nome}</span>
+          </div>
+          <p class="conta">
+            {contaLitro(l.taxa)}<mark>{euros(l.taxa / DIVISOR)}</mark>{ligaTexto(" por litro")}
+          </p>
+          <div class="barra" aria-hidden="true">
+            <span class="resto" style={`flex-grow:${DIVISOR - l.taxa}`}></span>
+            <span class="imposto" style={`flex-grow:${l.taxa}`}></span>
+          </div>
+          <p class="conta">
+            <span class="como" data-como>{contaAbastecimento(LITROS, l.taxa)}</span><mark data-isp>{euros((LITROS * l.taxa) / DIVISOR)}</mark>
+          </p>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <figcaption>
+    O preço na bomba já traz o ISP dentro: a conta mostra quanto do teu abastecimento é imposto.
+    As taxas são as da ficha, mais abaixo.
+  </figcaption>
+</figure>
+
+<script>
+  // O do TalaoIva adaptado (01/12): lê os litros do abastecimento e
+  // actualiza a conta e o ISP de cada linha, contado em cêntimos.
+  const NBSP = "\u00a0";
+  const mostra = (v: number) => {
+    const [inteiro, decimais] = String(v).split(".");
+    const parte = inteiro.replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+    return decimais === undefined ? parte : `${parte},${decimais.padEnd(2, "0")}`;
+  };
+  const euros = (v: number) => `${v.toFixed(2).replace(".", ",")}${NBSP}€`;
+  const MIL = `1${NBSP}000`;
+  for (const talao of document.querySelectorAll<HTMLElement>('[data-papel="combustiveis"]')) {
+    const escolhe = talao.querySelector<HTMLInputElement>("[data-escolhe]")!;
+    const actualiza = () => {
+      const litros = Number(escolhe.value);
+      talao.querySelector("[data-litros]")!.textContent = `${mostra(litros)}${NBSP}l`;
+      for (const li of talao.querySelectorAll<HTMLElement>("li[data-taxa]")) {
+        const taxa = Number(li.dataset.taxa);
+        li.querySelector("[data-como]")!.textContent =
+          `${mostra(litros)}${NBSP}l${NBSP}×${NBSP}${mostra(taxa)}${NBSP}€${NBSP}÷${NBSP}${MIL}${NBSP}l${NBSP}=`;
+        li.querySelector("[data-isp]")!.textContent = euros((litros * taxa) / 1000);
+      }
+    };
+    escolhe.addEventListener("input", actualiza);
+    actualiza();
+  }
+</script>
+
+<style>
+  .talao {
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+    justify-items: center;
+  }
+
+  .papel {
+    width: min(100%, 25rem);
+    background: var(--papel-branco);
+    padding: 1.6rem 1.4rem 2.2rem;
+    font-family: var(--mono);
+    font-size: 0.92rem;
+    color: var(--tinta);
+    box-shadow: 0 1px 0 #c3cad1, 0 14px 30px -18px #1b243066;
+    /* o rasgo do talão, em baixo */
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 95% 100%, 90% calc(100% - 8px), 85% 100%, 80% calc(100% - 8px), 75% 100%, 70% calc(100% - 8px), 65% 100%, 60% calc(100% - 8px), 55% 100%, 50% calc(100% - 8px), 45% 100%, 40% calc(100% - 8px), 35% 100%, 30% calc(100% - 8px), 25% 100%, 20% calc(100% - 8px), 15% 100%, 10% calc(100% - 8px), 5% 100%, 0 calc(100% - 8px));
+    transform: rotate(-0.6deg);
+  }
+
+  .loja {
+    margin: 0 0 1rem;
+    text-align: center;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-size: 0.82rem;
+    color: var(--cinza);
+  }
+
+  .preco {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.3rem 1rem;
+    padding: 0.8rem 0;
+    border-block: 1px dashed var(--linha);
+  }
+
+  .preco output {
+    justify-self: end;
+    font-weight: 600;
+  }
+
+  .preco input {
+    grid-column: 1 / -1;
+    width: 100%;
+    accent-color: var(--caneta);
+  }
+
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px dashed var(--linha);
+  }
+
+  .linha {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem;
+    align-items: baseline;
+  }
+
+  .coisa {
+    font-weight: 600;
+  }
+
+  .conta {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+    color: var(--cinza);
+    font-size: 0.82rem;
+    line-height: 1.45;
+    flex-wrap: wrap;
+    min-height: 1.75em;
+    white-space: nowrap;
+    overflow-x: auto;
+  }
+  .barra {
+    display: flex;
+    height: 0.55rem;
+    margin: 0.5rem 0 0.4rem;
+    gap: 2px;
+    overflow: hidden;
+  }
+
+  .resto {
+    background: #dfe4e9;
+    min-width: 0.55rem;
+  }
+
+  .imposto {
+    background: var(--marcador);
+    outline: 1px solid #e6c400;
+    min-width: 0.55rem;
+  }
+
+  mark {
+    background: linear-gradient(transparent 12%, var(--marcador) 12%, var(--marcador) 88%, transparent 88%);
+    padding: 0 0.2em;
+    color: inherit;
+    font-weight: 600;
+  }
+
+  .como {
+    color: var(--cinza);
+    font-size: 0.82rem;
+  }
+
+  figcaption {
+    max-width: 25rem;
+    color: var(--cinza);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .imposto { transition: flex-grow 0.15s ease-out; }
+  }
+</style>
