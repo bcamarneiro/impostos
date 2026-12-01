@@ -1,6 +1,7 @@
 """Confere as regras do site construído. Só usa a biblioteca padrão."""
 import json
 import os
+import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -14,6 +15,14 @@ DESPESA = SITE.parent / "conteudo" / "despesa.json"
 SOMA = SITE.parent / "conteudo" / "soma.json"
 POSTHOG = {"eu.i.posthog.com", "eu-assets.i.posthog.com"}
 
+# Etiquetas que partem o texto em linha: o que fica de um lado e do
+# outro não conta na mesma posição de quebra.
+BLOCOS = frozenset("""
+    address article aside blockquote br caption dd div dl dt fieldset
+    figcaption figure footer form h1 h2 h3 h4 h5 h6 header hr li main nav
+    ol p pre section table tbody td tfoot th thead tr ul
+""".split())
+
 
 class Pagina(HTMLParser):
     """Texto visível e referências de uma página HTML."""
@@ -25,10 +34,16 @@ class Pagina(HTMLParser):
         self.escondido = 0
         self.valores = []
         self.em_valor = 0
+        self.em_citacao = 0
+        self.ligados = []
 
     def handle_starttag(self, tag, attrs):
         if tag in ("script", "style"):
             self.escondido += 1
+        if tag == "blockquote":
+            self.em_citacao += 1
+        if tag in BLOCOS:
+            self.ligados.append("\u0000")
         if tag == "p" and "valor" in (dict(attrs).get("class") or "").split():
             self.em_valor += 1
             self.valores.append([])
@@ -39,6 +54,10 @@ class Pagina(HTMLParser):
     def handle_endtag(self, tag):
         if tag in ("script", "style") and self.escondido:
             self.escondido -= 1
+        if tag == "blockquote" and self.em_citacao:
+            self.em_citacao -= 1
+        if tag in BLOCOS:
+            self.ligados.append("\u0000")
         if tag == "p" and self.em_valor:
             self.em_valor -= 1
 
@@ -47,6 +66,8 @@ class Pagina(HTMLParser):
             self.texto.append(data)
             if self.em_valor:
                 self.valores[-1].append(data)
+            if not self.em_citacao:
+                self.ligados.append(data)
 
 
 def analisa(caminho):
@@ -106,6 +127,13 @@ def data_do_numero(numero):
     return None
 
 
+def para_comparar(texto):
+    """O texto do dist pronto a comparar: o NBSP vira espaço, para as
+    comparações não dependerem de o valor estar ligado (hoje é no-op:
+    o dist ainda não tem NBSP)."""
+    return texto.replace("\u00a0", " ")
+
+
 def main():
     fichas = [
         json.loads(caminho.read_text(encoding="utf-8"))
@@ -155,8 +183,8 @@ def main():
     for caminho, onde, numeros in alvos:
         pagina = analisa(caminho)
         paginas[caminho] = pagina
-        texto = " ".join(" ".join(pagina.texto).split())
-        valores = [" ".join(" ".join(v).split()) for v in pagina.valores]
+        texto = para_comparar(" ".join(" ".join(pagina.texto).split()))
+        valores = [para_comparar(" ".join(" ".join(v).split())) for v in pagina.valores]
         hrefs = {valor for _, nome, valor in pagina.referencias if nome == "href"}
         for numero in numeros:
             if not any(forma in texto for forma in formas_do_valor(numero["valor"])):
@@ -225,7 +253,7 @@ def main():
     for caminho, onde, numeros in alvos_2b:
         pagina = paginas.get(caminho) or analisa(caminho)
         paginas[caminho] = pagina
-        texto = " ".join(" ".join(pagina.texto).split())
+        texto = para_comparar(" ".join(" ".join(pagina.texto).split()))
         for numero in numeros:
             citacoes = numero.get("citacao")
             if isinstance(citacoes, str):
@@ -248,8 +276,8 @@ def main():
     for ficha in fichas:
         caminho = DIST / "imposto" / ficha["id"] / "index.html"
         pagina = paginas.get(caminho) or analisa(caminho)
-        texto = " ".join(" ".join(pagina.texto).split())
-        html = caminho.read_text(encoding="utf-8")
+        texto = para_comparar(" ".join(" ".join(pagina.texto).split()))
+        html = para_comparar(caminho.read_text(encoding="utf-8"))
         por_id = {numero["id"]: numero for numero in ficha["numeros"]}
         for numero in ficha["numeros"]:
             if numero.get("tipo") != "calculado":
@@ -306,7 +334,7 @@ def main():
         caminho = DIST / "imposto" / ficha["id"] / "index.html"
         pagina = paginas.get(caminho) or analisa(caminho)
         paginas[caminho] = pagina
-        texto = " ".join(" ".join(pagina.texto).split())
+        texto = para_comparar(" ".join(" ".join(pagina.texto).split()))
         hrefs = {valor for _, nome, valor in pagina.referencias if nome == "href"}
         for i, entrada in enumerate(ficha.get("apoio") or []):
             faltas = []
@@ -352,6 +380,30 @@ def main():
             f"Faltam {faltam_apoio} apoios, {faltam_exemplo} exemplos, "
             f"{faltam_momento} momentos nas fichas:"
         )
+        print("\n".join(problemas))
+        return 1
+
+    # 2e. Os valores ficam ligados: nas posições em que o valor pode
+    #     partir-se entre linhas — o milhar e antes do € ou do % — o
+    #     espaço tem de ser o não quebrável (NBSP). As citações ficam
+    #     de fora: o texto é o literal da fonte («por 1000 litros»).
+    problemas = []
+    ligado = re.compile(r"\d[ \t\n\r\f\v]+(?=\d{3}(?!\d)|[€%])")
+    for caminho in sorted(DIST.rglob("*.html")):
+        pagina = paginas.get(caminho) or analisa(caminho)
+        paginas[caminho] = pagina
+        for bocado in "".join(pagina.ligados).split("\u0000"):
+            for encontro in ligado.finditer(bocado):
+                inicio = encontro.start()
+                depois = bocado[encontro.end()]
+                nome = f"antes do {depois}" if depois in "€%" else "milhar"
+                janela = " ".join(bocado[max(0, inicio - 8): inicio + 16].split())
+                problemas.append(
+                    f"{caminho}: {nome} em «{janela}»: "
+                    f"espaço quebrável, devia ser NBSP"
+                )
+    if problemas:
+        print(f"Faltam {len(problemas)} valores ligados:")
         print("\n".join(problemas))
         return 1
 
