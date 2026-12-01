@@ -112,37 +112,42 @@ const citacoesDe = (citacao: string | string[]): string[] =>
 
     {casos.map((caso) => (
       <section>
-        <h2>{ligaTexto(caso.rotulo)}</h2>
         <BarraCusto caso={caso} />
-        <aside>
-          <p class="rotulo">{ligaTexto(caso.salario.rotulo)}</p>
-          <p class="valor">
-            {mostraValor(caso.salario.valor)}{"\u00a0"}<span class="unidade">{ligaTexto(caso.salario.unidade)}</span>
-          </p>
-          {caso.salario.url && caso.salario.fonte && (
-            <p class="fonte">
-              <a href={caso.salario.url}>{ligaTexto(caso.salario.fonte)}</a>
-              {dataDoNumero(caso.salario) && <span class="data"> — {ligaTexto(dataDoNumero(caso.salario))}</span>}
+        <div class="caso-cabeca">
+          <h2>{ligaTexto(caso.rotulo)}</h2>
+          <aside class="papel">
+            <p class="rotulo">{ligaTexto(caso.salario.rotulo)}</p>
+            <p class="valor">
+              {mostraValor(caso.salario.valor)}{"\u00a0"}<span class="unidade">{ligaTexto(caso.salario.unidade)}</span>
             </p>
-          )}
-          {caso.salario.citacao && citacoesDe(caso.salario.citacao).map((citacao) => (
-            <blockquote>{citacao}</blockquote>
-          ))}
-          {caso.salario.tipo === "calculado" && caso.salario.conta && (
-            <p class="conta">{ligaTexto(caso.salario.conta)}</p>
-          )}
-        </aside>
-        <ul class="escada">
-          {caso.degraus.map((degrau) => (
-            <li class={degrau.id === "medio-cai-na-conta" ? "destaque" : undefined}>
-              <p class="rotulo">{ligaTexto(degrau.rotulo)}</p>
-              <p class="valor">
-                {mostraValor(degrau.valor)}{"\u00a0"}<span class="unidade">{ligaTexto(degrau.unidade)}</span>
+            {caso.salario.url && caso.salario.fonte && (
+              <p class="fonte">
+                <a href={caso.salario.url}>{ligaTexto(caso.salario.fonte)}</a>
+                {dataDoNumero(caso.salario) && <span class="data"> — {ligaTexto(dataDoNumero(caso.salario))}</span>}
               </p>
-              <p class="conta">{ligaTexto(degrau.conta)}</p>
-            </li>
-          ))}
-        </ul>
+            )}
+            {caso.salario.citacao && citacoesDe(caso.salario.citacao).map((citacao) => (
+              <blockquote>{citacao}</blockquote>
+            ))}
+            {caso.salario.tipo === "calculado" && caso.salario.conta && (
+              <p class="conta">{ligaTexto(caso.salario.conta)}</p>
+            )}
+          </aside>
+        </div>
+        <details class="contas">
+          <summary>Ver as contas</summary>
+          <ul class="escada">
+            {caso.degraus.map((degrau) => (
+              <li class={degrau.id === "medio-cai-na-conta" ? "destaque" : undefined}>
+                <p class="rotulo">{ligaTexto(degrau.rotulo)}</p>
+                <p class="valor">
+                  {mostraValor(degrau.valor)}{"\u00a0"}<span class="unidade">{ligaTexto(degrau.unidade)}</span>
+                </p>
+                <p class="conta">{ligaTexto(degrau.conta)}</p>
+              </li>
+            ))}
+          </ul>
+        </details>
       </section>
     ))}
 
@@ -214,12 +219,30 @@ const citacoesDe = (citacao: string | string[]): string[] =>
     list-style: none;
   }
   li,
-  aside,
   .apoio {
     margin: var(--esp2) 0 0;
     max-width: 30rem;
     padding-left: 1.15rem;
     border-left: 2px solid var(--linha);
+  }
+  /* o título de cada caso alinhado com o papel do salário ao lado,
+     como nas fichas */
+  .caso-cabeca {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 25rem;
+    gap: var(--esp3);
+    align-items: start;
+    margin-top: var(--esp2);
+  }
+  .caso-cabeca h2 {
+    margin: 0;
+  }
+  .papel {
+    margin: 0;
+    padding: var(--esp2) var(--esp3);
+    background: var(--papel-branco);
+    border: 1px solid var(--linha);
+    border-radius: 0.125rem;
   }
   .apoio .rotulo {
     color: var(--tinta);
@@ -267,6 +290,33 @@ const citacoesDe = (citacao: string | string[]): string[] =>
   }
   .data {
     white-space: nowrap;
+  }
+  /* as contas por extenso, fechadas por omissão: sem tocar, o que se
+     vê é a barra, o papel e uma frase por caso */
+  details.contas {
+    margin-top: var(--esp2);
+    max-width: 30rem;
+  }
+  details.contas summary {
+    display: inline-block;
+    cursor: pointer;
+    color: var(--tinta);
+    font-size: var(--t2);
+    line-height: 1.5;
+    text-decoration: underline;
+    text-decoration-color: var(--linha);
+    text-underline-offset: 0.2em;
+  }
+  details.contas[open] summary {
+    margin-bottom: var(--esp1);
+  }
+  @media (max-width: 48rem) {
+    .caso-cabeca {
+      grid-template-columns: 1fr;
+    }
+    .papel {
+      max-width: 30rem;
+    }
   }
   /* a escada dos casos: o que o trabalho custa por cima, e cada
      degrau a descer, um passo para a direita, até à conta */
