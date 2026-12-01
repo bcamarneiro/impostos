@@ -15,6 +15,8 @@ interface Numero {
   fonte: string;
   ano: number;
   ambito: string;
+  consultado?: string;
+  desde?: string;
   citacao?: string;
 }
 
@@ -23,6 +25,17 @@ interface Degrau {
   limite: Numero | null;
   largura: number;
   altura: number;
+}
+
+// A data que ia com a fonte no cartão.
+function dataDoNumero(numero: Numero): string | null {
+  if (numero.desde) {
+    return `desde ${numero.desde}`;
+  }
+  if (numero.consultado) {
+    return `consultado a ${numero.consultado}`;
+  }
+  return null;
 }
 
 const { numeros } = Astro.props as { numeros: Numero[] };
@@ -41,15 +54,6 @@ const degraus: Degrau[] = taxas.map((taxa, i) => {
     altura: (taxa.valor / maior) * 100,
   };
 });
-
-// As citações dos números, sem repetições.
-const citacoes = [
-  ...new Set(
-    degraus
-      .flatMap((d) => [d.taxa.citacao, d.limite?.citacao])
-      .filter((c): c is string => Boolean(c)),
-  ),
-];
 ---
 
 <figure class="escada-irs">
@@ -82,8 +86,12 @@ const citacoes = [
         <p class="quando">{d.taxa.ano}, {ligaTexto(d.taxa.ambito)}</p>
         <p class="fonte">
           <a href={d.taxa.url} data-evento="fonte" data-imposto="irs" data-numero={d.taxa.id}>{ligaTexto(d.taxa.fonte)}</a>
+          {dataDoNumero(d.taxa) && <span class="data"> ({ligaTexto(dataDoNumero(d.taxa))})</span>}
           {d.limite && (
             <Fragment>; <a href={d.limite.url} data-evento="fonte" data-imposto="irs" data-numero={d.limite.id}>{ligaTexto(d.limite.fonte)}</a></Fragment>
+          )}
+          {d.limite && dataDoNumero(d.limite) && dataDoNumero(d.limite) !== dataDoNumero(d.taxa) && (
+            <span class="data"> ({ligaTexto(dataDoNumero(d.limite))})</span>
           )}
         </p>
         {[d.taxa.citacao, d.limite?.citacao]
@@ -149,6 +157,8 @@ const citacoes = [
   .lei .valor { font-size: 1.15rem; font-weight: 700; }
   .lei .rotulo { color: var(--cinza); }
   .lei .quando, .lei .fonte { font-size: 0.9rem; color: var(--caneta); }
+  .lei .data { color: var(--cinza); white-space: nowrap; }
+  .unidade { font-size: 0.5em; font-weight: 700; }
   .lei a { color: inherit; }
   .lei blockquote {
     margin: 0.35rem 0 0;
