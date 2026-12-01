@@ -3,6 +3,10 @@ interface Props {
   titulo: string;
 }
 
+import "@fontsource-variable/bricolage-grotesque/wght.css";
+import "@fontsource/ibm-plex-mono/400.css";
+import "@fontsource/ibm-plex-mono/600.css";
+
 const { titulo } = Astro.props;
 const chave = import.meta.env.PUBLIC_POSTHOG_KEY;
 ---
@@ -46,17 +50,23 @@ const chave = import.meta.env.PUBLIC_POSTHOG_KEY;
   /* Tokens da proposta de aspecto: paleta, tipografia, escala e
      espaçamento definidos uma vez, herdados por todas as páginas. */
   :root {
-    /* paleta */
-    --papel: #eff1ec;
-    --tinta: #1d2b26;
-    --cinza: #5a6b62;
-    --verde: #175b43;
-    --sol: #e9b949;
-    --linha: #cbd2c6;
+    /* paleta (01/12): papéis pousados numa bancada; o marcador amarelo
+       só no que é imposto, a caneta azul no que se toca */
+    --balcao: #e3e7eb;
+    --papel-branco: #ffffff;
+    --marcador: #ffe14d;
+    --caneta: #2340b8;
+    --papel: var(--balcao);
+    --tinta: #1b2430;
+    --cinza: #5d6874;
+    --verde: var(--caneta);
+    --sol: var(--marcador);
+    --linha: #c9d0d7;
 
-    /* tipografia: pilha do sistema, sem fontes externas */
-    --serif: Georgia, "Times New Roman", serif;
-    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    /* tipografia: alojada no site (fontsource), sem domínios externos */
+    --sans: "Bricolage Grotesque Variable", system-ui, sans-serif;
+    --serif: var(--sans);
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
 
     /* escala tipográfica, razão 1.25 */
     --t1: 0.84rem;
@@ -87,7 +97,7 @@ const chave = import.meta.env.PUBLIC_POSTHOG_KEY;
   }
 
   main {
-    width: min(46rem, calc(100% - 2rem));
+    width: min(64rem, calc(100% - 2rem));
     margin: 0 auto;
     padding: 3.5rem 0 4.5rem;
   }

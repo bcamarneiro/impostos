@@ -1,0 +1,171 @@
+---
+// O talão do IVA (01/12): três coisas do dia com as três taxas da ficha.
+// O preço é um exemplo que a pessoa escolhe; as taxas vêm do conteudo/
+// e a conta mostra-se por inteiro. O imposto vai a marcador.
+interface Numero { id: string; valor: number }
+interface Props { numeros: Numero[] }
+const { numeros } = Astro.props;
+const taxa = (id: string) => numeros.find((n) => n.id === id)?.valor ?? 0;
+
+const linhas = [
+  { coisa: "Pão", taxa: taxa("iva-taxa-reduzida"), letra: "A" },
+  { coisa: "Almoço no restaurante", taxa: taxa("iva-taxa-intermedia"), letra: "B" },
+  { coisa: "Refrigerante", taxa: taxa("iva-taxa-normal"), letra: "C" },
+];
+const PRECO = 10;
+const euros = (v: number) => v.toFixed(2).replace(".", ",") + " €";
+const dentro = (preco: number, t: number) => (preco * t) / (100 + t);
+---
+<figure class="talao" data-talao>
+  <div class="papel">
+    <p class="loja">O teu talão</p>
+    <label class="preco">
+      <span>Cada coisa custa</span>
+      <output data-preco>{euros(PRECO)}</output>
+      <input type="range" min="1" max="50" step="0.5" value={PRECO} aria-label="Preço de cada coisa, em euros" data-escolhe />
+    </label>
+    <ol>
+      {linhas.map((l) => {
+        const iva = dentro(PRECO, l.taxa);
+        return (
+          <li data-taxa={l.taxa}>
+            <div class="linha">
+              <span class="coisa">{l.coisa}</span>
+              <span class="taxa">{l.letra} {l.taxa}{" "}%</span>
+              <span class="total" data-total>{euros(PRECO)}</span>
+            </div>
+            <div class="barra" aria-hidden="true">
+              <span class="resto" style={`flex-grow:${100}`}></span>
+              <span class="imposto" style={`flex-grow:${l.taxa}`}></span>
+            </div>
+            <p class="conta">
+              <mark data-iva>{euros(iva)}</mark> são IVA
+              <span class="como" data-como>({euros(PRECO)} × {l.taxa} ÷ {100 + l.taxa})</span>
+            </p>
+          </li>
+        );
+      })}
+    </ol>
+    <p class="soma">
+      <span>Pagaste</span><output data-pagaste>{euros(PRECO * 3)}</output>
+    </p>
+    <p class="soma imposto-total">
+      <span>Disto, IVA</span><output><mark data-ivatotal>{euros(linhas.reduce((s, l) => s + dentro(PRECO, l.taxa), 0))}</mark></output>
+    </p>
+  </div>
+  <figcaption>
+    O preço é um exemplo: mexe-lhe. As taxas são as da lei, mais abaixo. O IVA já está dentro do
+    preço, por isso a conta divide por 100 mais a taxa.
+  </figcaption>
+</figure>
+
+<script>
+  const euros = (v: number) => v.toFixed(2).replace(".", ",") + " €";
+  for (const talao of document.querySelectorAll<HTMLElement>("[data-talao]")) {
+    const escolhe = talao.querySelector<HTMLInputElement>("[data-escolhe]")!;
+    const actualiza = () => {
+      const preco = Number(escolhe.value);
+      let total = 0;
+      talao.querySelector("[data-preco]")!.textContent = euros(preco);
+      for (const li of talao.querySelectorAll<HTMLElement>("li[data-taxa]")) {
+        const t = Number(li.dataset.taxa);
+        const iva = (preco * t) / (100 + t);
+        total += iva;
+        li.querySelector("[data-total]")!.textContent = euros(preco);
+        li.querySelector("[data-iva]")!.textContent = euros(iva);
+        li.querySelector("[data-como]")!.textContent = `(${euros(preco)} × ${t} ÷ ${100 + t})`;
+      }
+      talao.querySelector("[data-pagaste]")!.textContent = euros(preco * 3);
+      talao.querySelector("[data-ivatotal]")!.textContent = euros(total);
+    };
+    escolhe.addEventListener("input", actualiza);
+  }
+</script>
+
+<style>
+  .talao {
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+    justify-items: center;
+  }
+  .papel {
+    width: min(100%, 25rem);
+    background: var(--papel-branco);
+    padding: 1.6rem 1.4rem 2.2rem;
+    font-family: var(--mono);
+    font-size: 0.92rem;
+    color: var(--tinta);
+    box-shadow: 0 1px 0 #c3cad1, 0 14px 30px -18px #1b243066;
+    /* o rasgo do talão, em baixo */
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 95% 100%, 90% calc(100% - 8px), 85% 100%, 80% calc(100% - 8px), 75% 100%, 70% calc(100% - 8px), 65% 100%, 60% calc(100% - 8px), 55% 100%, 50% calc(100% - 8px), 45% 100%, 40% calc(100% - 8px), 35% 100%, 30% calc(100% - 8px), 25% 100%, 20% calc(100% - 8px), 15% 100%, 10% calc(100% - 8px), 5% 100%, 0 calc(100% - 8px));
+    transform: rotate(-0.6deg);
+  }
+  .loja {
+    margin: 0 0 1rem;
+    text-align: center;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .preco {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.3rem 1rem;
+    padding: 0.8rem 0;
+    border-block: 1px dashed var(--linha);
+  }
+  .preco output { font-weight: 600; }
+  .preco input {
+    grid-column: 1 / -1;
+    width: 100%;
+    accent-color: var(--caneta);
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    padding: 0.9rem 0;
+    border-bottom: 1px dashed var(--linha);
+  }
+  li + li { margin-top: 0; }
+  .linha {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 0.8rem;
+  }
+  .taxa { color: var(--cinza); }
+  .barra {
+    display: flex;
+    height: 0.55rem;
+    margin: 0.5rem 0 0.4rem;
+    gap: 2px;
+  }
+  .resto { background: #dfe4e9; }
+  .imposto { background: var(--marcador); outline: 1px solid #e6c400; }
+  .conta { margin: 0; }
+  mark {
+    background: linear-gradient(transparent 12%, var(--marcador) 12%, var(--marcador) 88%, transparent 88%);
+    padding: 0 0.2em;
+    color: inherit;
+    font-weight: 600;
+  }
+  .como { color: var(--cinza); font-size: 0.82rem; }
+  .soma {
+    display: flex;
+    justify-content: space-between;
+    margin: 0.9rem 0 0;
+    font-weight: 600;
+  }
+  .imposto-total { margin-top: 0.3rem; }
+  figcaption {
+    max-width: 25rem;
+    color: var(--cinza);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .imposto { transition: flex-grow 0.15s ease-out; }
+  }
+</style>

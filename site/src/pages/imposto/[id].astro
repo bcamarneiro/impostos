@@ -3,6 +3,7 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import Base from "../../layouts/Base.astro";
+import TalaoIva from "../../components/TalaoIva.astro";
 import { ligaTexto, mostraValor } from "../../lib/formato";
 
 interface Numero {
@@ -126,109 +127,109 @@ const apoio = ficha.apoio ?? [];
 const momentos = ficha.momentos ?? [];
 ---
 <Base titulo={ligaTexto(ficha.nome_simples)}>
-  <article>
-    <h1>{ligaTexto(ficha.nome_simples)}</h1>
-    {ficha.nome_oficial !== ficha.nome_simples && (
-      <p class="oficial">{ligaTexto(ficha.nome_oficial)}</p>
-    )}
+  <article class="ficha">
+    <nav class="caminho"><a href="/">O dia</a></nav>
+    <header class="cabeca">
+      <h1>{ligaTexto(ficha.nome_simples)}</h1>
+      {ficha.nome_oficial !== ficha.nome_simples && (
+        <p class="oficial">{ligaTexto(ficha.nome_oficial)}</p>
+      )}
+      <p class="entrada">{ligaTexto(ficha.o_que_e[0])}</p>
+    </header>
 
-    <section>
-      <h2>O que é</h2>
-      {ficha.o_que_e.map((frase) => <p>{ligaTexto(frase)}</p>)}
-    </section>
-
-    <section>
-      <h2>De onde vem</h2>
-      {ficha.de_onde_vem.map((frase) => <p>{ligaTexto(frase)}</p>)}
-    </section>
-
-    <section>
-      <h2>Para que serve</h2>
-      {ficha.para_que_serve.map((frase) => <p>{ligaTexto(frase)}</p>)}
-    </section>
-
-    {momentos.length > 0 && (
-      <section>
-        <h2>No dia</h2>
-        <ul>
-          {momentos.map((id) => (
-            <li>
-              <a href={`/inicio#${id}`}>{ligaTexto(quando[id] ?? id)}</a>
-            </li>
-          ))}
-        </ul>
+    {ficha.id === "iva" && (
+      <section class="palco">
+        <TalaoIva numeros={ficha.numeros} />
       </section>
     )}
 
-    <section>
-      <h2>O destino</h2>
-      <p>Quem recebe: {ligaTexto(quem[ficha.quem_recebe] ?? ficha.quem_recebe)}.</p>
-      <p>
-        {ficha.destino.tem_destino_proprio
-          ? "Este imposto tem destino próprio."
-          : "Este imposto não tem destino próprio."}
-      </p>
-      <p class="fonte">Fonte: <a href={ficha.destino.url}>{ligaTexto(ficha.destino.fonte)}</a></p>
-      {citacoes.map((citacao) => <blockquote>{citacao}</blockquote>)}
+    <section class="perguntas">
+      <div class="pergunta">
+        <h2>O que é</h2>
+        {ficha.o_que_e.slice(1).map((frase) => <p>{ligaTexto(frase)}</p>)}
+      </div>
+      <div class="pergunta">
+        <h2>De onde vem</h2>
+        <ol class="fluxo">
+          {ficha.de_onde_vem.map((frase) => <li>{ligaTexto(frase)}</li>)}
+        </ol>
+      </div>
+      <div class="pergunta">
+        <h2>Para onde vai</h2>
+        <p class="quem">{ligaTexto(quem[ficha.quem_recebe] ?? ficha.quem_recebe)}</p>
+        {ficha.para_que_serve.filter((f) => !f.startsWith("Quem recebe")).map((frase) => <p>{ligaTexto(frase)}</p>)}
+        <details>
+          <summary>Ver a lei</summary>
+          <p class="fonte"><a href={ficha.destino.url}>{ligaTexto(ficha.destino.fonte)}</a></p>
+          {citacoes.map((citacao) => <blockquote>{citacao}</blockquote>)}
+        </details>
+      </div>
     </section>
 
-    <section>
-      <h2>Os números</h2>
+    <section class="numeros">
+      <h2>As taxas</h2>
       <ul>
         {ficha.numeros.map((numero) => (
-          <li>
+          <li class="numero">
+            <p class="valor"><mark>{mostraValor(numero.valor)}{" "}<span class="unidade">{ligaTexto(numero.unidade)}</span></mark></p>
             <p class="rotulo">{ligaTexto(numero.rotulo)}</p>
-            <p class="valor">{mostraValor(numero.valor)}{"\u00a0"}<span class="unidade">{ligaTexto(numero.unidade)}</span></p>
-            <p class="quando">{numero.ano} · {ligaTexto(numero.ambito)}</p>
-            {numero.url && numero.fonte && (
-              <p class="fonte">
-                <a href={numero.url} data-evento="fonte" data-imposto={ficha.id} data-numero={numero.id}>{ligaTexto(numero.fonte)}</a>
-                {dataDoNumero(numero) && <span class="data"> — {ligaTexto(dataDoNumero(numero))}</span>}
-              </p>
-            )}
-            {numero.citacao && citacoesDe(numero.citacao).map((citacao) => (
-              <blockquote>{citacao}</blockquote>
-            ))}
+            {numero.exemplo && <p class="exemplo">{ligaTexto(numero.exemplo.texto)}</p>}
             {numero.tipo === "calculado" && numero.conta && (
               <p class="conta">{ligaTexto(numero.conta)}</p>
             )}
-            {numero.tipo === "calculado" && numero.parcelas && numero.parcelas.length > 0 && (
-              <p class="fonte">
-                {numero.parcelas.map((pid, i) => {
-                  const parcela = parcelaDe(pid);
-                  if (!parcela) return null;
-                  return (
-                    <Fragment>
-                      {i > 0 && " · "}
-                      <a href={parcela.url} data-evento="fonte" data-imposto={ficha.id} data-numero={parcela.id}>{ligaTexto(parcela.rotulo)}</a>
-                      {dataDoNumero(parcela) && <span class="data"> — {ligaTexto(dataDoNumero(parcela))}</span>}
-                    </Fragment>
-                  );
-                })}
-              </p>
-            )}
-            {numero.exemplo && (
-              <p class="exemplo">
-                {ligaTexto(numero.exemplo.texto)}
-                {numero.exemplo.fonte && numero.exemplo.url && (
-                  <Fragment>
-                    {" "}
-                    <a href={numero.exemplo.url} data-evento="fonte" data-imposto={ficha.id} data-numero={numero.id}>{ligaTexto(numero.exemplo.fonte)}</a>
-                  </Fragment>
-                )}
-              </p>
-            )}
-            {numero.exemplo?.citacao && citacoesDe(numero.exemplo.citacao).map((citacao) => (
-              <blockquote>{citacao}</blockquote>
-            ))}
+            <details>
+              <summary>Ver a lei</summary>
+              <p class="quando">{numero.ano}, {ligaTexto(numero.ambito)}</p>
+              {numero.url && numero.fonte && (
+                <p class="fonte">
+                  <a href={numero.url} data-evento="fonte" data-imposto={ficha.id} data-numero={numero.id}>{ligaTexto(numero.fonte)}</a>
+                  {dataDoNumero(numero) && <span class="data"> ({ligaTexto(dataDoNumero(numero))})</span>}
+                </p>
+              )}
+              {numero.citacao && citacoesDe(numero.citacao).map((citacao) => (
+                <blockquote>{citacao}</blockquote>
+              ))}
+              {numero.tipo === "calculado" && numero.parcelas && numero.parcelas.length > 0 && (
+                <p class="fonte">
+                  {numero.parcelas.map((pid, i) => {
+                    const parcela = parcelaDe(pid);
+                    if (!parcela) return null;
+                    return (
+                      <Fragment>
+                        {i > 0 && "; "}
+                        <a href={parcela.url} data-evento="fonte" data-imposto={ficha.id} data-numero={parcela.id}>{ligaTexto(parcela.rotulo)}</a>
+                        {dataDoNumero(parcela) && <span class="data"> ({ligaTexto(dataDoNumero(parcela))})</span>}
+                      </Fragment>
+                    );
+                  })}
+                </p>
+              )}
+              {numero.exemplo?.fonte && numero.exemplo.url && (
+                <p class="fonte">Exemplo: <a href={numero.exemplo.url} data-evento="fonte" data-imposto={ficha.id} data-numero={numero.id}>{ligaTexto(numero.exemplo.fonte)}</a></p>
+              )}
+              {numero.exemplo?.citacao && citacoesDe(numero.exemplo.citacao).map((citacao) => (
+                <blockquote>{citacao}</blockquote>
+              ))}
+            </details>
           </li>
         ))}
       </ul>
     </section>
 
+    {momentos.length > 0 && (
+      <section class="no-dia">
+        <h2>Onde o encontras no dia</h2>
+        <ul>
+          {momentos.map((id) => (
+            <li><a href={`/inicio#${id}`}>{ligaTexto(quando[id] ?? id)}</a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
     {ficha.glossario.length > 0 && (
-      <section>
-        <h2>Glossário</h2>
+      <section class="glossario">
+        <h2>Palavras</h2>
         <dl>
           {ficha.glossario.map((entrada) => (
             <Fragment>
@@ -241,119 +242,139 @@ const momentos = ficha.momentos ?? [];
     )}
 
     {apoio.length > 0 && (
-      <section>
-        <h2>Apoio</h2>
+      <details class="apoio">
+        <summary>De onde vem cada frase desta página ({apoio.length} fontes)</summary>
         {apoio.map((entrada) => (
-          <div class="apoio">
+          <div class="apoio-item">
             <p class="rotulo">{ligaTexto(entrada.sobre)}</p>
-            <p class="fonte">Fonte: <a href={entrada.url}>{ligaTexto(entrada.fonte)}</a></p>
+            <p class="fonte"><a href={entrada.url}>{ligaTexto(entrada.fonte)}</a></p>
             {entrada.citacao && citacoesDe(entrada.citacao).map((citacao) => (
               <blockquote>{citacao}</blockquote>
             ))}
           </div>
         ))}
-      </section>
+      </details>
     )}
   </article>
 </Base>
 
 <style>
-  /* A ficha de imposto: respostas, números, glossário e ligações.
-     Tudo em tokens do Base.astro; serif só nos títulos e nos valores. */
+  .ficha { display: grid; gap: 3rem; }
+  .caminho a { font-weight: 600; text-decoration: none; }
+  .caminho a::before { content: "‹ "; }
+  .cabeca { max-width: 38rem; }
   h1 {
     margin: 0;
-    font-family: var(--serif);
-    font-size: var(--t6);
-    font-weight: 400;
-    line-height: 1.05;
-    letter-spacing: -0.015em;
+    font-size: clamp(4rem, 18vw, 8.5rem);
+    font-weight: 800;
+    line-height: 0.85;
+    letter-spacing: -0.045em;
+    font-variation-settings: "wdth" 85;
   }
-  .oficial {
-    margin: var(--esp1) 0 0;
-    color: var(--cinza);
-    font-size: var(--t2);
-    line-height: 1.5;
-  }
-  section {
-    margin: var(--esp3) 0 0;
-  }
+  .oficial { margin: 0.8rem 0 0; color: var(--cinza); font-size: 1.05rem; }
+  .entrada { margin: 1.4rem 0 0; font-size: 1.45rem; line-height: 1.35; font-weight: 500; }
   h2 {
-    margin: 0;
-    font-family: var(--serif);
-    font-size: var(--t4);
-    font-weight: 400;
-    line-height: 1.15;
+    margin: 0 0 0.8rem;
+    font-size: 1.25rem;
+    font-weight: 700;
     letter-spacing: -0.01em;
   }
-  p,
-  dd {
-    max-width: 32rem;
+  p { margin: 0 0 0.6rem; line-height: 1.55; }
+
+  .perguntas {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
   }
-  .rotulo {
-    margin: 0;
-    color: var(--cinza);
-    font-size: var(--t2);
-    line-height: 1.5;
+  .pergunta {
+    background: var(--papel-branco);
+    padding: 1.3rem 1.3rem 1.1rem;
+    border-radius: 3px;
   }
-  .valor {
-    margin: 0.35rem 0 0;
-    font-family: var(--serif);
-    font-size: var(--t5);
-    line-height: 1.1;
+  .fluxo { list-style: none; margin: 0; padding: 0; counter-reset: passo; }
+  .fluxo li {
+    position: relative;
+    padding: 0.55rem 0.8rem;
+    border: 1.5px solid var(--tinta);
+    border-radius: 999px;
+    font-weight: 500;
+    line-height: 1.35;
   }
-  .unidade {
-    color: var(--cinza);
-    font-family: var(--sans);
-    font-size: var(--t2);
+  .fluxo li + li { margin-top: 1.6rem; }
+  .fluxo li + li::before {
+    content: "";
+    position: absolute;
+    left: 1.4rem;
+    top: -1.5rem;
+    height: 1.3rem;
+    border-left: 1.5px solid var(--tinta);
   }
-  .quando {
-    margin: 0.35rem 0 0;
-    color: var(--cinza);
-    font-size: var(--t2);
-    line-height: 1.5;
+  .fluxo li + li::after {
+    content: "";
+    position: absolute;
+    left: calc(1.4rem - 4px);
+    top: -0.45rem;
+    border: 4.5px solid transparent;
+    border-top: 6px solid var(--tinta);
+    border-bottom: 0;
   }
-  .fonte,
-  .conta {
-    margin: 0.45rem 0 0;
-    color: var(--cinza);
-    font-size: var(--t2);
-    line-height: 1.5;
-  }
-  .data {
-    white-space: nowrap;
-  }
-  .exemplo {
-    margin: 0.45rem 0 0;
-  }
-  ul {
-    margin: var(--esp2) 0 0;
-    padding: 0;
+  .fluxo li:last-child { background: var(--marcador); border-color: var(--marcador); }
+  .quem { font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+
+  .numeros ul {
     list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
   }
-  li,
-  .apoio {
-    margin: var(--esp2) 0 0;
-    max-width: 30rem;
-    padding-left: 1.15rem;
-    border-left: 2px solid var(--linha);
+  .numeros li + li { margin-top: 0; }
+  .numero { background: var(--papel-branco); padding: 1.3rem; border-radius: 3px; }
+  .valor { margin: 0 0 0.4rem; font-size: 3.2rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+  .valor mark {
+    background: linear-gradient(transparent 55%, var(--marcador) 55%, var(--marcador) 92%, transparent 92%);
+    color: inherit;
+    padding: 0 0.08em;
   }
-  .apoio .rotulo {
-    color: var(--tinta);
-  }
-  blockquote {
-    margin: var(--esp2) 0 0;
-    max-width: 32rem;
-    padding-left: 1.5rem;
-    border-left: 2px solid var(--linha);
-    font-style: italic;
-  }
-  dl dt {
-    margin: var(--esp2) 0 0;
+  .unidade { font-size: 0.5em; font-weight: 700; }
+  .rotulo { font-weight: 600; }
+  .exemplo { color: var(--cinza); }
+  .conta { font-family: var(--mono); font-size: 0.85rem; }
+
+  details { margin-top: 0.6rem; }
+  summary {
+    cursor: pointer;
+    color: var(--caneta);
     font-weight: 600;
-    line-height: 1.4;
+    width: fit-content;
   }
-  dl dd {
-    margin: 0.25rem 0 0 1.25rem;
+  summary:focus-visible { outline: 2px solid var(--caneta); outline-offset: 2px; }
+  details[open] summary { margin-bottom: 0.6rem; }
+  details .fonte, details .quando, .data { font-size: 0.9rem; color: var(--cinza); }
+  blockquote {
+    margin: 0 0 0.6rem;
+    padding: 0.5rem 0.8rem;
+    border-left: 3px solid var(--linha);
+    font-family: var(--mono);
+    font-size: 0.8rem;
     line-height: 1.5;
   }
+
+  .no-dia ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .no-dia li + li { margin-top: 0; }
+  .no-dia a {
+    display: inline-block;
+    padding: 0.5rem 0.9rem;
+    border: 1.5px solid var(--caneta);
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .glossario dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.4rem 1.2rem; max-width: 40rem; margin: 0; }
+  .glossario dt { font-weight: 700; }
+  .glossario dd { margin: 0; }
+  @media (max-width: 30rem) { .glossario dl { grid-template-columns: 1fr; } .glossario dd { margin-bottom: 0.6rem; } }
+  .apoio { border-top: 1px solid var(--linha); padding-top: 1rem; }
+  .apoio-item { margin-top: 1rem; max-width: 40rem; }
 </style>
