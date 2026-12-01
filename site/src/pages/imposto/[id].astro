@@ -7,6 +7,7 @@ import TalaoIva from "../../components/TalaoIva.astro";
 import ReciboVencimento from "../../components/ReciboVencimento.astro";
 import DegrausIuc from "../../components/DegrausIuc.astro";
 import NotaImi from "../../components/NotaImi.astro";
+import EscaloesIrs from "../../components/EscaloesIrs.astro";
 import TalaoCombustiveis from "../../components/TalaoCombustiveis.astro";
 import { ligaTexto, mostraValor } from "../../lib/formato";
 
@@ -200,8 +201,11 @@ const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patr
 
     <section class="numeros">
       <h2>As taxas</h2>
+      {ficha.id === "irs" && <EscaloesIrs numeros={ficha.numeros} />}
       <ul>
-        {ficha.numeros.map((numero) => (
+        {ficha.numeros
+          .filter((numero) => !(ficha.id === "irs" && (numero.id.endsWith("-taxa") || numero.id.endsWith("-limite"))))
+          .map((numero) => (
           <li class="numero">
             <p class="valor"><mark>{mostraValor(numero.valor)}{" "}<span class="unidade">{ligaTexto(numero.unidade)}</span></mark></p>
             <p class="rotulo">{ligaTexto(numero.rotulo)}</p>
