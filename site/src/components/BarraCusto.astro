@@ -1,0 +1,124 @@
+---
+// A barra do custo do salário (01/12): o que a empresa paga por ti num
+// mês, partida no que te cai na conta e nos três impostos — o IRS, a tua
+// Segurança Social e a parte do patrão. Os valores são os degraus do caso
+// em conteudo/escada.json e o total fecha com a conta à vista. O imposto
+// vai a marcador. Sem JS: nada se mexe.
+import { ligaTexto, mostraValor } from "../lib/formato";
+
+interface Degrau {
+  id: string;
+  rotulo: string;
+  valor: number;
+  unidade: string;
+  conta?: string;
+}
+interface Props {
+  caso: { degraus: Degrau[] };
+}
+const { caso } = Astro.props;
+
+const degrau = (sufixo: string) => {
+  const achado = caso.degraus.find((cada) => cada.id.endsWith(sufixo));
+  if (!achado) throw new Error(`Falta o degrau ${sufixo} do caso.`);
+  return achado;
+};
+const comValor = (cada: Degrau) => `${mostraValor(cada.valor)}\u00a0${ligaTexto(cada.unidade)}`;
+
+// A ordem da barra e da legenda: o que cai na conta primeiro, os impostos depois.
+const partes = [
+  { degrau: degrau("-cai-na-conta"), imposto: false },
+  { degrau: degrau("-irs"), imposto: true },
+  { degrau: degrau("-ss"), imposto: true },
+  { degrau: degrau("-parte-patrao"), imposto: true },
+];
+const total = degrau("-custo-empresa");
+---
+<figure class="custo" data-papel="custo">
+  <div class="papel">
+    <div class="barra" aria-hidden="true">
+      {partes.map(({ degrau: parte, imposto }) => (
+        <span class={imposto ? "imposto" : "resto"} style={`flex-grow:${parte.valor}`}></span>
+      ))}
+    </div>
+    <ul class="legenda">
+      {partes.map(({ degrau: parte }) => (
+        <li>
+          <span class="rotulo">{ligaTexto(parte.rotulo)}</span>
+          <span class="valor">{comValor(parte)}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="soma">
+      <span>Custa à empresa</span>
+      <span><mark>{comValor(total)}</mark></span>
+    </p>
+    {total.conta && <p class="conta">{ligaTexto(total.conta)}</p>}
+  </div>
+  <figcaption>
+    Do que a empresa paga, quanto te cai na conta; as contas estão na
+    ficha da escada.
+  </figcaption>
+</figure>
+
+<style>
+  .custo {
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+    justify-items: center;
+  }
+  .papel {
+    width: min(100%, 25rem);
+    background: var(--papel-branco);
+    padding: 1.6rem 1.4rem 2.2rem;
+    font-family: var(--mono);
+    font-size: 0.92rem;
+    color: var(--tinta);
+    box-shadow: 0 1px 0 #c3cad1, 0 14px 30px -18px #1b243066;
+    /* o rasgo do papel, em baixo */
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 95% 100%, 90% calc(100% - 8px), 85% 100%, 80% calc(100% - 8px), 75% 100%, 70% calc(100% - 8px), 65% 100%, 60% calc(100% - 8px), 55% 100%, 50% calc(100% - 8px), 45% 100%, 40% calc(100% - 8px), 35% 100%, 30% calc(100% - 8px), 25% 100%, 20% calc(100% - 8px), 15% 100%, 10% calc(100% - 8px), 5% 100%, 0 calc(100% - 8px));
+    transform: rotate(-0.6deg);
+  }
+  .barra {
+    display: flex;
+    height: 1.2rem;
+    margin: 0.5rem 0 0.4rem;
+    gap: 2px;
+  }
+  .resto { background: #dfe4e9; }
+  .imposto { background: var(--marcador); outline: 1px solid #e6c400; }
+  .legenda {
+    margin: 0.6rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .legenda li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.8rem;
+    padding: 0.35rem 0;
+    border-bottom: 1px dashed var(--linha);
+  }
+  .legenda li:last-child { border-bottom: 0; }
+  .valor { white-space: nowrap; }
+  .soma {
+    display: flex;
+    justify-content: space-between;
+    margin: 0.9rem 0 0;
+    font-weight: 600;
+  }
+  mark {
+    background: linear-gradient(transparent 12%, var(--marcador) 12%, var(--marcador) 88%, transparent 88%);
+    padding: 0 0.2em;
+    color: inherit;
+    font-weight: 600;
+  }
+  .conta { margin: 0.2rem 0 0; color: var(--cinza); font-size: 0.82rem; }
+  figcaption {
+    max-width: 25rem;
+    color: var(--cinza);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+</style>
