@@ -142,7 +142,7 @@ const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patr
     <nav class="caminho"><a href="/">O dia</a></nav>
     <div class={comPapel.includes(ficha.id) ? "topo com-papel" : "topo"}>
     <header class="cabeca">
-      <h1>{ligaTexto(ficha.nome_simples)}</h1>
+      <h1 class={ficha.nome_simples.split(" ").some((p) => p.length > 8) ? "palavra-longa" : undefined}>{ligaTexto(ficha.nome_simples)}</h1>
       {ficha.nome_oficial !== ficha.nome_simples && (
         <p class="oficial">{ligaTexto(ficha.nome_oficial)}</p>
       )}
@@ -207,7 +207,7 @@ const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patr
           .filter((numero) => !(ficha.id === "irs" && (numero.id.endsWith("-taxa") || numero.id.endsWith("-limite"))))
           .map((numero) => (
           <li class="numero">
-            <p class="valor"><mark>{mostraValor(numero.valor)}{" "}<span class="unidade">{ligaTexto(numero.unidade)}</span></mark></p>
+            <p class={mostraValor(numero.valor).length > 7 ? "valor longo" : "valor"}><mark>{mostraValor(numero.valor)}{" "}<span class="unidade">{ligaTexto(numero.unidade)}</span></mark></p>
             <p class="rotulo">{ligaTexto(numero.rotulo)}</p>
             {numero.exemplo && <p class="exemplo">{ligaTexto(numero.exemplo.texto)}</p>}
             {numero.tipo === "calculado" && numero.conta && (
@@ -312,6 +312,8 @@ const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patr
     letter-spacing: -0.045em;
     font-variation-settings: "wdth" 85;
   }
+  /* «Segurança» (9 letras) não cabe a 360 em 4rem e alarga a coluna: encolhe só quando há palavra longa. */
+  h1.palavra-longa { font-size: clamp(3.2rem, 16vw, 8.5rem); }
   .oficial { margin: 0.8rem 0 0; color: var(--cinza); font-size: 1.05rem; }
   .entrada { margin: 1.4rem 0 0; font-size: 1.45rem; line-height: 1.35; font-weight: 500; }
   h2 {
@@ -371,7 +373,7 @@ const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patr
     grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
   }
   .numeros li + li { margin-top: 0; }
-  .numero { background: var(--papel-branco); padding: 1.3rem; border-radius: 3px; }
+  .numero { background: var(--papel-branco); padding: 1.3rem; border-radius: 3px; container-type: inline-size; }
   .valor { margin: 0 0 0.4rem; font-size: 3.2rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
   .valor mark {
     background: linear-gradient(transparent 55%, var(--marcador) 55%, var(--marcador) 92%, transparent 92%);
@@ -379,6 +381,8 @@ const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patr
     padding: 0 0.08em;
   }
   .unidade { font-size: 0.5em; font-weight: 700; }
+  /* Valor comprido («2,271654 fator», ~6,7em): num cartão estreito encolhe até caber inteiro. */
+  @container (max-width: 24rem) { .valor.longo { font-size: min(3.2rem, 14cqi); } }
   .rotulo { font-weight: 600; }
   .exemplo { color: var(--cinza); }
   .conta { font-family: var(--mono); font-size: 0.85rem; }
