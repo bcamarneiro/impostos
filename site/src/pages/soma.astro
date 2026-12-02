@@ -2,7 +2,6 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import BarraCusto from "../components/BarraCusto.astro";
 import Base from "../layouts/Base.astro";
 import { ligaTexto, mostraValor } from "../lib/formato";
 
@@ -66,53 +65,96 @@ function comLigacoes(frase: string): { texto: string; destino?: string }[] {
     return { texto: destino ? referencia[1] : parte, destino };
   });
 }
+const valorDe = (id: string): number => {
+  const numero = soma.numeros.find((cada) => cada.id === id);
+  if (!numero) throw new Error(`Falta o número ${id}.`);
+  return numero.valor;
+};
+const colunas = [
+  { id: "minimo", nome: "Salário mínimo" },
+  { id: "regular", nome: "Salário regular" },
+  { id: "dobro", nome: "O dobro do regular" },
+].map((coluna) => {
+  const sai = valorDe(`soma-${coluna.id}`);
+  const custo = valorDe(`soma-${coluna.id}-custo`);
+  const empresa = valorDe(`soma-${coluna.id}-empresa`);
+  const por100 = valorDe(`soma-${coluna.id}-por-100`);
+  return {
+    ...coluna, sai, custo, empresa, por100,
+    // alturas em % do custo total: o que sai do salário, a parte do patrão, o resto
+    teu: (sai / custo) * 100,
+    patrao: ((empresa - sai) / custo) * 100,
+  };
+});
+const euros = (v: number) => `${mostraValor(v)}\u00a0€`;
 ---
 
 <Base titulo={ligaTexto(soma.titulo)}>
-  <article>
+  <article class="soma">
     <h1>{ligaTexto(soma.titulo)}</h1>
-    {soma.texto.map((frase) => (
-      <p>
-        {comLigacoes(frase).map((parte) =>
-          parte.destino ? (
-            <Fragment>«<a href={parte.destino}>{ligaTexto(parte.texto)}</a>»</Fragment>
-          ) : (
-            ligaTexto(parte.texto)
-          )
-        )}
-      </p>
-    ))}
+    <p class="entrada">{ligaTexto(soma.texto[0])}</p>
 
-    <section>
-      <h2>Os números</h2>
-      <ul>
+    <section class="tres" aria-label="De cada 100 € que o trabalho custa à empresa">
+      {colunas.map((c) => (
+        <figure class="coluna">
+          <figcaption class="nome">{c.nome}</figcaption>
+          <p class="grande"><mark>{euros(c.por100)}</mark></p>
+          <p class="de100">de cada 100{"\u00a0"}€ saem antes de te cair na conta</p>
+          <div class="pilha" aria-hidden="true">
+            <span class="fica" style={`flex-grow: ${100 - c.teu - c.patrao}`}><b>cai na conta</b></span>
+            <span class="teu" style={`flex-grow: ${c.teu}`}><b>do teu salário</b></span>
+            <span class="patrao" style={`flex-grow: ${c.patrao}`}><b>do patrão</b></span>
+          </div>
+          <dl class="contas">
+            <dt>Custa à empresa</dt><dd>{euros(c.custo)}</dd>
+            <dt>Sai antes da conta</dt><dd>{euros(c.empresa)}</dd>
+            <dt>Disso, do teu salário</dt><dd>{euros(c.sai)}</dd>
+          </dl>
+        </figure>
+      ))}
+    </section>
+    <p class="leitura">Do salário mínimo ao dobro do regular, a fatia passa de {euros(colunas[0].por100)} para {euros(colunas[2].por100)} em cada 100{"\u00a0"}€.</p>
+
+    <details class="tudo">
+      <summary>O que entra e o que fica de fora</summary>
+      {soma.texto.slice(1).map((frase) => (
+        <p>
+          {comLigacoes(frase).map((parte) =>
+            parte.destino ? (
+              <Fragment>«<a href={parte.destino}>{ligaTexto(parte.texto)}</a>»</Fragment>
+            ) : (
+              ligaTexto(parte.texto)
+            )
+          )}
+        </p>
+      ))}
+    </details>
+
+    <details class="tudo">
+      <summary>Ver as contas</summary>
+      <ul class="lista">
         {soma.numeros.map((numero) => (
-          <Fragment>
-            <li class={numero.id === "soma-regular-por-100" ? "destaque" : undefined}>
-              <p class="rotulo">{ligaTexto(numero.rotulo)}</p>
-              <p class="valor">{mostraValor(numero.valor)}{"\u00a0"}<span class="unidade">{ligaTexto(numero.unidade)}</span></p>
-              <p class="quando">{numero.ano} · {ligaTexto(numero.ambito)}</p>
-              {numero.conta && <p class="conta">{ligaTexto(numero.conta)}</p>}
-              {numero.parcelas && (
-                <ul class="parcelas">
-                  {numero.parcelas.map((parcela) => {
-                    const p = parcelaDe(parcela);
-                    return <li>{mostraValor(p.valor)}{"\u00a0"}{ligaTexto(p.unidade)} — {ligaTexto(p.rotulo)}</li>;
-                  })}
-                </ul>
-              )}
-            </li>
-            {numero.id === "soma-regular-por-100" && (
-              <li class="com-barra"><BarraCusto caso={casoMedio} /></li>
+          <li>
+            <p class="rotulo">{ligaTexto(numero.rotulo)}</p>
+            <p class="valor">{mostraValor(numero.valor)}{"\u00a0"}<span class="unidade">{ligaTexto(numero.unidade)}</span></p>
+            <p class="quando">{numero.ano}, {ligaTexto(numero.ambito)}</p>
+            {numero.conta && <p class="conta">{ligaTexto(numero.conta)}</p>}
+            {numero.parcelas && (
+              <ul class="parcelas">
+                {numero.parcelas.map((parcela) => {
+                  const p = parcelaDe(parcela);
+                  return <li>{mostraValor(p.valor)}{"\u00a0"}{ligaTexto(p.unidade)}: {ligaTexto(p.rotulo)}</li>;
+                })}
+              </ul>
             )}
-          </Fragment>
+          </li>
         ))}
       </ul>
-    </section>
+    </details>
 
-    <section>
-      <h2>Glossário</h2>
-      <dl>
+    <details class="tudo">
+      <summary>Palavras</summary>
+      <dl class="glossario">
         {soma.glossario.map((entrada) => (
           <Fragment>
             <dt>{ligaTexto(entrada.termo)}</dt>
@@ -120,112 +162,74 @@ function comLigacoes(frase: string): { texto: string; destino?: string }[] {
           </Fragment>
         ))}
       </dl>
-    </section>
+    </details>
   </article>
 </Base>
 
 <style>
-  /* a soma no aspecto novo, como o método e o quem-faz: o título pesado
-     da ficha e as secções em blocos brancos com sombra */
-  h1 {
+  .soma h1 {
     margin: 0;
-    font-size: clamp(2.8rem, 10vw, 5rem);
+    font-size: clamp(2.6rem, 9vw, 5rem);
     font-weight: 800;
     line-height: 0.92;
-    letter-spacing: -0.045em;
-    max-width: 18ch;
-    text-wrap: balance;
+    letter-spacing: -0.04em;
+    max-width: 16ch;
   }
-  section {
-    margin: 2.5rem 0 0;
+  .soma .entrada { margin-top: 1.4rem; }
+  .tres {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+  .coluna {
+    margin: 0;
+    padding: 1.4rem 1.3rem 1.2rem;
     background: var(--papel-branco);
     border-radius: 3px;
-    padding: 1.3rem;
-    box-shadow: 0 1px 0 #c3cad1, 0 14px 30px -18px #1b243066;
+    display: grid;
+    gap: 0.4rem;
   }
-  h2 {
-    margin: 0;
-    font-size: var(--t4);
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
+  .nome { font-weight: 700; font-size: 1.1rem; }
+  .grande { margin: 0; font-size: 3.6rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+  .grande mark {
+    background: linear-gradient(transparent 55%, var(--marcador) 55%, var(--marcador) 92%, transparent 92%);
+    color: inherit;
   }
-  p,
-  dd {
-    max-width: 32rem;
+  .de100 { margin: 0 0 0.6rem; color: var(--cinza); }
+  .pilha {
+    display: flex;
+    flex-direction: column;
+    height: 16rem;
+    border: 1.5px solid var(--tinta);
+    border-radius: 3px;
+    overflow: hidden;
+    font-family: var(--mono);
+    font-size: 0.8rem;
   }
-  ul {
-    margin: var(--esp2) 0 0;
-    padding: 0;
-    list-style: none;
+  .pilha span { display: flex; align-items: flex-end; padding: 0 0.6rem 0.35rem; min-height: 0; }
+  .pilha b { font-weight: 600; white-space: nowrap; }
+  .fica { background: #eef1f4; color: var(--cinza); }
+  .teu { background: var(--marcador); border-top: 1.5px solid var(--tinta); }
+  .patrao { background: #ffd000; border-top: 1px dashed var(--tinta); }
+  .contas {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.25rem 1rem;
+    margin: 0.8rem 0 0;
+    font-family: var(--mono);
+    font-size: 0.85rem;
   }
-  li {
-    margin: var(--esp2) 0 0;
-    max-width: 30rem;
-    padding-left: 1.15rem;
-    border-left: 2px solid var(--linha);
-  }
-  .rotulo {
-    margin: 0;
-    color: var(--cinza);
-    font-size: var(--t2);
-    line-height: 1.5;
-  }
-  .valor {
-    margin: 0.35rem 0 0;
-    font-family: var(--serif);
-    font-size: var(--t5);
-    line-height: 1.1;
-  }
-  .unidade {
-    color: var(--cinza);
-    font-family: var(--sans);
-    font-size: var(--t2);
-  }
-  .quando {
-    margin: 0.35rem 0 0;
-    color: var(--cinza);
-    font-size: var(--t2);
-    line-height: 1.5;
-  }
-  .conta {
-    margin: 0.45rem 0 0;
-    color: var(--cinza);
-    font-size: var(--t2);
-    line-height: 1.5;
-  }
-  .parcelas {
-    margin: 0.45rem 0 0;
-    max-width: 32rem;
-    color: var(--cinza);
-    font-size: var(--t2);
-    line-height: 1.5;
-  }
-  .parcelas li {
-    margin: 0.25rem 0 0;
-    padding-left: 0;
-    border-left: 0;
-  }
-  dl dt {
-    margin: var(--esp2) 0 0;
-    font-weight: 600;
-    line-height: 1.4;
-  }
-  dl dd {
-    margin: 0.25rem 0 0 1.25rem;
-    line-height: 1.5;
-  }
-  /* o campo amarelo (sol) do desenho aprovado: destaque num só número,
-     o de cada 100 € que a empresa paga com o salário de referência */
-  li.destaque {
-    background: var(--sol);
-    border-radius: 0.125rem;
-    padding-right: var(--esp2);
-  }
-  /* a barra do custo junto ao destaque: sem o traço da lista */
-  li.com-barra {
-    max-width: none;
-    padding-left: 0;
-    border-left: 0;
-  }
+  .contas dd { margin: 0; font-weight: 600; text-align: right; }
+  .leitura { margin: 1.4rem 0 0; font-size: 1.2rem; font-weight: 500; max-width: 40rem; }
+  .lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2rem; }
+  .lista li + li { margin-top: 0; }
+  .lista p { margin: 0 0 0.25rem; }
+  .lista .rotulo { color: var(--cinza); }
+  .lista .valor { font-size: 1.5rem; font-weight: 700; }
+  .lista .unidade { font-size: 0.6em; }
+  .lista .quando, .lista .conta, .parcelas { font-size: 0.85rem; color: var(--cinza); }
+  .parcelas { margin: 0.2rem 0 0; padding-left: 1rem; }
+  .glossario dt { font-weight: 700; }
+  .glossario dd { margin: 0 0 0.6rem; }
 </style>
