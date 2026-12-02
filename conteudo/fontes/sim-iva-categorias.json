@@ -1,0 +1,217 @@
+{
+  "tipo": "fontes",
+  "id": "sim-iva-categorias",
+  "numeros": [
+    {
+      "id": "iva-taxa-reduzida",
+      "rotulo": "Taxa reduzida do IVA no continente (lista I do CIVA)",
+      "unidade": "%",
+      "valor": 6,
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "CIVA, art. 18.º, n.º 1, al. a)",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/pages/iva18.aspx",
+      "consultado": "2026-12-02",
+      "citacao": "a) Para as importações, transmissões de bens e prestações de serviços constantes da lista I anexa a este diploma, a taxa de 6%"
+    },
+    {
+      "id": "iva-taxa-intermedia",
+      "rotulo": "Taxa intermédia do IVA no continente (lista II do CIVA)",
+      "unidade": "%",
+      "valor": 13,
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "CIVA, art. 18.º, n.º 1, al. b)",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/pages/iva18.aspx",
+      "consultado": "2026-12-02",
+      "citacao": "b) Para as importações, transmissões de bens e prestações de serviços constantes da lista II anexa a este diploma, a taxa de 13%"
+    },
+    {
+      "id": "iva-taxa-normal",
+      "rotulo": "Taxa normal do IVA no continente (o que não está nas listas)",
+      "unidade": "%",
+      "valor": 23,
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "CIVA, art. 18.º, n.º 1, al. c)",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/pages/iva18.aspx",
+      "consultado": "2026-12-02",
+      "citacao": "c) Para as restantes importações, transmissões de bens e prestações de serviços, a taxa de 23%"
+    },
+    {
+      "id": "iva-isento",
+      "rotulo": "Operações isentas de IVA (taxa 0)",
+      "unidade": "%",
+      "valor": 0,
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "CIVA, art. 9.º",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/pages/iva9.aspx",
+      "consultado": "2026-12-02",
+      "citacao": "Estão isentas do imposto:"
+    },
+    {
+      "id": "iva-cat-01",
+      "rotulo": "IVA médio dos produtos alimentares e bebidas não alcoólicas",
+      "unidade": "%",
+      "valor": 11.8,
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "conta": "Mistura de três taxas, com pesos estimados (não são oficiais): 60% a 6% (lista I: pão, leite, ovos, carnes, peixe, fruta, legumes, azeite, água da rede) + 10% a 13% (lista II: águas minerais, óleos alimentares, refeições prontas) + 30% a 23% (fora das listas: café, chocolate, pastelaria, enchidos, refrigerantes). 0,6×6 + 0,1×13 + 0,3×23 = 11,8. Referência oficial dos pesos: AT, Relatório de Avaliação da Despesa Fiscal em Portugal (junho de 2025), tabela 20: dos géneros alimentícios, 52,5% da quota de consumo a 6%, 6,3% a 13% e 40,8% a 23% (agregado que inclui bebidas alcoólicas). A taxa zero do cesto básico terminou a 1 de abril de 2024.",
+      "parcelas": ["iva-taxa-reduzida", "iva-taxa-intermedia", "iva-taxa-normal"]
+    },
+    {
+      "id": "iva-cat-02",
+      "rotulo": "IVA médio das bebidas alcoólicas, tabaco e narcóticos",
+      "unidade": "%",
+      "valor": 22,
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "conta": "Pesos estimados (não são oficiais): tabaco 60% e restantes bebidas alcoólicas 30% a 23% (não estão nas listas); vinhos comuns 10% a 13% (lista II, verba 1.10). 0,9×23 + 0,1×13 = 22,0. Narcóticos: mercado ilícito, sem IVA, peso nulo.",
+      "parcelas": ["iva-taxa-normal", "iva-taxa-intermedia"]
+    },
+    {
+      "id": "iva-cat-03",
+      "rotulo": "IVA do vestuário e calçado",
+      "unidade": "%",
+      "valor": 23,
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "CIVA, art. 18.º, n.º 1, al. c): vestuário e calçado não constam das listas I e II",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/pages/iva18.aspx",
+      "consultado": "2026-12-02",
+      "citacao": "c) Para as restantes importações, transmissões de bens e prestações de serviços, a taxa de 23%"
+    },
+    {
+      "id": "iva-cat-04",
+      "rotulo": "IVA médio da habitação, água, eletricidade e gás",
+      "unidade": "%",
+      "valor": 3.3,
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "conta": "Pesos estimados (não são oficiais): rendas 72% a 0 (locação de imóveis isenta, art. 9.º, n.º 29 do CIVA; a renda imputada dos proprietários não paga IVA) + eletricidade 14% a 9,4 (consumo típico de 250 kWh por mês: 200 kWh a 6%, verba 2.38 da lista I, e 50 kWh a 23%) + água 4% a 6 (verba 1.7 da lista I) + saneamento e resíduos 2% a 0 (não sujeitos, art. 2.º, n.º 2) + gás natural 5% a 22 (energia a 23%, parte fixa a 6%) + outros combustíveis 3% a 23. 0,14×9,4 + 0,04×6 + 0,05×22 + 0,03×23 = 3,3.",
+      "parcelas": ["iva-isento", "iva-taxa-reduzida", "iva-taxa-normal"]
+    },
+    {
+      "id": "iva-cat-05",
+      "rotulo": "IVA médio dos acessórios para o lar e da manutenção da casa",
+      "unidade": "%",
+      "valor": 22.5,
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "conta": "Pesos estimados (não são oficiais): 97% a 23% (mobiliário, eletrodomésticos e produtos de limpeza não estão nas listas) + 3% a 6% (reparação de aparelhos domésticos, verba 2.36 da lista I). 0,97×23 + 0,03×6 = 22,5.",
+      "parcelas": ["iva-taxa-normal", "iva-taxa-reduzida"]
+    },
+    {
+      "id": "iva-cat-06",
+      "rotulo": "IVA médio da saúde",
+      "unidade": "%",
+      "valor": 4.5,
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "conta": "Pesos estimados (não são oficiais): 55% a 6% (medicamentos, fraldas, lentes e aparelhos ortopédicos, verbas 2.5 e 2.6 da lista I) + 40% a 0 (serviços médicos e hospitalares isentos, art. 9.º, n.os 1 e 2) + 5% a 23% (vitaminas e restantes produtos). 0,55×6 + 0,05×23 = 4,5.",
+      "parcelas": ["iva-taxa-reduzida", "iva-isento", "iva-taxa-normal"]
+    },
+    {
+      "id": "iva-cat-07",
+      "rotulo": "IVA médio dos transportes",
+      "unidade": "%",
+      "valor": 21.5,
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "conta": "Pesos em euros do INE (Inquérito às Despesas das Famílias 2022/2023, despesa média anual por agregado): aquisição de veículos 852 € + utilização de equipamento (combustíveis e manutenção) 1 782 € + transporte de bens 7 € a 23%; transporte de passageiros 246 € a 6% (lista I, verba 2.14). (2 641×23 + 246×6) / 2 888 = 21,5. Estimativa declarada: as bicicletas (6%, verba 2.31) estão dentro dos veículos e não foram separadas.",
+      "parcelas": ["iva-taxa-normal", "iva-taxa-reduzida"]
+    },
+    {
+      "id": "iva-cat-08",
+      "rotulo": "IVA da informação e comunicação",
+      "unidade": "%",
+      "valor": 23,
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "CIVA, art. 18.º, n.º 1, al. c): equipamento, software, telecomunicações e streaming não têm verba nas listas I e II",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/pages/iva18.aspx",
+      "consultado": "2026-12-02",
+      "citacao": "c) Para as restantes importações, transmissões de bens e prestações de serviços, a taxa de 23%"
+    },
+    {
+      "id": "iva-cat-09",
+      "rotulo": "IVA médio do lazer, recreação e cultura",
+      "unidade": "%",
+      "valor": 15.6,
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "conta": "Pesos em euros do INE (IDF 2022/2023) com estimativas declaradas (não são oficiais): bens recreativos duradouros e culturais 54 €, outros bens recreativos 46 € e jardinagem e animais de estimação 141 € a 23%; serviços recreativos 279 € (estimativa: 60% ginásios e desporto a 23%, 40% entradas a 6%, verba 2.32 da lista I) = 16,2%; serviços culturais 27 € a 6%; jornais, livros e papelaria 89 € (estimativa: 7%, verba 2.1 da lista I, papelaria a 23%); férias organizadas 159 € (estimativa: 10%, o IVA das agências de viagens é só sobre a margem, Decreto-Lei n.º 221/85). (54×23 + 46×23 + 141×23 + 279×16,2 + 27×6 + 89×7 + 159×10) / 795 = 15,6, com banda de 14 a 17% conforme as estimativas. O INE publica «x» no valor de 54 €: é o resto da divisão.",
+      "parcelas": ["iva-taxa-normal", "iva-taxa-reduzida"]
+    },
+    {
+      "id": "iva-cat-10",
+      "rotulo": "IVA da educação (ensino isento)",
+      "unidade": "%",
+      "valor": 0,
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "CIVA, art. 9.º, n.os 9 e 11: o ensino nos estabelecimentos do Sistema Nacional de Educação e as lições de ensino escolar ou superior estão isentos",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/pages/iva9.aspx",
+      "consultado": "2026-12-02",
+      "citacao": [
+        "Estão isentas do imposto:",
+        "9) As prestações de serviços que tenham por objecto o ensino",
+        "11) As prestações de serviços que consistam em lições ministradas sobre matérias do ensino escolar ou superior"
+      ]
+    },
+    {
+      "id": "iva-cat-11",
+      "rotulo": "IVA médio de restaurantes e alojamento",
+      "unidade": "%",
+      "valor": 12.4,
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "conta": "Pesos em euros do INE (IDF 2022/2023): restauração 1 865 € a 13% (lista II, verba 3.1) + alojamento 181 € a 6% (lista I, verba 2.17). (1 865×13 + 181×6) / 2 046 = 12,4. Estimativa declarada: as bebidas alcoólicas e os refrigerantes no restaurante pagam 23% e não foram separados.",
+      "parcelas": ["iva-taxa-intermedia", "iva-taxa-reduzida"]
+    },
+    {
+      "id": "iva-cat-12",
+      "rotulo": "IVA dos seguros e serviços financeiros (isentos)",
+      "unidade": "%",
+      "valor": 0,
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "CIVA, art. 9.º, n.os 27 e 28: as operações de seguro e as operações bancárias e financeiras estão isentas",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/civa_rep/pages/iva9.aspx",
+      "consultado": "2026-12-02",
+      "citacao": [
+        "Estão isentas do imposto:",
+        "28) As operações de seguro e resseguro, bem como as prestações de serviços conexas efectuadas pelos corretores e intermediários de seguro",
+        "c) As operações, compreendendo a negociação, relativas a depósitos de fundos, contas correntes, pagamentos, transferências, recebimentos, cheques, efeitos de comércio e afins"
+      ]
+    },
+    {
+      "id": "iva-cat-13",
+      "rotulo": "IVA médio dos cuidados pessoais e bens diversos",
+      "unidade": "%",
+      "valor": 17,
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "conta": "Pesos em euros do INE (IDF 2022/2023): cuidados pessoais 497 € + artigos pessoais 37 € + outros serviços 94 € a 23% (cabeleireiros, cosméticos, joias: sem verba nas listas); proteção social 221 € isenta (art. 9.º, n.º 7). 628×23 / 850 = 17,0. Estimativa declarada: os funerais, isentos (art. 9.º, n.º 26), estão dentro dos outros serviços e não foram separados.",
+      "parcelas": ["iva-taxa-normal", "iva-isento"]
+    }
+  ]
+}
