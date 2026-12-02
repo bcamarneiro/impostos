@@ -379,6 +379,33 @@
         "sim-irs-deducao-vezes-ias",
         "sim-irs-ias"
       ]
+    },
+    {
+      "id": "sim-irs-minimo-12880",
+      "rotulo": "Valor fixo do mínimo de existência do IRS (valor de referência) para 2026",
+      "valor": 12880,
+      "unidade": "€",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Código do IRS, art. 70.º, n.º 1, com o valor da Lei n.º 73-A/2025, de 30 de dezembro (Orçamento do Estado para 2026)",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs70.aspx",
+      "consultado": "2026-12-02",
+      "citacao": "O valor de referência do mínimo de existência é igual ao maior valor entre 12 880 € e 1,5 × 14 × IAS."
+    },
+    {
+      "id": "sim-irs-minimo-referencia",
+      "rotulo": "Valor de referência do mínimo de existência do IRS em 2026",
+      "valor": 12880,
+      "unidade": "€",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "conta": "o maior valor entre os 12 880 € fixos e 1,5 × 14 × IAS de 2026 (1,5 × 14 × 537,13 € = 11 279,73 €) — fica 12 880 €",
+      "parcelas": [
+        "sim-irs-minimo-12880",
+        "sim-irs-ias"
+      ]
     }
   ],
   "destino": {
