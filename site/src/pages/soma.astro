@@ -125,30 +125,30 @@ function comLigacoes(frase: string): { texto: string; destino?: string }[] {
 </Base>
 
 <style>
-  /* A soma no desenho aprovado: os mesmos títulos, valores, notas e datas
-     das páginas da escada, das fichas e da despesa. */
+  /* a soma no aspecto novo, como o método e o quem-faz: o título pesado
+     da ficha e as secções em blocos brancos com sombra */
   h1 {
     margin: 0;
-    font-family: var(--serif);
-    font-size: var(--t6);
-    font-weight: 400;
-    line-height: 1.05;
-    letter-spacing: -0.015em;
+    font-size: clamp(2.8rem, 10vw, 5rem);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
     max-width: 18ch;
     text-wrap: balance;
   }
   section {
-    margin: var(--esp3) 0 0;
-    border-top: 1px solid var(--linha);
-    padding-top: var(--esp2);
+    margin: 2.5rem 0 0;
+    background: var(--papel-branco);
+    border-radius: 3px;
+    padding: 1.3rem;
+    box-shadow: 0 1px 0 #c3cad1, 0 14px 30px -18px #1b243066;
   }
   h2 {
     margin: 0;
-    font-family: var(--serif);
     font-size: var(--t4);
-    font-weight: 400;
-    line-height: 1.15;
-    letter-spacing: -0.01em;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
   }
   p,
   dd {
