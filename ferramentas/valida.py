@@ -78,6 +78,16 @@ def formas_do_valor(valor):
     return formas
 
 
+ISENCAO = re.compile(r"\bisen(?:to|ta|tos|tas|ção|ções)\b", re.IGNORECASE)
+
+
+def citacao_declara_isencao(citacao):
+    """Para valor 0: a lei isenta sem escrever «0 %» (CIVA art. 9.º, 02/12)."""
+    if isinstance(citacao, list):
+        return any(isinstance(t, str) and citacao_declara_isencao(t) for t in citacao)
+    return isinstance(citacao, str) and bool(ISENCAO.search(citacao))
+
+
 def citacao_tem_valor(citacao, valor):
     """`citacao` é um texto ou uma lista de textos; o valor está em pelo menos um."""
     if isinstance(citacao, list):
@@ -278,7 +288,12 @@ def confere_numero(n, p, ids, regras, erros, parcelas_verifica=None):
             erros.append((f"{p}.consultado", "tem de ser uma data AAAA-MM-DD"))
         if citacao_ok(n.get("citacao"), f"{p}.citacao", regras, erros):
             if valor_ok and not citacao_tem_valor(n["citacao"], v):
-                erros.append((f"{p}.citacao", f"não contém o valor {v}"))
+                if v == 0 and citacao_declara_isencao(n["citacao"]):
+                    pass
+                elif v == 0:
+                    erros.append((f"{p}.citacao", "não contém o valor 0 nem declara a isenção"))
+                else:
+                    erros.append((f"{p}.citacao", f"não contém o valor {v}"))
     elif tipo == "calculado":
         if not texto_ok(n.get("conta")):
             erros.append((f"{p}.conta", "falta"))

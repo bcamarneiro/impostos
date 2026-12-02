@@ -1064,3 +1064,24 @@ def test_soma_parcela_que_nao_existe_nao_conta_como_valor_a_menos(tmp_path):
     erros = erros_da_soma(tmp_path, soma_com(110, ["escada:degrau-a", "escada:nao-existe"]))
     assert any(e.startswith("numeros[1].parcelas") and "nao-existe" in e for e in erros), erros
     assert nao_batem(erros) == [], erros
+
+
+def test_valor_zero_aceita_citacao_de_isencao(tmp_path, ficha):
+    """02/12: o IVA do ensino e dos seguros é 0 porque a lei os isenta (CIVA
+    art. 9.º); nenhuma página oficial escreve «0 %». Só para valor 0, uma
+    citação que declare a isenção vale como a do valor."""
+    casos = [
+        (0, "Estão isentas do imposto as prestações de serviços que tenham por objecto o ensino", True),
+        (0, "isentos de imposto os seguros e operações de resseguro", True),
+        (0, "Estão sujeitas a imposto as prestações de serviços de ensino", False),
+        (6, "Estão isentas do imposto as prestações de serviços de ensino", False),
+    ]
+    for valor, citacao, passa in casos:
+        ficha["numeros"][0]["valor"] = valor
+        ficha["numeros"][0]["citacao"] = citacao
+        erros = [e for e in sem_caminho(problemas(tmp_path, ficha)) if "citacao" in e]
+        assert (erros == []) is passa, f"valor {valor} em «{citacao}»: devia {'passar' if passa else 'falhar'}, deu {erros}"
+    ficha["numeros"][0]["valor"] = 0
+    ficha["numeros"][0]["citacao"] = "Estão sujeitas a imposto as prestações de serviços de ensino"
+    erros = [e for e in sem_caminho(problemas(tmp_path, ficha)) if "citacao" in e]
+    assert any("nem declara a isenção" in e for e in erros), erros
