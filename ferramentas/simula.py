@@ -131,8 +131,13 @@ def calcula(salario_mensal, tenho_carro=False, tenho_casa=False):
     r = calcula_salario(salario_mensal)
     liquido = r["liquido"]
     quintil = _quintil(liquido)
-    # poupança = max(0, 1 − despesa do quintil ÷ líquido), razão 0–1 com 4 casas
-    poupanca = max(D(0), D(1) - DESPESA_QUINTIL[quintil - 1] / liquido).quantize(D("0.0001"), ROUND_HALF_UP)
+    # poupança = max(0, 1 − despesa do quintil ÷ líquido), razão 0–1 com 4 casas.
+    # Pressuposto: a pessoa é um agregado de uma pessoa (adulto equivalente = 1).
+    # Sem líquido positivo a poupança não se define: fica 0.
+    if liquido <= 0:
+        poupanca = D(0)
+    else:
+        poupanca = max(D(0), D(1) - DESPESA_QUINTIL[quintil - 1] / liquido).quantize(D("0.0001"), ROUND_HALF_UP)
     gasto = liquido * (1 - poupanca)
     iva = sum(
         (gasto * (peso / 100) * (_IVA["iva-cat-" + cat] / 100)
