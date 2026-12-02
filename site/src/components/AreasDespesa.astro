@@ -34,7 +34,14 @@ const quadrados = onze.map((numero) => {
     valor: numero.valor,
     unidade: numero.unidade,
     marcado: false,
+    ref: 0,
   };
+});
+// Os que não cabem dentro do quadrado levam um número ao lado e a legenda
+// por baixo do desenho (nome e valor), pela ordem em que aparecem.
+const pequenos = quadrados.filter((quadrado) => !quadrado.dentro);
+pequenos.forEach((quadrado, i) => {
+  quadrado.ref = i + 1;
 });
 // Os três maiores levam o valor a marcador.
 const ordem = [...quadrados.keys()].sort((a, b) => quadrados[b].valor - quadrados[a].valor);
@@ -55,20 +62,34 @@ const parteDeAjustes = ((100 * ajustes.valor) / total.valor).toFixed(1).replace(
           style={`--lado:${quadrado.lado}%`}
         >
           <div class="quadrado"></div>
-          <p class="rotulo">
-            <span class="nome">{ligaTexto(quadrado.nome)}</span>
-            <span class="valor">
-              {quadrado.marcado ? (
-                <mark>{mostraValor(quadrado.valor)}</mark>
-              ) : (
-                mostraValor(quadrado.valor)
-              )}
-              {"\u00a0"}<span class="unidade">{ligaTexto(quadrado.unidade)}</span>
-            </span>
-          </p>
+          {quadrado.dentro ? (
+            <p class="rotulo">
+              <span class="nome">{ligaTexto(quadrado.nome)}</span>
+              <span class="valor">
+                {quadrado.marcado ? (
+                  <mark>{mostraValor(quadrado.valor)}</mark>
+                ) : (
+                  mostraValor(quadrado.valor)
+                )}
+                {"\u00a0"}<span class="unidade">{ligaTexto(quadrado.unidade)}</span>
+              </span>
+            </p>
+          ) : (
+            <span class="ref" aria-hidden="true">{quadrado.ref}</span>
+          )}
         </div>
       ))}
     </div>
+    <ol class="legenda">
+      {pequenos.map((quadrado) => (
+        <li value={quadrado.ref}>
+          <span class="nome">{ligaTexto(quadrado.nome)}</span>
+          <span class="valor">
+            {mostraValor(quadrado.valor)}{"\u00a0"}<span class="unidade">{ligaTexto(quadrado.unidade)}</span>
+          </span>
+        </li>
+      ))}
+    </ol>
   </div>
   <figcaption>
     A área de cada quadrado é proporcional à despesa da área; as onze somam o total:
@@ -88,7 +109,7 @@ const parteDeAjustes = ((100 * ajustes.valor) / total.valor).toFixed(1).replace(
   .papel {
     width: min(100%, 42rem);
     background: var(--papel-branco);
-    padding: 1.4rem 1.3rem 2rem;
+    padding: 1.4rem 1.3rem 3rem;
     color: var(--tinta);
     box-shadow: 0 1px 0 #c3cad1, 0 14px 30px -18px #1b243066;
     /* o rasgo do papel, tal e qual o talão */
@@ -146,13 +167,36 @@ const parteDeAjustes = ((100 * ajustes.valor) / total.valor).toFixed(1).replace(
     color: var(--tinta);
   }
   .lado {
-    margin-right: 9.5rem;
+    margin-right: 1.6rem;
   }
-  .lado .rotulo {
+  .ref {
     position: absolute;
-    left: calc(100% + 0.55rem);
+    left: calc(100% + 0.3rem);
     bottom: 0;
-    width: 8.5rem;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    line-height: 1;
+    font-weight: 600;
+    color: var(--papel-branco);
+  }
+  .legenda {
+    margin: 1.1rem 0 0;
+    padding: 0 0 0 1.8rem;
+    font-family: var(--mono);
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+  .legenda li {
+    padding: 0.2rem 0;
+  }
+  .legenda li::marker {
+    font-weight: 600;
+  }
+  .legenda .nome {
+    display: inline;
+  }
+  .legenda .nome::after {
+    content: " — ";
   }
   mark {
     background: linear-gradient(transparent 12%, var(--marcador) 12%, var(--marcador) 88%, transparent 88%);
