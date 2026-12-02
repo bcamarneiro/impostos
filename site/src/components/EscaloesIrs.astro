@@ -67,7 +67,15 @@ const degraus: Degrau[] = taxas.map((taxa, i) => {
       </li>
     ))}
   </ol>
-  <figcaption>A largura de cada degrau é a faixa de rendimento que ele cobre; a altura, a taxa. O último degrau não tem limite de cima.</figcaption>
+  <ol class="deitada" aria-hidden="true">
+    {degraus.map((d, i) => (
+      <li>
+        <span class="faixa">{d.limite ? `até ${mostraValor(d.limite.valor)}\u00a0${d.limite.unidade}` : `acima de ${mostraValor(degraus[i - 1]?.limite?.valor ?? 0)}\u00a0${degraus[i - 1]?.limite?.unidade ?? "€"}`}</span>
+        <span class="linha"><span class="cheio" style={`width: ${d.altura}%`}></span><mark>{mostraValor(d.taxa.valor)}{"\u00a0"}{d.taxa.unidade}</mark></span>
+      </li>
+    ))}
+  </ol>
+  <figcaption><span class="larga">A largura de cada degrau é a faixa de rendimento que ele cobre; a altura, a taxa. O último degrau não tem limite de cima.</span><span class="estreita">Cada linha é um escalão: até onde vai o rendimento e a taxa dessa faixa. Cada taxa só se aplica à sua faixa.</span></figcaption>
 </figure>
 
 <details class="lei">
@@ -145,13 +153,20 @@ const degraus: Degrau[] = taxas.map((taxa, i) => {
   }
   .degrau:nth-child(3n+2) .taxa { bottom: calc(100% + 1.55rem); }
   .degrau:nth-child(3n) .taxa { bottom: calc(100% + 2.85rem); }
+  /* No ecrã estreito os degraus deitam-se: uma linha por escalão, a
+     faixa de rendimento à esquerda e a taxa no fim da barra. Os rótulos
+     dos degraus estreitos tapavam-se (01/12, três tentativas). */
+  .deitada, .estreita { display: none; }
   @media (max-width: 40rem) {
-    .degraus { padding-top: 6.8rem; padding-left: 1.6rem; }
-    .degrau:nth-child(2) .taxa, .degrau:nth-child(6) .taxa, .degrau:nth-child(8) .taxa, .degrau:nth-child(9) .taxa { bottom: calc(100% + 0.25rem); }
-    .degrau:nth-child(1) .taxa, .degrau:nth-child(7) .taxa { bottom: calc(100% + 1.55rem); }
-    .degrau:nth-child(3) .taxa { bottom: calc(100% + 2.85rem); }
-    .degrau:nth-child(4) .taxa { bottom: calc(100% + 4.15rem); }
-    .degrau:nth-child(5) .taxa { bottom: calc(100% + 5.45rem); }
+    .degraus, .larga { display: none; }
+    .estreita { display: inline; }
+    .deitada { display: grid; gap: 0.45rem; list-style: none; margin: 0; padding: 0; }
+    .deitada li { display: grid; grid-template-columns: 7.2rem 1fr; gap: 0.6rem; align-items: center; font-size: 0.85rem; }
+    .deitada li + li { margin-top: 0; }
+    .faixa { color: var(--cinza); white-space: nowrap; }
+    .linha { display: flex; align-items: center; gap: 0.4rem; min-width: 0; }
+    .cheio { height: 0.9rem; background: var(--papel-branco); border: 1.5px solid var(--tinta); border-radius: 0 3px 3px 0; flex: none; max-width: calc(100% - 4.5rem); }
+    .linha mark { white-space: nowrap; }
   }
   .degrau:first-child .taxa { left: 0; transform: none; }
   .taxa .unidade { font-size: 1em; }
