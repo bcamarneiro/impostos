@@ -109,18 +109,19 @@ const degraus: Degrau[] = taxas.map((taxa, i) => {
     align-items: flex-end;
     height: 15rem;
     margin: 0;
-    padding: 0;
+    padding: 4.4rem 0 0;
+    box-sizing: content-box;
     list-style: none;
     border-bottom: 2px solid var(--tinta);
   }
-  .degrau { display: flex; align-items: flex-end; height: 100%; }
+  .degrau { display: flex; align-items: flex-end; height: 100%; position: relative; }
   .barra {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-end;
     width: 100%;
-    padding-bottom: 0.35rem;
+    position: relative;
     background: var(--papel-branco);
     border: 1.5px solid var(--tinta);
     border-bottom: none;
@@ -130,15 +131,31 @@ const degraus: Degrau[] = taxas.map((taxa, i) => {
     text-decoration: none;
     color: var(--tinta);
   }
+  /* a taxa, horizontal, por cima do degrau; num degrau estreito
+     alterna-se a altura para os vizinhos não se taparem */
   .taxa {
-    writing-mode: vertical-rl;
-    transform: rotate(180deg);
+    position: absolute;
+    bottom: calc(100% + 0.25rem);
+    left: 50%;
+    transform: translateX(-50%);
     white-space: nowrap;
-    font-size: 0.72rem;
+    font-size: 0.9rem;
     font-weight: 600;
-    line-height: 1;
+    line-height: 1.2;
   }
-  .emais { font-size: 0.68rem; font-weight: 600; white-space: nowrap; }
+  .degrau:nth-child(3n+2) .taxa { bottom: calc(100% + 1.55rem); }
+  .degrau:nth-child(3n) .taxa { bottom: calc(100% + 2.85rem); }
+  @media (max-width: 40rem) {
+    .degraus { padding-top: 6.8rem; }
+    .degrau:nth-child(2) .taxa, .degrau:nth-child(6) .taxa, .degrau:nth-child(8) .taxa, .degrau:nth-child(9) .taxa { bottom: calc(100% + 0.25rem); }
+    .degrau:nth-child(1) .taxa, .degrau:nth-child(7) .taxa { bottom: calc(100% + 1.55rem); }
+    .degrau:nth-child(3) .taxa { bottom: calc(100% + 2.85rem); }
+    .degrau:nth-child(4) .taxa { bottom: calc(100% + 4.15rem); }
+    .degrau:nth-child(5) .taxa { bottom: calc(100% + 5.45rem); }
+  }
+  .degrau:first-child .taxa { left: 0; transform: none; }
+  .taxa .unidade { font-size: 1em; }
+  .emais { font-size: 0.85rem; font-weight: 600; white-space: nowrap; padding-bottom: 0.35rem; }
   mark {
     background: linear-gradient(transparent 12%, var(--marcador) 12%, var(--marcador) 88%, transparent 88%);
     padding: 0 0.2em;
