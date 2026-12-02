@@ -118,9 +118,9 @@ const citacoesDe = (citacao: string | string[]): string[] =>
 
     {casos.map((caso) => (
       <section>
+        <h2>{ligaTexto(caso.rotulo)}</h2>
         <BarraCusto caso={caso} />
         <div class="caso-cabeca">
-          <h2>{ligaTexto(caso.rotulo)}</h2>
           <aside class="papel">
             <p class="rotulo">{ligaTexto(caso.salario.rotulo)}</p>
             <p class="valor">
@@ -140,7 +140,7 @@ const citacoesDe = (citacao: string | string[]): string[] =>
             )}
           </aside>
         </div>
-        <details class="contas">
+        <details class="tudo contas">
           <summary>Ver as contas</summary>
           <ul class="escada">
             {caso.degraus.map((degrau) => (
@@ -231,17 +231,14 @@ const citacoesDe = (citacao: string | string[]): string[] =>
     padding-left: 1.15rem;
     border-left: 2px solid var(--linha);
   }
-  /* o título de cada caso alinhado com o papel do salário ao lado,
-     como nas fichas */
-  .caso-cabeca {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 25rem;
-    gap: var(--esp3);
-    align-items: start;
-    margin-top: var(--esp2);
+  /* o título de cada caso fica em cima, alinhado à esquerda, e por baixo
+     dele a barra e o papel do salário */
+  section h2 {
+    margin: 0 0 var(--esp2);
+    text-align: left;
   }
-  .caso-cabeca h2 {
-    margin: 0;
+  .caso-cabeca {
+    margin-top: var(--esp2);
   }
   .papel {
     margin: 0;
@@ -297,32 +294,13 @@ const citacoesDe = (citacao: string | string[]): string[] =>
   .data {
     white-space: nowrap;
   }
-  /* as contas por extenso, fechadas por omissão: sem tocar, o que se
-     vê é a barra, o papel e uma frase por caso */
+  /* as contas por extenso, fechadas por omissão, com o estilo dos
+     outros «tudo» do Base; só o limite da largura é daqui */
   details.contas {
-    margin-top: var(--esp2);
     max-width: 30rem;
   }
-  details.contas summary {
-    display: inline-block;
-    cursor: pointer;
-    color: var(--tinta);
-    font-size: var(--t2);
-    line-height: 1.5;
-    text-decoration: underline;
-    text-decoration-color: var(--linha);
-    text-underline-offset: 0.2em;
-  }
-  details.contas[open] summary {
-    margin-bottom: var(--esp1);
-  }
-  @media (max-width: 48rem) {
-    .caso-cabeca {
-      grid-template-columns: 1fr;
-    }
-    .papel {
-      max-width: 30rem;
-    }
+  .papel {
+    max-width: 25rem;
   }
   /* a escada dos casos: o que o trabalho custa por cima, e cada
      degrau a descer, um passo para a direita, até à conta */
