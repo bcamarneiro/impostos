@@ -1,0 +1,65 @@
+{
+  "tipo": "fontes",
+  "id": "sim-referencias",
+  "numeros": [
+    {
+      "id": "predios-urbanos-liquidados",
+      "rotulo": "Nº de prédios urbanos na liquidação do IMI de 2024",
+      "unidade": "prédios",
+      "valor": 8408312,
+      "ano": 2026,
+      "ambito": "nacional",
+      "tipo": "oficial",
+      "fonte": "Autoridade Tributária, estatísticas do património: liquidações do IMI de 2020 a 2024",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/dgci/divulgacao/estatisticas/estatisticas_patrimonio/Documents/IMI_2020_a_2024_Mapa.pdf",
+      "consultado": "2026-12-02",
+      "citacao": [
+        "Quadro A IMI- Liquidação",
+        "Urbano 8 245 816 1 495,600 8 279 773 1 503,312 0,52 8 315 936 1 558,683 3,68 8 359 798 1 554,407 -0,27 8 408 312 1 629,879 4,86"
+      ]
+    },
+    {
+      "id": "coleta-im-i-urbana-2024",
+      "rotulo": "Coleta do IMI apurada nos prédios urbanos, em 2024",
+      "unidade": "milhões de euros",
+      "valor": 1629.879,
+      "ano": 2026,
+      "ambito": "nacional",
+      "tipo": "oficial",
+      "fonte": "Autoridade Tributária, estatísticas do património: liquidações do IMI de 2020 a 2024",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/dgci/divulgacao/estatisticas/estatisticas_patrimonio/Documents/IMI_2020_a_2024_Mapa.pdf",
+      "consultado": "2026-12-02",
+      "citacao": [
+        "Quadro A IMI- Liquidação",
+        "Urbano 8 245 816 1 495,600 8 279 773 1 503,312 0,52 8 315 936 1 558,683 3,68 8 359 798 1 554,407 -0,27 8 408 312 1 629,879 4,86"
+      ]
+    },
+    {
+      "id": "imi-medio-predio-urbano",
+      "rotulo": "IMI médio apurado por prédio urbano, em 2024",
+      "unidade": "euros por ano",
+      "valor": 193.84,
+      "ano": 2026,
+      "ambito": "nacional",
+      "tipo": "calculado",
+      "conta": "Coleta de 1 629,879 M€ = 1 629 879 000 €, dividida pelos 8 408 312 prédios urbanos liquidados: 1 629 879 000 / 8 408 312 = 193,84 € por prédio.",
+      "parcelas": ["predios-urbanos-liquidados", "coleta-im-i-urbana-2024"]
+    },
+    {
+      "id": "despesa-combustivel-072",
+      "rotulo": "Despesa média anual por agregado no grupo 072 «Utilização de equipamento para transporte pessoal», em Portugal, no IDF 2022/2023; a publicação não desagrega a linha 072.1 (combustíveis e lubrificantes), só o grupo 072",
+      "unidade": "euros por ano",
+      "valor": 1782,
+      "ano": 2026,
+      "ambito": "nacional",
+      "tipo": "oficial",
+      "fonte": "INE, Inquérito às Despesas das Famílias 2022/2023: publicação de 19 de junho de 2024",
+      "url": "https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=673102142&att_display=n&att_download=y",
+      "consultado": "2026-12-02",
+      "citacao": [
+        "Despesa total anual média por agregado, por divisão da",
+        "072 Utilização de equipamento para transporte pessoal 1 782 1 882 1 945 1 564 1 803 1 665 1 531 1 904"
+      ]
+    }
+  ]
+}
