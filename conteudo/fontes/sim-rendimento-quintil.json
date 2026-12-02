@@ -1,0 +1,104 @@
+{
+  "tipo": "fontes",
+  "id": "sim-rendimento-quintil",
+  "numeros": [
+    {
+      "id": "rendimento-q1-q2",
+      "rotulo": "Rendimento monetário líquido anual por adulto equivalente no corte entre o 1.º e o 2.º quintil (P20), ICOR 2025, rendimentos de 2024",
+      "unidade": "euros/ano",
+      "valor": 9572,
+      "ano": 2026,
+      "ambito": "nacional",
+      "tipo": "oficial",
+      "fonte": "INE, Dia Mundial da Justiça Social: nota de 20 de fevereiro de 2026",
+      "url": "https://www.ine.pt/ngt_server/attachfileu.jsp?att_display=n&att_download=y&look_parentBoui=777889292",
+      "consultado": "2026-12-02",
+      "citacao": "P20: 9 572"
+    },
+    {
+      "id": "rendimento-q2-q3",
+      "rotulo": "Rendimento monetário líquido anual por adulto equivalente no corte entre o 2.º e o 3.º quintil (P40), ICOR 2025, rendimentos de 2024",
+      "unidade": "euros/ano",
+      "valor": 12820,
+      "ano": 2026,
+      "ambito": "nacional",
+      "tipo": "oficial",
+      "fonte": "INE, Dia Mundial da Justiça Social: nota de 20 de fevereiro de 2026",
+      "url": "https://www.ine.pt/ngt_server/attachfileu.jsp?att_display=n&att_download=y&look_parentBoui=777889292",
+      "consultado": "2026-12-02",
+      "citacao": "P40: 12 820"
+    },
+    {
+      "id": "rendimento-q3-q4",
+      "rotulo": "Rendimento monetário líquido anual por adulto equivalente no corte entre o 3.º e o 4.º quintil (P60), ICOR 2025, rendimentos de 2024",
+      "unidade": "euros/ano",
+      "valor": 16342,
+      "ano": 2026,
+      "ambito": "nacional",
+      "tipo": "oficial",
+      "fonte": "INE, Dia Mundial da Justiça Social: nota de 20 de fevereiro de 2026",
+      "url": "https://www.ine.pt/ngt_server/attachfileu.jsp?att_display=n&att_download=y&look_parentBoui=777889292",
+      "consultado": "2026-12-02",
+      "citacao": "P60: 16 342"
+    },
+    {
+      "id": "rendimento-q4-q5",
+      "rotulo": "Rendimento monetário líquido anual por adulto equivalente no corte entre o 4.º e o 5.º quintil (P80), ICOR 2025, rendimentos de 2024",
+      "unidade": "euros/ano",
+      "valor": 22416,
+      "ano": 2026,
+      "ambito": "nacional",
+      "tipo": "oficial",
+      "fonte": "INE, Dia Mundial da Justiça Social: nota de 20 de fevereiro de 2026",
+      "url": "https://www.ine.pt/ngt_server/attachfileu.jsp?att_display=n&att_download=y&look_parentBoui=777889292",
+      "consultado": "2026-12-02",
+      "citacao": "P80: 22 416"
+    },
+    {
+      "id": "rendimento-medio-nacional",
+      "rotulo": "Rendimento monetário líquido anual médio por adulto equivalente, Portugal, ICOR 2025, rendimentos de 2024",
+      "unidade": "euros/ano",
+      "valor": 17019,
+      "ano": 2026,
+      "ambito": "nacional",
+      "tipo": "oficial",
+      "fonte": "INE, Rendimento e Condições de Vida 2025: destaque de 11 de dezembro de 2025",
+      "url": "https://www.ine.pt/ngt_server/attachfileu.jsp?att_display=n&att_download=y&look_parentBoui=765651766",
+      "consultado": "2026-12-02",
+      "citacao": "A média dos rendimentos monetários líquidos por adulto equivalente aumentou 13,8%, de 14 951 euros em 2023 para 17 019 euros em 2024"
+    }
+  ],
+  "apoio": [
+    {
+      "sobre": "O IDF 2022/2023 não publica o rendimento por quintil: ordena os quintis pelo rendimento total equivalente e o rendimento só aparece em escalões, com 2021 como ano de referência.",
+      "fonte": "INE, Inquérito às Despesas das Famílias 2022/2023: publicação de 19 de junho de 2024",
+      "url": "https://www.ine.pt/ngt_server/attachfileu.jsp?look_parentBoui=673102142&att_display=n&att_download=y",
+      "citacao": [
+        "5,5% das famílias tinham um rendimento total inferior a 9 310€ em 2021 (ano de referência para os dados do rendimento no IDF 2022/2023)",
+        "Distribuição dos agregados familiares por escalões de rendimento total do agregado e NUTS II, 2022/2023",
+        "Despesa total anual média por agregado por transição de quintis de rendimento total equivalente segundo a COICOP, Portugal, 2022/2023"
+      ]
+    },
+    {
+      "sobre": "A diferença do EU-SILC: são rendimentos de 2024, três anos mais recentes do que os do IDF, e são por adulto equivalente (escala modificada da OCDE), não por agregado familiar.",
+      "fonte": "INE, Rendimento e Condições de Vida 2025: destaque de 11 de dezembro de 2025",
+      "url": "https://www.ine.pt/ngt_server/attachfileu.jsp?att_display=n&att_download=y&look_parentBoui=765651766",
+      "citacao": [
+        "Os indicadores relativos à pobreza e desigualdade económica foram construídos com base no rendimento monetário anual líquido das famílias no ano anterior ao da realização do inquérito (2024)",
+        "De forma a refletir as diferenças na dimensão e composição das famílias, o rendimento líquido foi transformado em rendimento por adulto equivalente, utilizando a escala de equivalência modificada da OCDE"
+      ]
+    },
+    {
+      "sobre": "Os quatro cortes são os percentis P20, P40, P60 e P80 da distribuição do rendimento monetário líquido por adulto equivalente: quem vive com menos de 9 572 euros está no 1.º quintil, quem vive com mais de 22 416 euros está no 5.º.",
+      "fonte": "INE, Dia Mundial da Justiça Social: nota de 20 de fevereiro de 2026",
+      "url": "https://www.ine.pt/ngt_server/attachfileu.jsp?att_display=n&att_download=y&look_parentBoui=777889292",
+      "citacao": [
+        "Em 2024, a distribuição do rendimento monetário líquido por adulto equivalente era assimétrica positiva",
+        "P20: 9 572",
+        "P40: 12 820",
+        "P60: 16 342",
+        "P80: 22 416"
+      ]
+    }
+  ]
+}
