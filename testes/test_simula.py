@@ -119,14 +119,15 @@ def test_920_sem_interruptores_quintil_2_sem_poupanca():
 
 
 def test_920_com_carro_e_casa():
-    # mesma pessoa, com os dois interruptores: ISP 1 782 ÷ 1,823 = 977,51 l × 459,95 €/1 000 l = 449,61 €
+    # mesma pessoa, com os dois interruptores: ISP 1 782 ÷ 1,823 = 977,51 l; × 459,95 €/1 000 l = 449,61 €
+    # mais o adicionamento de CO2 × 159,11 €/1 000 l = 155,53 € (CIEC art. 92.º-A) → 605,14 €
     # IMI médio 193,84 €; IUC 111,46 € (ficha iuc.json, carro de exemplo)
     r = simula.calcula("920", tenho_carro=True, tenho_casa=True)
     assert r["quintil"] == 2
     assert r["poupanca"] == D("0.0000")
     assert r["gasto"] == D("11463.20")
     assert r["iva"] == D("993.17")
-    assert r["isp"] == D("449.61")
+    assert r["isp"] == D("605.14")
     assert r["imi"] == D("193.84")
     assert r["iuc"] == D("111.46")
 
@@ -149,7 +150,7 @@ def test_1000_com_carro_e_casa():
     assert r["poupanca"] == D("0.0000")
     assert r["gasto"] == D("11279.50")
     assert r["iva"] == D("977.25")
-    assert r["isp"] == D("449.61")
+    assert r["isp"] == D("605.14")
     assert r["imi"] == D("193.84")
     assert r["iuc"] == D("111.46")
 
@@ -172,7 +173,7 @@ def test_1434_com_carro_e_casa():
     assert r["poupanca"] == D("0.0000")
     assert r["gasto"] == D("15603.95")
     assert r["iva"] == D("1398.70")
-    assert r["isp"] == D("449.61")
+    assert r["isp"] == D("605.14")
     assert r["imi"] == D("193.84")
     assert r["iuc"] == D("111.46")
 
@@ -195,7 +196,7 @@ def test_2500_com_carro_e_casa():
     assert r["poupanca"] == D("0.0000")
     assert r["gasto"] == D("24879.12")
     assert r["iva"] == D("2144.92")
-    assert r["isp"] == D("449.61")
+    assert r["isp"] == D("605.14")
     assert r["imi"] == D("193.84")
     assert r["iuc"] == D("111.46")
 
@@ -219,6 +220,6 @@ def test_5000_com_carro_e_casa():
     assert r["poupanca"] == D("0.1886")
     assert r["gasto"] == D("34993.66")
     assert r["iva"] == D("3016.93")
-    assert r["isp"] == D("449.61")
+    assert r["isp"] == D("605.14")
     assert r["imi"] == D("193.84")
     assert r["iuc"] == D("111.46")

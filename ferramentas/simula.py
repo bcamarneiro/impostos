@@ -146,9 +146,11 @@ def calcula(salario_mensal, tenho_carro=False, tenho_casa=False):
          for cat, peso in zip(CATEGORIAS, _pesos_quintil(quintil - 1))),
         D(0),
     )
-    # ISP: litros = gasto anual em combustível ÷ preço da gasolina 95; × taxa por 1 000 l
+    # ISP: litros = gasto anual em combustível ÷ preço da gasolina 95; × (taxa + adicionamento
+    # de CO2, que se paga à parte da taxa — CIEC art. 92.º-A) por 1 000 l
     litros = _REF["despesa-combustivel-072"] / _COMB_PRECO["preco-gasolina-95"]
-    isp = litros * _COMBUSTIVEIS["isp-gasolina-sem-chumbo"] / 1000 if tenho_carro else D(0)
+    isp = litros * (_COMBUSTIVEIS["isp-gasolina-sem-chumbo"]
+                    + _COMBUSTIVEIS["co2-gasolina"]) / 1000 if tenho_carro else D(0)
     imi = _REF["imi-medio-predio-urbano"] if tenho_casa else D(0)
     # IUC: carro de exemplo da ficha impostos/iuc.json (1 200 cm³, 120 g/km NEDC, 2020, coeficiente 1,15)
     iuc = D("111.46") if tenho_carro else D(0)
