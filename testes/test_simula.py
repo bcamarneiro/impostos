@@ -2,7 +2,10 @@
 
 Cada salário tem a conta escrita à mão: bruto (14 meses), SS do trabalhador (11 %), SS do patrão
 (23,75 %), dedução (máximo entre 4 587,09 € e a SS anual), coletável, IRS (regra das duas partes,
-art. 68.º) e líquido. O mínimo de existência (art. 70.º) isenta o bruto anual até 12 880 €.
+art. 68.º) e líquido. O mínimo de existência (art. 70.º) isenta o bruto anual até 12 880 €; um cêntimo
+acima, o IRS incide só sobre a parte da coletável que exceder o abatimento, que desce 2,60 € por cada €
+de bruto acima do referencial (art. 70.º, n.º 2, alínea b). Da coleta deduz-se o tecto legal das despesas
+gerais familiares (art. 78.º-B), 250 € por titular — pressuposto: a pessoa atinge o tecto.
 """
 import pathlib
 import sys
@@ -27,60 +30,92 @@ def test_920_esta_no_minimo_de_existencia():
     assert r["liquido"] == D("11463.20")             # 12 880 − 1 416,80 − 0
 
 
-def test_1000_primeiro_escalao_e_segundo():
-    # bruto 1 000 × 14 = 14 000,00; SS 1 540,00; dedução 4 587,09 (> 1 540)
-    # coletável 9 412,91 > 8 059 → 8 342 à taxa média do 1.º (12,200 %) + 1 070,91 à normal do 2.º (15,2 %)
-    # 8 342 × 0,122 = 1 017,724; 1 070,91 × 0,152 = 162,77832; soma 1 180,50232 → 1 180,50
+def test_920_um_centimo_acima_do_minimo():
+    # bruto 920,01 × 14 = 12 880,14; SS 1 416,82; dedução 4 587,09; coletável 8 293,05
+    # abatimento (art. 70.º, n.º 2, alínea b): 12 880 − 2,60 × (12 880,14 − 12 880) − 4 587,09 = 8 292,546
+    # coletável a tributar 8 293,05 − 8 292,546 = 0,504 → × 12,2 % = 0,061488 → coleta 0,06
+    # dedução à coleta (art. 78.º-B, tecto 250): max(0; 0,061488 − 250) = 0 (a dedução não gera reembolso)
+    r = simula.calcula_salario("920.01")
+    assert r["bruto"] == D("12880.14")
+    assert r["ss_trabalhador"] == D("1416.82")
+    assert r["deducao"] == D("4587.09")
+    assert r["coletavel"] == D("8293.05")
+    assert r["irs"] == D("0.00")
+    assert r["liquido"] == D("11463.32")             # 12 880,14 − 1 416,82 − 0
+
+
+def test_970_deducao_coleta_morde_sem_zerar():
+    # bruto 970 × 14 = 13 580,00; SS 1 493,80; dedução 4 587,09; coletável 8 992,91
+    # abatimento (art. 70.º, n.º 2, alínea b): 12 880 − 2,60 × 700 − 4 587,09 = 6 472,91
+    # coletável a tributar 8 992,91 − 6 472,91 = 2 520,00 ≤ 8 059 → à taxa média do 1.º: 2 520 × 0,122 = 307,44
+    # dedução à coleta (art. 78.º-B, tecto 250): 307,44 − 250 = 57,44 (o tecto morde, não zera)
+    r = simula.calcula_salario("970")
+    assert r["bruto"] == D("13580.00")
+    assert r["ss_trabalhador"] == D("1493.80")
+    assert r["deducao"] == D("4587.09")
+    assert r["coletavel"] == D("8992.91")
+    assert r["irs"] == D("57.44")
+    assert r["liquido"] == D("12028.76")             # 13 580 − 1 493,80 − 57,44
+
+
+def test_1000_abatimento_acima_do_minimo():
+    # bruto 1 000 × 14 = 14 000,00; SS 1 540,00; dedução 4 587,09 (> 1 540); coletável 9 412,91
+    # abatimento (art. 70.º, n.º 2, alínea b): 12 880 − 2,60 × 1 120 − 4 587,09 = 5 380,91
+    # coletável a tributar 9 412,91 − 5 380,91 = 4 032,00 ≤ 8 059 → à taxa média do 1.º: 4 032 × 0,122 = 491,90
+    # dedução à coleta (art. 78.º-B, tecto 250): 491,90 − 250 = 241,90
     r = simula.calcula("1000")
     assert r["bruto"] == D("14000.00")
     assert r["ss_trabalhador"] == D("1540.00")
     assert r["ss_patrao"] == D("3325.00")            # 14 000 × 23,75 %
     assert r["deducao"] == D("4587.09")
     assert r["coletavel"] == D("9412.91")
-    assert r["irs"] == D("1180.50")
-    assert r["liquido"] == D("11279.50")             # 14 000 − 1 540 − 1 180,50
+    assert r["irs"] == D("241.90")
+    assert r["liquido"] == D("12218.10")             # 14 000 − 1 540 − 241,90
 
 
 def test_1434_segundo_escalao_com_terceiro():
     # bruto 1 434 × 14 = 20 076,00; SS 2 208,36; SS patrão 4 768,05; dedução 4 587,09
     # coletável 15 488,91 → 12 587 à taxa média do 2.º (13,212 %) + 2 901,91 à normal do 3.º (20,7 %)
-    # 12 587 × 0,13212 = 1 662,99444; 2 901,91 × 0,207 = 600,69537; soma 2 263,68981 → 2 263,69
+    # 12 587 × 0,13212 = 1 662,99444; 2 901,91 × 0,207 = 600,69537; soma 2 263,68981 → coleta 2 263,69
+    # dedução à coleta (art. 78.º-B, tecto 250): 2 263,69 − 250 = 2 013,69
     r = simula.calcula("1434")
     assert r["bruto"] == D("20076.00")
     assert r["ss_trabalhador"] == D("2208.36")
     assert r["ss_patrao"] == D("4768.05")
     assert r["deducao"] == D("4587.09")
     assert r["coletavel"] == D("15488.91")
-    assert r["irs"] == D("2263.69")
-    assert r["liquido"] == D("15603.95")             # 20 076 − 2 208,36 − 2 263,69
+    assert r["irs"] == D("2013.69")
+    assert r["liquido"] == D("15853.95")             # 20 076 − 2 208,36 − 2 013,69
 
 
 def test_2500_quinto_escalao():
     # bruto 2 500 × 14 = 35 000,00; SS 3 850,00; SS patrão 8 312,50; dedução 4 587,09
     # coletável 30 412,91 → 29 397 à taxa média do 5.º (20,136 %) + 1 015,91 à normal do 6.º (34,6 %)
-    # 29 397 × 0,20136 = 5 919,37992; 1 015,91 × 0,346 = 351,50486; soma 6 270,88478 → 6 270,88
+    # 29 397 × 0,20136 = 5 919,37992; 1 015,91 × 0,346 = 351,50486; soma 6 270,88478 → coleta 6 270,88
+    # dedução à coleta (art. 78.º-B, tecto 250): 6 270,88 − 250 = 6 020,88
     r = simula.calcula("2500")
     assert r["bruto"] == D("35000.00")
     assert r["ss_trabalhador"] == D("3850.00")
     assert r["ss_patrao"] == D("8312.50")
     assert r["deducao"] == D("4587.09")
     assert r["coletavel"] == D("30412.91")
-    assert r["irs"] == D("6270.88")
-    assert r["liquido"] == D("24879.12")             # 35 000 − 3 850 − 6 270,88
+    assert r["irs"] == D("6020.88")
+    assert r["liquido"] == D("25129.12")             # 35 000 − 3 850 − 6 020,88
 
 
 def test_5000_deducao_passa_a_ser_a_ss():
     # bruto 5 000 × 14 = 70 000,00; SS 7 700,00 > 4 587,09 → dedução 7 700,00
     # coletável 62 300,00 → 46 566 à taxa média do 7.º (26,103 %) + 15 734 à normal do 8.º (44,6 %)
-    # 46 566 × 0,26103 = 12 155,12298; 15 734 × 0,446 = 7 017,364; soma 19 172,48698 → 19 172,49
+    # 46 566 × 0,26103 = 12 155,12298; 15 734 × 0,446 = 7 017,364; soma 19 172,48698 → coleta 19 172,49
+    # dedução à coleta (art. 78.º-B, tecto 250): 19 172,49 − 250 = 18 922,49
     r = simula.calcula("5000")
     assert r["bruto"] == D("70000.00")
     assert r["ss_trabalhador"] == D("7700.00")
     assert r["ss_patrao"] == D("16625.00")           # 70 000 × 23,75 %
     assert r["deducao"] == D("7700.00")              # a SS passa a ser a dedução (7 700 > 4 587,09)
     assert r["coletavel"] == D("62300.00")
-    assert r["irs"] == D("19172.49")
-    assert r["liquido"] == D("43127.51")             # 70 000 − 7 700 − 19 172,49
+    assert r["irs"] == D("18922.49")
+    assert r["liquido"] == D("43377.51")             # 70 000 − 7 700 − 18 922,49
 
 
 def test_constantes_batem_com_o_ficheiro_de_fontes():
@@ -91,6 +126,7 @@ def test_constantes_batem_com_o_ficheiro_de_fontes():
     assert simula.DEDUCAO_ESPECIFICA == D(str(valores["sim-irs-deducao-especifica"]))
     assert simula.LIMIAR_DUAS_PARTES == D(str(valores["sim-irs-limiar-duas-partes"]))
     assert simula.MINIMO_EXISTENCIA == D(str(valores["sim-irs-minimo-referencia"]))
+    assert simula.DEDUCAO_COLETA == D(str(valores["sim-irs-despesas-gerais-tecto"]))
     for k in range(1, 9):
         assert simula.LIMITES[k - 1] == D(str(valores[f"sim-irs-escalao-{k}-limite"]))
         assert simula.TAXA_MEDIA[k - 1] == D(str(valores[f"sim-irs-escalao-{k}-taxa-media"]))
@@ -133,12 +169,12 @@ def test_920_com_carro_e_casa():
 
 
 def test_1000_sem_interruptores():
-    # líquido 11 279,50 € → quintil 2 (entre 9 572 e 12 820); despesa 18 269 > líquido → poupança 0
+    # líquido 12 218,10 € → quintil 2 (entre 9 572 e 12 820); despesa 18 269 > líquido → poupança 0
     r = simula.calcula("1000")
     assert r["quintil"] == 2
     assert r["poupanca"] == D("0.0000")
-    assert r["gasto"] == D("11279.50")
-    assert r["iva"] == D("977.25")
+    assert r["gasto"] == D("12218.10")
+    assert r["iva"] == D("1058.57")
     assert r["isp"] == D("0.00")
     assert r["imi"] == D("0.00")
     assert r["iuc"] == D("0.00")
@@ -148,20 +184,20 @@ def test_1000_com_carro_e_casa():
     r = simula.calcula("1000", tenho_carro=True, tenho_casa=True)
     assert r["quintil"] == 2
     assert r["poupanca"] == D("0.0000")
-    assert r["gasto"] == D("11279.50")
-    assert r["iva"] == D("977.25")
+    assert r["gasto"] == D("12218.10")
+    assert r["iva"] == D("1058.57")
     assert r["isp"] == D("605.14")
     assert r["imi"] == D("193.84")
     assert r["iuc"] == D("111.46")
 
 
 def test_1434_sem_interruptores_quintil_3():
-    # líquido 15 603,95 € → entre P40 (12 820) e P60 (16 342) → quintil 3; despesa 22 188 > líquido → poupança 0
+    # líquido 15 853,95 € → entre P40 (12 820) e P60 (16 342) → quintil 3; despesa 22 188 > líquido → poupança 0
     r = simula.calcula("1434")
     assert r["quintil"] == 3
     assert r["poupanca"] == D("0.0000")
-    assert r["gasto"] == D("15603.95")
-    assert r["iva"] == D("1398.70")
+    assert r["gasto"] == D("15853.95")
+    assert r["iva"] == D("1421.11")
     assert r["isp"] == D("0.00")
     assert r["imi"] == D("0.00")
     assert r["iuc"] == D("0.00")
@@ -171,20 +207,20 @@ def test_1434_com_carro_e_casa():
     r = simula.calcula("1434", tenho_carro=True, tenho_casa=True)
     assert r["quintil"] == 3
     assert r["poupanca"] == D("0.0000")
-    assert r["gasto"] == D("15603.95")
-    assert r["iva"] == D("1398.70")
+    assert r["gasto"] == D("15853.95")
+    assert r["iva"] == D("1421.11")
     assert r["isp"] == D("605.14")
     assert r["imi"] == D("193.84")
     assert r["iuc"] == D("111.46")
 
 
 def test_2500_sem_interruptores_quintil_5():
-    # líquido 24 879,12 € > P80 (22 416) → quintil 5; despesa 34 994 > líquido → poupança 0
+    # líquido 25 129,12 € > P80 (22 416) → quintil 5; despesa 34 994 > líquido → poupança 0
     r = simula.calcula("2500")
     assert r["quintil"] == 5
     assert r["poupanca"] == D("0.0000")
-    assert r["gasto"] == D("24879.12")
-    assert r["iva"] == D("2144.92")
+    assert r["gasto"] == D("25129.12")
+    assert r["iva"] == D("2166.47")
     assert r["isp"] == D("0.00")
     assert r["imi"] == D("0.00")
     assert r["iuc"] == D("0.00")
@@ -194,21 +230,21 @@ def test_2500_com_carro_e_casa():
     r = simula.calcula("2500", tenho_carro=True, tenho_casa=True)
     assert r["quintil"] == 5
     assert r["poupanca"] == D("0.0000")
-    assert r["gasto"] == D("24879.12")
-    assert r["iva"] == D("2144.92")
+    assert r["gasto"] == D("25129.12")
+    assert r["iva"] == D("2166.47")
     assert r["isp"] == D("605.14")
     assert r["imi"] == D("193.84")
     assert r["iuc"] == D("111.46")
 
 
 def test_5000_sem_interruptores_com_poupanca():
-    # líquido 43 127,51 €, quintil 5; despesa 34 994 → poupança 1 − 34 994 ÷ 43 127,51 = 0,1886 (4 casas)
-    # gasto = 43 127,51 × (1 − 0,1886) = 34 993,66 €
+    # líquido 43 377,51 €, quintil 5; despesa 34 994 → poupança 1 − 34 994 ÷ 43 377,51 = 0,1933 (4 casas)
+    # gasto = 43 377,51 × (1 − 0,1933) = 34 992,64 €
     r = simula.calcula("5000")
     assert r["quintil"] == 5
-    assert r["poupanca"] == D("0.1886")
-    assert r["gasto"] == D("34993.66")
-    assert r["iva"] == D("3016.93")
+    assert r["poupanca"] == D("0.1933")
+    assert r["gasto"] == D("34992.64")
+    assert r["iva"] == D("3016.84")
     assert r["isp"] == D("0.00")
     assert r["imi"] == D("0.00")
     assert r["iuc"] == D("0.00")
@@ -217,9 +253,9 @@ def test_5000_sem_interruptores_com_poupanca():
 def test_5000_com_carro_e_casa():
     r = simula.calcula("5000", tenho_carro=True, tenho_casa=True)
     assert r["quintil"] == 5
-    assert r["poupanca"] == D("0.1886")
-    assert r["gasto"] == D("34993.66")
-    assert r["iva"] == D("3016.93")
+    assert r["poupanca"] == D("0.1933")
+    assert r["gasto"] == D("34992.64")
+    assert r["iva"] == D("3016.84")
     assert r["isp"] == D("605.14")
     assert r["imi"] == D("193.84")
     assert r["iuc"] == D("111.46")

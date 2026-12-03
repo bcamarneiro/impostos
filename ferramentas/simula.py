@@ -2,6 +2,7 @@
 
 Os números vêm de conteudo/fontes/sim-irs-2026.json (cada constante cita o id da fonte).
 Taxas em percentagem, como no ficheiro. Montantes em euros, ao cêntimo.
+Deduções à coleta: assume o tecto legal (art. 78.º-B) — ninguém aqui conhece as tuas despesas dedutíveis.
 
 Parte 2 (`calcula`): o lado do gasto. Quintil pelo líquido, despesa média do quintil, poupança,
 IVA por categoria (sim-despesa-ine e sim-iva-categorias) e, com os interruptores, ISP, IMI e IUC.
@@ -27,6 +28,12 @@ LIMIAR_DUAS_PARTES = D("8059")
 IAS = D("537.13")
 # sim-irs-minimo-12880 e sim-irs-minimo-referencia: art. 70.º n.º 1, o maior entre 12 880 € e 1,5 × 14 × IAS
 MINIMO_EXISTENCIA = max(D("12880"), D("1.5") * MESES * IAS)
+# sim-irs-minimo-abatimento-declive: art. 70.º n.º 2, alínea b) — acima do referencial, o abatimento
+# do mínimo de existência desce 2,60 € por cada € de rendimento bruto acima do valor de referência
+DECLIVE_ABATIMENTO = D("2.60")
+# sim-irs-despesas-gerais-tecto: art. 78.º-B n.º 1, tecto anual por titular da dedução à coleta
+# das despesas gerais familiares
+DEDUCAO_COLETA = D("250")
 
 # sim-irs-escalao-k-limite (k = 1…8)
 LIMITES = [D("8342"), D("12587"), D("17838"), D("23089"), D("29397"), D("43090"), D("46566"), D("86634")]
@@ -58,7 +65,7 @@ def irs_da_coletavel(coletavel):
 
 
 def calcula_salario(salario_mensal):
-    """Devolve o ano de um salário bruto mensal (texto ou número): bruto, SS, dedução, coletável, IRS e líquido."""
+    """Devolve o ano de um salário bruto mensal (texto ou número): bruto, SS, dedução, coletável, IRS a pagar e líquido."""
     mensal = D(str(salario_mensal))
     bruto = mensal * MESES
     ss_trabalhador = bruto * TAXA_SS_TRABALHADOR / 100
@@ -68,7 +75,13 @@ def calcula_salario(salario_mensal):
     if bruto <= MINIMO_EXISTENCIA:
         irs = D("0")
     else:
-        irs = irs_da_coletavel(coletavel)
+        # art. 70.º n.º 2, alínea b): o abatimento à coletável é a diferença positiva entre o
+        # referencial menos 2,60 € por cada € de bruto acima dele e a soma das deduções específicas;
+        # o IRS incide só na parte da coletável que exceder o abatimento
+        abatimento = max(D("0"), MINIMO_EXISTENCIA - DECLIVE_ABATIMENTO * (bruto - MINIMO_EXISTENCIA) - deducao)
+        # art. 78.º-B n.º 1: da coleta deduz-se o tecto anual das despesas gerais familiares;
+        # a dedução não gera reembolso (IRS nunca negativo)
+        irs = max(D("0"), irs_da_coletavel(coletavel - abatimento) - DEDUCAO_COLETA)
     liquido = bruto - ss_trabalhador - irs
     return {
         "bruto": cents(bruto),
