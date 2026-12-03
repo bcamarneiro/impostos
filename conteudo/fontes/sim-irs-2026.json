@@ -406,6 +406,32 @@
         "sim-irs-minimo-12880",
         "sim-irs-ias"
       ]
+    },
+    {
+      "id": "sim-irs-minimo-abatimento-declive",
+      "rotulo": "Redução do abatimento do mínimo de existência por cada euro de rendimento bruto acima do valor de referência",
+      "valor": 2.6,
+      "unidade": "€ de abatimento a menos por € acima do referencial",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Código do IRS, art. 70.º, n.º 2, alínea b) (redação da Lei n.º 82/2023, de 29 de dezembro)",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs70.aspx",
+      "consultado": "2026-12-03",
+      "citacao": "o montante do abatimento é igual à diferença positiva entre o valor de referência - 2,60 x (rendimentos brutos - valor de referência) e a soma das deduções específicas"
+    },
+    {
+      "id": "sim-irs-despesas-gerais-tecto",
+      "rotulo": "Limite anual da dedução à coleta das despesas gerais familiares, por titular",
+      "valor": 250,
+      "unidade": "€",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Código do IRS, art. 78.º-B, n.º 1 (redação do Decreto-Lei n.º 28/2019, de 15 de fevereiro)",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs78b.aspx",
+      "consultado": "2026-12-03",
+      "citacao": "À coleta do IRS devido pelos sujeitos passivos é dedutível um montante correspondente a 35 % do valor suportado por qualquer membro do agregado familiar, com o limite global de € 250 para cada sujeito passivo"
     }
   ],
   "destino": {
