@@ -96,3 +96,128 @@ def test_constantes_batem_com_o_ficheiro_de_fontes():
         assert simula.TAXA_MEDIA[k - 1] == D(str(valores[f"sim-irs-escalao-{k}-taxa-media"]))
     for k in range(1, 10):
         assert simula.TAXA_NORMAL[k - 1] == D(str(valores[f"sim-irs-escalao-{k}-taxa"]))
+
+
+# --- parte 2: o lado do gasto (quintil, poupança, IVA, ISP, IMI, IUC) ---
+# Pressuposto: a pessoa é um agregado de uma pessoa. Quintil pelo líquido anual (cortes P20…P80 de
+# sim-rendimento-quintil); despesa da média do quintil (sim-despesa-ine); poupança = max(0, 1 − despesa ÷ líquido).
+# IVA: gasto × peso da categoria × taxa (sim-iva-categorias). ISP, IMI e IUC só com os interruptores.
+
+
+def test_920_sem_interruptores_quintil_2_sem_poupanca():
+    # líquido 11 463,20 € (parte 1): entre P20 (9 572) e P40 (12 820) → quintil 2
+    # despesa do 2.º quintil 18 269 > líquido → poupança 0; gasto = líquido 11 463,20
+    r = simula.calcula("920")
+    assert r["quintil"] == 2
+    assert r["poupanca"] == D("0.0000")
+    assert r["gasto"] == D("11463.20")
+    assert r["iva"] == D("1146.90")                   # soma das 13 categorias pesadas, ao cêntimo
+    assert r["isp"] == D("0.00")
+    assert r["imi"] == D("0.00")
+    assert r["iuc"] == D("0.00")
+
+
+def test_920_com_carro_e_casa():
+    # mesma pessoa, com os dois interruptores: ISP 1 782 ÷ 1,823 = 977,51 l × 459,95 €/1 000 l = 449,61 €
+    # IMI médio 193,84 €; IUC 111,46 € (ficha iuc.json, carro de exemplo)
+    r = simula.calcula("920", tenho_carro=True, tenho_casa=True)
+    assert r["quintil"] == 2
+    assert r["poupanca"] == D("0.0000")
+    assert r["gasto"] == D("11463.20")
+    assert r["iva"] == D("1146.90")
+    assert r["isp"] == D("449.61")
+    assert r["imi"] == D("193.84")
+    assert r["iuc"] == D("111.46")
+
+
+def test_1000_sem_interruptores():
+    # líquido 11 279,50 € → quintil 2 (entre 9 572 e 12 820); despesa 18 269 > líquido → poupança 0
+    r = simula.calcula("1000")
+    assert r["quintil"] == 2
+    assert r["poupanca"] == D("0.0000")
+    assert r["gasto"] == D("11279.50")
+    assert r["iva"] == D("1128.52")
+    assert r["isp"] == D("0.00")
+    assert r["imi"] == D("0.00")
+    assert r["iuc"] == D("0.00")
+
+
+def test_1000_com_carro_e_casa():
+    r = simula.calcula("1000", tenho_carro=True, tenho_casa=True)
+    assert r["quintil"] == 2
+    assert r["poupanca"] == D("0.0000")
+    assert r["gasto"] == D("11279.50")
+    assert r["iva"] == D("1128.52")
+    assert r["isp"] == D("449.61")
+    assert r["imi"] == D("193.84")
+    assert r["iuc"] == D("111.46")
+
+
+def test_1434_sem_interruptores_quintil_3():
+    # líquido 15 603,95 € → entre P40 (12 820) e P60 (16 342) → quintil 3; despesa 22 188 > líquido → poupança 0
+    r = simula.calcula("1434")
+    assert r["quintil"] == 3
+    assert r["poupanca"] == D("0.0000")
+    assert r["gasto"] == D("15603.95")
+    assert r["iva"] == D("1621.45")
+    assert r["isp"] == D("0.00")
+    assert r["imi"] == D("0.00")
+    assert r["iuc"] == D("0.00")
+
+
+def test_1434_com_carro_e_casa():
+    r = simula.calcula("1434", tenho_carro=True, tenho_casa=True)
+    assert r["quintil"] == 3
+    assert r["poupanca"] == D("0.0000")
+    assert r["gasto"] == D("15603.95")
+    assert r["iva"] == D("1621.45")
+    assert r["isp"] == D("449.61")
+    assert r["imi"] == D("193.84")
+    assert r["iuc"] == D("111.46")
+
+
+def test_2500_sem_interruptores_quintil_5():
+    # líquido 24 879,12 € > P80 (22 416) → quintil 5; despesa 34 994 > líquido → poupança 0
+    r = simula.calcula("2500")
+    assert r["quintil"] == 5
+    assert r["poupanca"] == D("0.0000")
+    assert r["gasto"] == D("24879.12")
+    assert r["iva"] == D("2485.22")
+    assert r["isp"] == D("0.00")
+    assert r["imi"] == D("0.00")
+    assert r["iuc"] == D("0.00")
+
+
+def test_2500_com_carro_e_casa():
+    r = simula.calcula("2500", tenho_carro=True, tenho_casa=True)
+    assert r["quintil"] == 5
+    assert r["poupanca"] == D("0.0000")
+    assert r["gasto"] == D("24879.12")
+    assert r["iva"] == D("2485.22")
+    assert r["isp"] == D("449.61")
+    assert r["imi"] == D("193.84")
+    assert r["iuc"] == D("111.46")
+
+
+def test_5000_sem_interruptores_com_poupanca():
+    # líquido 43 127,51 €, quintil 5; despesa 34 994 → poupança 1 − 34 994 ÷ 43 127,51 = 0,1886 (4 casas)
+    # gasto = 43 127,51 × (1 − 0,1886) = 34 993,66 €
+    r = simula.calcula("5000")
+    assert r["quintil"] == 5
+    assert r["poupanca"] == D("0.1886")
+    assert r["gasto"] == D("34993.66")
+    assert r["iva"] == D("3495.58")
+    assert r["isp"] == D("0.00")
+    assert r["imi"] == D("0.00")
+    assert r["iuc"] == D("0.00")
+
+
+def test_5000_com_carro_e_casa():
+    r = simula.calcula("5000", tenho_carro=True, tenho_casa=True)
+    assert r["quintil"] == 5
+    assert r["poupanca"] == D("0.1886")
+    assert r["gasto"] == D("34993.66")
+    assert r["iva"] == D("3495.58")
+    assert r["isp"] == D("449.61")
+    assert r["imi"] == D("193.84")
+    assert r["iuc"] == D("111.46")

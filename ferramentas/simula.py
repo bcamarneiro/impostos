@@ -2,7 +2,12 @@
 
 Os números vêm de conteudo/fontes/sim-irs-2026.json (cada constante cita o id da fonte).
 Taxas em percentagem, como no ficheiro. Montantes em euros, ao cêntimo.
+
+Parte 2 (`calcula`): o lado do gasto. Quintil pelo líquido, despesa média do quintil, poupança,
+IVA por categoria (sim-despesa-ine e sim-iva-categorias) e, com os interruptores, ISP, IMI e IUC.
 """
+import json
+import pathlib
 from decimal import Decimal as D, ROUND_HALF_UP
 
 CENT = D("0.01")
@@ -46,7 +51,7 @@ def irs_da_coletavel(coletavel):
     return (LIMITES[k - 1] * TAXA_MEDIA[k - 1] + (coletavel - LIMITES[k - 1]) * TAXA_NORMAL[k]) / 100
 
 
-def calcula(salario_mensal):
+def calcula_salario(salario_mensal):
     """Devolve o ano de um salário bruto mensal (texto ou número): bruto, SS, dedução, coletável, IRS e líquido."""
     mensal = D(str(salario_mensal))
     bruto = mensal * MESES
@@ -68,3 +73,91 @@ def calcula(salario_mensal):
         "irs": cents(irs),
         "liquido": cents(liquido),
     }
+
+
+# --- parte 2: o lado do gasto ---
+
+RAIZ = pathlib.Path(__file__).resolve().parent.parent
+FONTES = RAIZ / "conteudo" / "fontes"
+
+
+def _numeros(nome):
+    """Lê a lista `numeros` de um ficheiro de fontes: {id: Decimal}."""
+    dados = json.loads((FONTES / nome).read_text(encoding="utf-8"))
+    return {n["id"]: D(str(n["valor"])) for n in dados["numeros"]}
+
+
+_QUINTIL = _numeros("sim-rendimento-quintil.json")
+_DESPESA = _numeros("sim-despesa-ine.json")
+_IVA = _numeros("sim-iva-categorias.json")
+_REF = _numeros("sim-referencias.json")
+_COMB_PRECO = _numeros("sim-combustiveis-preco.json")
+_COMBUSTIVEIS = _numeros("combustiveis.json")
+
+# Pressuposto: a pessoa é um agregado de uma pessoa (adulto equivalente = 1).
+CORTES_QUINTIL = [_QUINTIL["rendimento-q1-q2"], _QUINTIL["rendimento-q2-q3"],
+                  _QUINTIL["rendimento-q3-q4"], _QUINTIL["rendimento-q4-q5"]]
+DESPESA_QUINTIL = [_DESPESA["despesa-q%d" % k] for k in range(1, 6)]
+CATEGORIAS = ["%02d" % i for i in range(1, 14)]
+
+
+def _quintil(liquido_anual):
+    """1 a 5 pelos cortes P20…P80 (sim-rendimento-quintil); ≤ corte entra no quintil."""
+    return next((i + 1 for i, corte in enumerate(CORTES_QUINTIL) if liquido_anual <= corte), 5)
+
+
+def _pesos(cat):
+    """Pesos de uma categoria nos cinco quintis, ancorados no 3.º (sim-despesa-ine)."""
+    p3 = _DESPESA["estrutura-" + cat]
+    p2 = p3 - _DESPESA["trans-%s-q2-q3" % cat]
+    p1 = p2 - _DESPESA["trans-%s-q1-q2" % cat]
+    p4 = p3 + _DESPESA["trans-%s-q3-q4" % cat]
+    p5 = p4 + _DESPESA["trans-%s-q4-q5" % cat]
+    return [max(D(0), p) for p in (p1, p2, p3, p4, p5)]
+
+
+_PESOS = {cat: _pesos(cat) for cat in CATEGORIAS}
+
+
+def _pesos_quintil(q):
+    """Pesos das 13 categorias no quintil q (0 a 4), normalizados para somar 100."""
+    bruto = [_PESOS[cat][q] for cat in CATEGORIAS]
+    soma = sum(bruto)
+    return [p * 100 / soma for p in bruto]
+
+
+def calcula(salario_mensal, tenho_carro=False, tenho_casa=False):
+    """Parte 1 mais o lado do gasto: quintil, poupança, gasto, IVA e, com os interruptores, ISP, IMI e IUC."""
+    r = calcula_salario(salario_mensal)
+    liquido = r["liquido"]
+    quintil = _quintil(liquido)
+    # poupança = max(0, 1 − despesa do quintil ÷ líquido), razão 0–1 com 4 casas.
+    # Pressuposto: a pessoa é um agregado de uma pessoa (adulto equivalente = 1).
+    # Sem líquido positivo a poupança não se define: fica 0.
+    if liquido <= 0:
+        poupanca = D(0)
+    else:
+        poupanca = max(D(0), D(1) - DESPESA_QUINTIL[quintil - 1] / liquido).quantize(D("0.0001"), ROUND_HALF_UP)
+    gasto = liquido * (1 - poupanca)
+    iva = sum(
+        (gasto * (peso / 100) * (_IVA["iva-cat-" + cat] / 100)
+         for cat, peso in zip(CATEGORIAS, _pesos_quintil(quintil - 1))),
+        D(0),
+    )
+    # ISP: litros = gasto anual em combustível ÷ preço da gasolina 95; × taxa por 1 000 l
+    litros = _REF["despesa-combustivel-072"] / _COMB_PRECO["preco-gasolina-95"]
+    isp = litros * _COMBUSTIVEIS["isp-gasolina-sem-chumbo"] / 1000 if tenho_carro else D(0)
+    imi = _REF["imi-medio-predio-urbano"] if tenho_casa else D(0)
+    # IUC: carro de exemplo da ficha impostos/iuc.json (1 200 cm³, 120 g/km NEDC, 2020, coeficiente 1,15)
+    iuc = D("111.46") if tenho_carro else D(0)
+    r.update({
+        "quintil": quintil,
+        "despesa_quintil": cents(DESPESA_QUINTIL[quintil - 1]),
+        "poupanca": poupanca,
+        "gasto": cents(gasto),
+        "iva": cents(iva),
+        "isp": cents(isp),
+        "imi": cents(imi),
+        "iuc": iuc,
+    })
+    return r
