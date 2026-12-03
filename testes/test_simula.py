@@ -101,7 +101,8 @@ def test_constantes_batem_com_o_ficheiro_de_fontes():
 # --- parte 2: o lado do gasto (quintil, poupança, IVA, ISP, IMI, IUC) ---
 # Pressuposto: a pessoa é um agregado de uma pessoa. Quintil pelo líquido anual (cortes P20…P80 de
 # sim-rendimento-quintil); despesa da média do quintil (sim-despesa-ine); poupança = max(0, 1 − despesa ÷ líquido).
-# IVA: gasto × peso da categoria × taxa (sim-iva-categorias). ISP, IMI e IUC só com os interruptores.
+# IVA: extracção do imposto do preço final, base × taxa/(100+taxa) — o gasto já traz o IVA
+# nos preços (CIVA art. 16.º; taxas em sim-iva-categorias). ISP, IMI e IUC só com os interruptores.
 
 
 def test_920_sem_interruptores_quintil_2_sem_poupanca():
@@ -111,7 +112,7 @@ def test_920_sem_interruptores_quintil_2_sem_poupanca():
     assert r["quintil"] == 2
     assert r["poupanca"] == D("0.0000")
     assert r["gasto"] == D("11463.20")
-    assert r["iva"] == D("1146.90")                   # soma das 13 categorias pesadas, ao cêntimo
+    assert r["iva"] == D("993.17")                   # soma das 13 categorias pesadas, ao cêntimo
     assert r["isp"] == D("0.00")
     assert r["imi"] == D("0.00")
     assert r["iuc"] == D("0.00")
@@ -124,7 +125,7 @@ def test_920_com_carro_e_casa():
     assert r["quintil"] == 2
     assert r["poupanca"] == D("0.0000")
     assert r["gasto"] == D("11463.20")
-    assert r["iva"] == D("1146.90")
+    assert r["iva"] == D("993.17")
     assert r["isp"] == D("449.61")
     assert r["imi"] == D("193.84")
     assert r["iuc"] == D("111.46")
@@ -136,7 +137,7 @@ def test_1000_sem_interruptores():
     assert r["quintil"] == 2
     assert r["poupanca"] == D("0.0000")
     assert r["gasto"] == D("11279.50")
-    assert r["iva"] == D("1128.52")
+    assert r["iva"] == D("977.25")
     assert r["isp"] == D("0.00")
     assert r["imi"] == D("0.00")
     assert r["iuc"] == D("0.00")
@@ -147,7 +148,7 @@ def test_1000_com_carro_e_casa():
     assert r["quintil"] == 2
     assert r["poupanca"] == D("0.0000")
     assert r["gasto"] == D("11279.50")
-    assert r["iva"] == D("1128.52")
+    assert r["iva"] == D("977.25")
     assert r["isp"] == D("449.61")
     assert r["imi"] == D("193.84")
     assert r["iuc"] == D("111.46")
@@ -159,7 +160,7 @@ def test_1434_sem_interruptores_quintil_3():
     assert r["quintil"] == 3
     assert r["poupanca"] == D("0.0000")
     assert r["gasto"] == D("15603.95")
-    assert r["iva"] == D("1621.45")
+    assert r["iva"] == D("1398.70")
     assert r["isp"] == D("0.00")
     assert r["imi"] == D("0.00")
     assert r["iuc"] == D("0.00")
@@ -170,7 +171,7 @@ def test_1434_com_carro_e_casa():
     assert r["quintil"] == 3
     assert r["poupanca"] == D("0.0000")
     assert r["gasto"] == D("15603.95")
-    assert r["iva"] == D("1621.45")
+    assert r["iva"] == D("1398.70")
     assert r["isp"] == D("449.61")
     assert r["imi"] == D("193.84")
     assert r["iuc"] == D("111.46")
@@ -182,7 +183,7 @@ def test_2500_sem_interruptores_quintil_5():
     assert r["quintil"] == 5
     assert r["poupanca"] == D("0.0000")
     assert r["gasto"] == D("24879.12")
-    assert r["iva"] == D("2485.22")
+    assert r["iva"] == D("2144.92")
     assert r["isp"] == D("0.00")
     assert r["imi"] == D("0.00")
     assert r["iuc"] == D("0.00")
@@ -193,7 +194,7 @@ def test_2500_com_carro_e_casa():
     assert r["quintil"] == 5
     assert r["poupanca"] == D("0.0000")
     assert r["gasto"] == D("24879.12")
-    assert r["iva"] == D("2485.22")
+    assert r["iva"] == D("2144.92")
     assert r["isp"] == D("449.61")
     assert r["imi"] == D("193.84")
     assert r["iuc"] == D("111.46")
@@ -206,7 +207,7 @@ def test_5000_sem_interruptores_com_poupanca():
     assert r["quintil"] == 5
     assert r["poupanca"] == D("0.1886")
     assert r["gasto"] == D("34993.66")
-    assert r["iva"] == D("3495.58")
+    assert r["iva"] == D("3016.93")
     assert r["isp"] == D("0.00")
     assert r["imi"] == D("0.00")
     assert r["iuc"] == D("0.00")
@@ -217,7 +218,7 @@ def test_5000_com_carro_e_casa():
     assert r["quintil"] == 5
     assert r["poupanca"] == D("0.1886")
     assert r["gasto"] == D("34993.66")
-    assert r["iva"] == D("3495.58")
+    assert r["iva"] == D("3016.93")
     assert r["isp"] == D("449.61")
     assert r["imi"] == D("193.84")
     assert r["iuc"] == D("111.46")
