@@ -5,6 +5,12 @@ Taxas em percentagem, como no ficheiro. Montantes em euros, ao cêntimo.
 
 Parte 2 (`calcula`): o lado do gasto. Quintil pelo líquido, despesa média do quintil, poupança,
 IVA por categoria (sim-despesa-ine e sim-iva-categorias) e, com os interruptores, ISP, IMI e IUC.
+
+O quintil é uma construção do simulador: os cortes são de rendimento líquido por adulto
+equivalente (ICOR 2025, rendimentos de 2024, sim-rendimento-quintil.json) e a despesa média por
+quintil vem do IDF 2022/23, ordenada por rendimento total equivalente (sim-despesa-ine.json) —
+bases diferentes, e a despesa não está actualizada para 2026. Não é «o teu quintil» segundo
+nenhuma das duas fontes sozinha; a página tem de o apresentar como pressuposto.
 """
 import json
 import pathlib
@@ -95,6 +101,11 @@ _COMB_PRECO = _numeros("sim-combustiveis-preco.json")
 _COMBUSTIVEIS = _numeros("combustiveis.json")
 
 # Pressuposto: a pessoa é um agregado de uma pessoa (adulto equivalente = 1).
+# O quintil é uma construção do simulador: os cortes são de rendimento líquido por adulto
+# equivalente (ICOR 2025, rendimentos de 2024, sim-rendimento-quintil.json) e a despesa média por
+# quintil vem do IDF 2022/23, ordenada por rendimento total equivalente (sim-despesa-ine.json) —
+# bases diferentes, e a despesa não está actualizada para 2026. Não é «o teu quintil» segundo
+# nenhuma das duas fontes sozinha; a página tem de o apresentar como pressuposto.
 CORTES_QUINTIL = [_QUINTIL["rendimento-q1-q2"], _QUINTIL["rendimento-q2-q3"],
                   _QUINTIL["rendimento-q3-q4"], _QUINTIL["rendimento-q4-q5"]]
 DESPESA_QUINTIL = [_DESPESA["despesa-q%d" % k] for k in range(1, 6)]
