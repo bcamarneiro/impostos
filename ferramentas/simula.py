@@ -139,8 +139,10 @@ def calcula(salario_mensal, tenho_carro=False, tenho_casa=False):
     else:
         poupanca = max(D(0), D(1) - DESPESA_QUINTIL[quintil - 1] / liquido).quantize(D("0.0001"), ROUND_HALF_UP)
     gasto = liquido * (1 - poupanca)
+    # O gasto já traz o IVA embutido nos preços; o valor tributável exclui o próprio imposto
+    # (CIVA art. 16.º): extrai-se do preço final, base × taxa/(100+taxa).
     iva = sum(
-        (gasto * (peso / 100) * (_IVA["iva-cat-" + cat] / 100)
+        (gasto * (peso / 100) * (_IVA["iva-cat-" + cat] / (100 + _IVA["iva-cat-" + cat]))
          for cat, peso in zip(CATEGORIAS, _pesos_quintil(quintil - 1))),
         D(0),
     )
