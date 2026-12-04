@@ -87,6 +87,36 @@ def test_1000_abatimento_acima_do_minimo():
     assert r["liquido"] == D("11968.10")             # 14 000 − 1 540 − 491,90
 
 
+def test_1050_alinea_c_declive_menor():
+    # bruto 1 050 × 14 = 14 700,00 > L (14 628,01); SS 1 617,00; dedução 4 587,09; coletável 10 112,91
+    # abatimento (art. 70.º, n.º 2, alínea c): 14 628,01 − 8 342 − 1,35 × 71,99 − 4 587,09 = 1 601,7335
+    # coletável a tributar 10 112,91 − 1 601,7335 = 8 511,1765 → 8 342 à taxa média do 1.º (12,2 %)
+    # + 169,1765 à normal do 2.º (15,2 %): 8 342 × 0,122 = 1 017,724; 169,1765 × 0,152 = 25,71483; soma 1 043,43883
+    # dedução à coleta (art. 78.º-B, tecto 250): 1 043,44 − 250 = 793,44
+    r = simula.calcula_salario("1050")
+    assert r["bruto"] == D("14700.00")
+    assert r["ss_trabalhador"] == D("1617.00")
+    assert r["deducao"] == D("4587.09")
+    assert r["coletavel"] == D("10112.91")
+    assert r["irs"] == D("793.44")
+    assert r["liquido"] == D("12289.56")           # 14 700 − 1 617 − 793,44
+
+
+def test_1100_alinea_c():
+    # bruto 1 100 × 14 = 15 400,00 > L; SS 1 694,00; dedução 4 587,09; coletável 10 812,91
+    # abatimento (art. 70.º, n.º 2, alínea c): 14 628,01 − 8 342 − 1,35 × 771,99 − 4 587,09 = 656,7335
+    # coletável a tributar 10 812,91 − 656,7335 = 10 156,1765 → 8 342 × 0,122 = 1 017,724
+    # + 1 814,1765 × 0,152 = 275,75483; soma 1 293,47883
+    # dedução à coleta (art. 78.º-B, tecto 250): 1 293,48 − 250 = 1 043,48
+    r = simula.calcula_salario("1100")
+    assert r["bruto"] == D("15400.00")
+    assert r["ss_trabalhador"] == D("1694.00")
+    assert r["deducao"] == D("4587.09")
+    assert r["coletavel"] == D("10812.91")
+    assert r["irs"] == D("1043.48")
+    assert r["liquido"] == D("12662.52")           # 15 400 − 1 694 − 1 043,48
+
+
 def test_1434_segundo_escalao_com_terceiro():
     # bruto 1 434 × 14 = 20 076,00; SS 2 208,36; SS patrão 4 768,05; dedução 4 587,09
     # coletável 15 488,91 → 12 587 à taxa média do 2.º (13,212 %) + 2 901,91 à normal do 3.º (20,7 %)
@@ -142,6 +172,9 @@ def test_constantes_batem_com_o_ficheiro_de_fontes():
     assert simula.MINIMO_EXISTENCIA == D(str(valores["sim-irs-minimo-referencia"]))
     assert simula.DEDUCAO_COLETA == D(str(valores["sim-irs-despesas-gerais-tecto"]))
     assert simula.PARCELA_LIMITE == D(str(valores["sim-irs-minimo-abatimento-parcela-final"]))
+    assert simula.LIMITE_ALINEA_C == D(str(valores["sim-irs-minimo-abatimento-alinea-c"]))
+    assert simula.DECLIVE_ALINEA_C == D(str(valores["sim-irs-minimo-abatimento-declive-alinea-c"]))
+    assert simula.LIMITE_ESCALAO_1 == D(str(valores["sim-irs-escalao-1-limite"]))
     for k in range(1, 9):
         assert simula.LIMITES[k - 1] == D(str(valores[f"sim-irs-escalao-{k}-limite"]))
         assert simula.TAXA_MEDIA[k - 1] == D(str(valores[f"sim-irs-escalao-{k}-taxa-media"]))
