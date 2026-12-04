@@ -34,6 +34,12 @@ DECLIVE_ABATIMENTO = D("2.60")
 # sim-irs-minimo-abatimento-parcela-final: art. 70.º n.º 2, alínea b) — parcela fixa «Limite despesas
 # gerais ÷ taxa do 1.º escalão» (250 ÷ 0,122 = 2 049,18 €), que sai do abatimento em todos os casos
 PARCELA_LIMITE = D("2049.18")
+# sim-irs-minimo-abatimento-alinea-c: art. 70.º, n.º 3, L = 12 880 − 2 049,18 ÷ 3,60 + 8 342 ÷ 3,60 = 14 628,01 €;
+# acima de L, art. 70.º n.º 2, alínea c), o abatimento desce 1,35 € por cada € de bruto (sim-irs-minimo-abatimento-declive-alinea-c)
+LIMITE_ALINEA_C = D("14628.01")
+DECLIVE_ALINEA_C = D("1.35")
+# sim-irs-escalao-1-limite: limite do 1.º escalão, parcela da alínea c)
+LIMITE_ESCALAO_1 = D("8342")
 # sim-irs-despesas-gerais-tecto: art. 78.º-B n.º 1, tecto anual por titular da dedução à coleta
 # das despesas gerais familiares
 DEDUCAO_COLETA = D("250")
@@ -83,8 +89,14 @@ def calcula_salario(salario_mensal):
         # e a soma das deduções específicas; o IRS incide só na parte da coletável que exceder o abatimento.
         # Mesmo no referencial, o IRS só dá zero com os 250 € de despesas gerais assumidos; sem elas
         # seria 250 € a 920 €/mês.
-        abatimento = max(D("0"), MINIMO_EXISTENCIA - DECLIVE_ABATIMENTO * (bruto - MINIMO_EXISTENCIA)
-                         - PARCELA_LIMITE - deducao)
+        if bruto <= LIMITE_ALINEA_C:
+            abatimento = max(D("0"), MINIMO_EXISTENCIA - DECLIVE_ABATIMENTO * (bruto - MINIMO_EXISTENCIA)
+                             - PARCELA_LIMITE - deducao)
+        else:
+            # art. 70.º n.º 2, alínea c): acima de L (n.º 3), o abatimento desce 1,35 € por cada € de bruto
+            # acima de L, a partir de L − limite do 1.º escalão
+            abatimento = max(D("0"), LIMITE_ALINEA_C - LIMITE_ESCALAO_1
+                             - DECLIVE_ALINEA_C * (bruto - LIMITE_ALINEA_C) - deducao)
         # art. 78.º-B n.º 1: da coleta deduz-se o tecto anual das despesas gerais familiares; o mínimo
         # de existência (art. 70.º, n.º 2, al. b) já embute o limite das despesas gerais, e a dedução
         # à coleta só se tira fora dele. A dedução não gera reembolso (IRS nunca negativo).
