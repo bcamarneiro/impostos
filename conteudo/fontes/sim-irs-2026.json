@@ -418,7 +418,7 @@
       "fonte": "Código do IRS, art. 70.º, n.º 2, alínea b) (redação da Lei n.º 82/2023, de 29 de dezembro)",
       "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs70.aspx",
       "consultado": "2026-12-03",
-      "citacao": "o montante do abatimento é igual à diferença positiva entre o valor de referência - 2,60 x (rendimentos brutos - valor de referência) e a soma das deduções específicas"
+      "citacao": "o montante do abatimento é igual à diferença positiva entre o valor de referência - 2,60 x (rendimentos brutos - valor de referência) e a soma das deduções específicas com Limite despesas gerais/taxa 1.º escalão"
     },
     {
       "id": "sim-irs-despesas-gerais-tecto",
@@ -432,6 +432,63 @@
       "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs78b.aspx",
       "consultado": "2026-12-03",
       "citacao": "À coleta do IRS devido pelos sujeitos passivos é dedutível um montante correspondente a 35 % do valor suportado por qualquer membro do agregado familiar, com o limite global de € 250 para cada sujeito passivo"
+    },
+    {
+      "id": "sim-irs-minimo-abatimento-parcela-final",
+      "rotulo": "Parcela final da alínea b) do abatimento do mínimo de existência: Limite despesas gerais ÷ taxa do 1.º escalão",
+      "valor": 2049.18,
+      "unidade": "€ de abatimento a menos (Limite despesas gerais ÷ taxa do 1.º escalão)",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "conta": "art. 70.º, n.º 2, al. b): a soma das deduções específicas vem «com Limite despesas gerais/taxa 1.º escalão». Pelo n.º 5, al. c) e d), o Limite despesas gerais é o limite do art. 78.º-B, n.º 1 (250 €) e a Taxa 1.º escalão é a do art. 68.º, n.º 1 (12,2 %): 250 ÷ 0,122 = 2 049,18 €, arredondado ao cêntimo",
+      "parcelas": [
+        "sim-irs-despesas-gerais-tecto",
+        "sim-irs-escalao-1-taxa"
+      ],
+      "fonte": "Código do IRS, art. 70.º, n.º 2, alínea b) e n.º 5, alíneas c) e d)",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs70.aspx",
+      "consultado": "2026-12-04",
+      "citacao": [
+        "a soma das deduções específicas com Limite despesas gerais/taxa 1.º escalão",
+        "«Limite despesas gerais», o montante do limite global, para cada sujeito passivo, da dedução de despesas gerais familiares, conforme definido no n.º 1 do artigo 78.º-B",
+        "«Taxa 1.º escalão», a taxa normal do 1.º escalão de IRS, em percentagem, conforme definido no n.º 1 do artigo 68.º"
+      ]
+    },
+    {
+      "id": "sim-irs-minimo-abatimento-declive-alinea-c",
+      "rotulo": "Redução do abatimento do mínimo de existência por cada euro de rendimento bruto acima de L (alínea c)",
+      "valor": 1.35,
+      "unidade": "€ de abatimento a menos por € acima de L",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Código do IRS, art. 70.º, n.º 2, alínea c) (redação da Lei n.º 34/2024, de 7 de agosto)",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs70.aspx",
+      "consultado": "2026-12-04",
+      "citacao": "o montante do abatimento é igual à diferença positiva entre L – limite do 1.º escalão – 1,35 × (rendimentos brutos – L) e a soma das deduções específicas"
+    },
+    {
+      "id": "sim-irs-minimo-abatimento-alinea-c",
+      "rotulo": "L: rendimento bruto a partir do qual o abatimento do mínimo de existência passa a descer 1,35 por euro (alínea c)",
+      "valor": 14628.01,
+      "unidade": "€",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "conta": "art. 70.º, n.º 3: L = valor de referência − Limite despesas gerais/Taxa 1.º escalão ÷ 3,60 + Limite do 1.º escalão ÷ 3,60 = 12 880 − 2 049,18 ÷ 3,60 + 8 342 ÷ 3,60 = 14 628,01 €, arredondado ao cêntimo. É o rendimento onde as alíneas b) e c) dão o mesmo abatimento. O Portal escreve «Taxa 1.º escalão x 3,60», que lido à letra não dá este valor; a divisão por 3,60 é a que iguala as duas alíneas",
+      "parcelas": [
+        "sim-irs-minimo-referencia",
+        "sim-irs-minimo-abatimento-parcela-final",
+        "sim-irs-escalao-1-limite"
+      ],
+      "fonte": "Código do IRS, art. 70.º, n.º 2, alínea c) e n.º 3 (redação da Lei n.º 82/2023, de 29 de dezembro)",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs70.aspx",
+      "consultado": "2026-12-04",
+      "citacao": [
+        "Para os titulares cujo total dos rendimentos brutos seja superior a L",
+        "L = valor de referência - (Limite despesas gerais/Taxa 1.º escalão x 3,60) + (Limite 1.º escalão/3,60)"
+      ]
     }
   ],
   "destino": {
