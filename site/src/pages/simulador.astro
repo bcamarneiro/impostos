@@ -1,0 +1,386 @@
+---
+// O simulador: um salário bruto mensal entra, o ano em impostos sai. A conta
+// é a do simula.ts (constroi(dados) no browser, os dados cravados na página em
+// build); nada sai da página — sem fetch, sem query strings, sem memória.
+// O único evento que a página emite: uma captura sem nenhum valor.
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import Base from "../layouts/Base.astro";
+import SimuladorTalao from "../components/SimuladorTalao.astro";
+import { ligaTexto, mostraValor } from "../lib/formato";
+import { readFileSync as importar } from "node:fs";
+import { transformWithOxc } from "vite";
+
+interface Numero {
+  id: string;
+  rotulo: string;
+  valor: number;
+  tipo: string;
+  fonte?: string;
+  url?: string;
+  conta?: string;
+}
+interface Apoio { sobre: string; fonte: string; url: string; citacao: string | string[]; }
+
+let raiz = fileURLToPath(new URL(".", import.meta.url));
+while (!existsSync(join(raiz, "conteudo", "fontes", "sim-iva-categorias.json"))) {
+  const acima = dirname(raiz);
+  if (acima === raiz) throw new Error("conteudo/fontes/ não encontrado a partir do simulador.");
+  raiz = acima;
+}
+const ler = (nome: string): { numeros: Numero[]; apoio?: Apoio[] } =>
+  JSON.parse(readFileSync(join(raiz, "conteudo", "fontes", nome + ".json"), "utf-8"));
+const numero = (lista: Numero[], id: string): Numero => {
+  const achado = lista.find((cada) => cada.id === id);
+  if (!achado) throw new Error(`Falta «${id}» nas fontes do simulador.`);
+  return achado;
+};
+
+// Os seis ficheiros que o constroi(dados) do simula.ts lê, cravados na página
+// (só id e valor — o resto da ficha fica nas páginas das fontes).
+const NOMES = [
+  "sim-rendimento-quintil",
+  "sim-despesa-ine",
+  "sim-iva-categorias",
+  "sim-referencias",
+  "sim-combustiveis-preco",
+  "combustiveis",
+];
+const dados = Object.fromEntries(
+  NOMES.map((nome) => [
+    nome,
+    { numeros: ler(nome).numeros.map(({ id, valor }) => ({ id, valor })) },
+  ]),
+);
+
+// As fontes dos pressupostos, dos mesmos ficheiros.
+const ssTrabalhador = numero(ler("seguranca-social-trabalhador").numeros, "ss-taxa-trabalhador");
+const ssPatrao = numero(ler("seguranca-social-patrao").numeros, "ss-taxa-patrao");
+const referencias = ler("sim-referencias").numeros;
+const imi = numero(referencias, "imi-medio-predio-urbano");
+const imiBase = numero(referencias, "coleta-im-i-urbana-2024");
+const combustivel072 = numero(referencias, "despesa-combustivel-072");
+const preco95 = numero(ler("sim-combustiveis-preco").numeros, "preco-gasolina-95");
+const dgeg = ler("sim-combustiveis-preco").apoio![0];
+const isp = numero(ler("combustiveis").numeros, "isp-gasolina-sem-chumbo");
+const co2 = numero(ler("combustiveis").numeros, "co2-gasolina");
+const iucLei = numero(ler("iuc").numeros, "iuc-b-cilindrada-1");
+const quintilFontes = ler("sim-rendimento-quintil");
+const despesaFontes = ler("sim-despesa-ine");
+const irsFonte = numero(ler("sim-irs-2026").numeros, "sim-irs-escalao-1-taxa");
+
+// A conta do ISP do carro de exemplo, para o pressuposto: litros = despesa do
+// INE ÷ preço DGEG (a mesma divisão do simula.ts; o imposto exato vem da lib).
+const litros = (Math.round((combustivel072.valor / preco95.valor) * 10) / 10)
+  .toString()
+  .replace(".", ",");
+const contaIsp = `${mostraValor(combustivel072.valor)}\u00a0€ ÷ ${mostraValor(preco95.valor)}\u00a0€/litro`;
+
+// O constroi da lib, para o browser: a mesma fonte de simula.ts, sem a leitura
+// por omissão (é de node — os dados de entrada vão cravados na página em
+// baixo) e sem os imports de node; o Vite transpila as anotações. A conta é a
+// da lib, à letra — não há uma segunda versão.
+const fonteLib = importar(join(process.cwd(), "src", "lib", "simula.ts"), "utf-8");
+const paraBrowser = fonteLib
+  .split("// Leitura por omissão")[0]
+  .replace(/^import .*$/gm, "")
+  .replace(/^export /gm, "");
+const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { lang: "ts" })).code;
+---
+<Base titulo="O simulador: o teu ano em impostos">
+  <article class="simulador">
+    <h1>O teu ano em impostos</h1>
+    <p class="entrada">
+      Escreve o salário bruto mensal e vê, num ano de 14 meses, para onde vai o
+      teu dinheiro — e o do patrão: o que pagas de IRS e de Segurança Social e o
+      que já vem dentro dos preços do que gastas. Tudo se calcula aqui na
+      página; o que escreves não sai dela.
+    </p>
+
+    <section class="papel contas" aria-label="O teu salário">
+      <p class="rotulo">Salário bruto mensal</p>
+      <label class="salario">
+        <input type="number" id="salario" min="0" step="0.01" value="1000" inputmode="decimal" autocomplete="off" aria-label="Salário bruto mensal, em euros" />
+        <span class="euro">€</span>
+      </label>
+      <div class="interruptores">
+        <label class="interruptor"><input type="checkbox" id="tenho-carro" /> Tenho carro</label>
+        <label class="interruptor"><input type="checkbox" id="tenho-casa" /> Tenho casa</label>
+      </div>
+    </section>
+
+    <section class="custo" aria-label="De cada 100 euros, quantos vão para impostos">
+      <p class="frase">
+        De cada 100&nbsp;€ que o teu trabalho custa, <strong data-impostos-em-100>0</strong> vão para impostos.
+      </p>
+      <div class="papel barra-papel">
+        <div class="barra" data-barra aria-hidden="true">
+          <span data-parte="fica" class="resto"></span>
+          <span data-parte="irs" class="imposto"></span>
+          <span data-parte="ss-tua" class="imposto"></span>
+          <span data-parte="ss-patrao" class="imposto"></span>
+          <span data-parte="iva" class="imposto"></span>
+          <span data-parte="isp" class="imposto"></span>
+          <span data-parte="imi" class="imposto"></span>
+          <span data-parte="iuc" class="imposto"></span>
+        </div>
+        <ul class="legenda">
+          <li data-linha="fica">
+            <span class="rotulo">Fica contigo</span>
+            <span class="valor" data-valor="fica"></span>
+          </li>
+          <li data-linha="irs">
+            <span class="rotulo">IRS</span>
+            <span class="valor"><mark data-valor="irs"></mark></span>
+          </li>
+          <li data-linha="ss-tua">
+            <span class="rotulo">Segurança Social tua</span>
+            <span class="valor"><mark data-valor="ss-tua"></mark></span>
+          </li>
+          <li data-linha="ss-patrao">
+            <span class="rotulo">Segurança Social do patrão</span>
+            <span class="valor"><mark data-valor="ss-patrao"></mark></span>
+          </li>
+          <li data-linha="iva">
+            <span class="rotulo">IVA do que gastas</span>
+            <span class="valor"><mark data-valor="iva"></mark></span>
+          </li>
+          <li data-linha="isp" hidden>
+            <span class="rotulo">ISP do combustível</span>
+            <span class="valor"><mark data-valor="isp"></mark></span>
+          </li>
+          <li data-linha="imi" hidden>
+            <span class="rotulo">IMI da casa</span>
+            <span class="valor"><mark data-valor="imi"></mark></span>
+          </li>
+          <li data-linha="iuc" hidden>
+            <span class="rotulo">IUC do carro</span>
+            <span class="valor"><mark data-valor="iuc"></mark></span>
+          </li>
+        </ul>
+        <p class="nota-irs" data-nota-irs hidden>
+          O IRS a zero no salário mínimo vale só com o pressuposto do tecto de 250 euros por ano de despesas gerais dedutíveis (art. 78.º-B, por titular): é o que a lei deixa deduzir sem facturas — o simulador não sabe as tuas despesas.
+        </p>
+      </div>
+    </section>
+
+    <SimuladorTalao />
+
+    <section class="pressupostos" aria-label="Os pressupostos">
+      <h2>Os pressupostos</h2>
+      <ol>
+        <li>
+          <p>Solteiro, sem dependentes, trabalho por conta de outrem, no continente, 14 meses de salário por ano. O IRS é o que se apura na declaração anual, não a retenção mensal.</p>
+          <details class="fonte">
+            <summary>ver a fonte</summary>
+            <p>{irsFonte.fonte} — as tabelas e as regras (art. 68.º, 70.º e 78.º-B do CIRS) estão na <a href="/imposto/irs/">ficha do IRS</a>.</p>
+            <p><a href={irsFonte.url}>{ligaTexto(irsFonte.fonte!)}</a></p>
+          </details>
+        </li>
+        <li>
+          <p>Segurança Social: 11&nbsp;% descontados do teu bruto e 23,75&nbsp;% pagos pelo patrão, por cima.</p>
+          <details class="fonte">
+            <summary>ver a fonte</summary>
+            <p><a href="/imposto/seguranca-social-trabalhador/">A Segurança Social tua</a> e <a href="/imposto/seguranca-social-patrao/">a do patrão</a>, no site.</p>
+            <p><a href={ssTrabalhador.url}>{ligaTexto(ssTrabalhador.fonte!)}</a></p>
+            <p><a href={ssPatrao.url}>{ligaTexto(ssPatrao.fonte!)}</a></p>
+          </details>
+        </li>
+        <li>
+          <p>Quanto gastas vem da estrutura de despesa do INE, por quintil de rendimento. O quintil é uma construção do simulador, declarada: os cortes são de rendimento líquido por adulto equivalente (ICOR 2025, rendimentos de 2024) e a despesa por quintil vem do IDF 2022/2023 — bases diferentes, e a despesa não está actualizada para 2026. Não é «o teu quintil» segundo o INE.</p>
+          <details class="fonte">
+            <summary>ver a fonte</summary>
+            <p><a href={quintilFontes.apoio![0].url}>{ligaTexto(quintilFontes.apoio![0].fonte)}</a></p>
+            <p><a href={despesaFontes.apoio![0].url}>{ligaTexto(despesaFontes.apoio![0].fonte)}</a></p>
+          </details>
+        </li>
+        <li>
+          <p>O IVA de cada categoria vem com a taxa média declarada onde há mistura — as contas das misturas estão um toque abaixo do talão.</p>
+        </li>
+        <li>
+          <p>Com o interruptor «Tenho carro»: o ISP do combustível que o carro de exemplo gasta — {ligaTexto(litros)} litros por ano ({ligaTexto(contaIsp)}), ao preço DGEG do dia.</p>
+          <details class="fonte">
+            <summary>ver a fonte</summary>
+            <p><a href={dgeg.url}>{ligaTexto(dgeg.fonte)}</a></p>
+            <p><a href={isp.url}>{ligaTexto(isp.fonte!)}</a></p>
+            {co2.url && <p><a href={co2.url}>{ligaTexto(co2.fonte!)}</a></p>}
+          </details>
+        </li>
+        <li>
+          <p>Com «Tenho carro», também o IUC do carro de exemplo (1 200 cm³, 120 g/km NEDC, matriculado em 2020): {ligaTexto("96,92 € × 1,15 = 111,46 €")} no ano. Com «Tenho casa», o IMI médio de um prédio urbano ({ligaTexto("193,84 €")} em 2024).</p>
+          <details class="fonte">
+            <summary>ver a fonte</summary>
+            <p>O IUC está contado na <a href="/imposto/iuc/">ficha do IUC</a>; <a href={iucLei.url}>{ligaTexto(iucLei.fonte!)}</a></p>
+            <p>{ligaTexto(imi.conta!)}</p>
+            <p><a href={imiBase.url}>{ligaTexto(imiBase.fonte!)}</a></p>
+          </details>
+        </li>
+        <li>
+          <p>O que não gastas (a poupança) não paga IVA nesta conta: o IVA só existe no gasto.</p>
+        </li>
+      </ol>
+    </section>
+  </article>
+</Base>
+<script type="application/json" data-fontes set:html={JSON.stringify(dados)} />
+<script is:inline set:html={contaCodigo} />
+<script>
+  // O browser faz a conta: constroi(dados) é a função da lib, cravada acima;
+  // os dados de entrada vão no JSON desta página e os pesos do talão no do
+  // componente. O que se escreve não sai da página — a única captura não leva
+  // nenhum valor.
+  const dados = JSON.parse(document.querySelector("[data-fontes]").textContent);
+  const pesos = JSON.parse(document.querySelector("[data-talao-pesos]").textContent);
+  const conta = constroi(dados);
+
+  // O valor como a norma portuguesa escreve, a partir dos cêntimos.
+  const euros = (centimos) => {
+    const absoluto = String(Math.abs(Math.round(centimos)));
+    const inteiro = (absoluto.slice(0, -2) || "0").replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
+    return inteiro + "," + absoluto.padStart(3, "0").slice(-2) + "\u00a0€";
+  };
+  const aoCentimo = (valor) => Number(valor);
+
+  const salarioInput = document.getElementById("salario");
+  const carroInput = document.getElementById("tenho-carro");
+  const casaInput = document.getElementById("tenho-casa");
+  const partes = ["fica", "irs", "ss-tua", "ss-patrao", "iva", "isp", "imi", "iuc"];
+
+  const desenha = () => {
+    const salario = Number.isFinite(salarioInput.valueAsNumber) ? salarioInput.valueAsNumber : 0;
+    const r = conta.calcula(salario, carroInput.checked, casaInput.checked);
+
+    // A barra parte o custo do trabalho (bruto + SS do patrão): o que sobra
+    // para ti já sem o IVA, o ISP, o IMI e o IUC, e cada imposto.
+    const custo = aoCentimo(r.bruto) + aoCentimo(r.ss_patrao);
+    const valor = {
+      "irs": aoCentimo(r.irs),
+      "ss-tua": aoCentimo(r.ss_trabalhador),
+      "ss-patrao": aoCentimo(r.ss_patrao),
+      "iva": aoCentimo(r.iva),
+      "isp": aoCentimo(r.isp),
+      "imi": aoCentimo(r.imi),
+      "iuc": aoCentimo(r.iuc),
+    };
+    valor.fica = custo - Object.values(valor).reduce((a, v) => a + v, 0);
+    const impostos = custo - valor.fica;
+    const visivel = {
+      fica: true, irs: true, "ss-tua": true, "ss-patrao": true, iva: true,
+      isp: carroInput.checked, imi: casaInput.checked, iuc: carroInput.checked,
+    };
+
+    for (const cada of partes) {
+      const parte = document.querySelector(`[data-parte="${cada}"]`);
+      parte.style.flexGrow = String(Math.max(0, valor[cada]));
+      parte.hidden = valor[cada] === 0;
+      const linha = document.querySelector(`[data-linha="${cada}"]`);
+      linha.hidden = !visivel[cada];
+      linha.querySelector("[data-valor]").textContent = euros(valor[cada]);
+    }
+    const por100 = custo > 0 ? Math.round((impostos / custo) * 1000) / 10 : 0;
+    document.querySelector("[data-impostos-em-100]").textContent = String(por100).replace(".", ",");
+    document.querySelector("[data-nota-irs]").hidden = aoCentimo(r.irs) !== 0;
+
+    // O talão do dia: o gasto desta pessoa em cada categoria do INE, com o
+    // IVA de cada linha tirado do preço (base × taxa ÷ 100 + taxa).
+    const gasto = aoCentimo(r.gasto);
+    document.querySelectorAll("[data-talao] li[data-cat]").forEach((linha, i) => {
+      const taxa = Number(linha.dataset.taxa);
+      const linhaEuros = (gasto * pesos[i][r.quintil - 1]) / 100;
+      linha.querySelector("[data-talao-euros]").textContent = euros(linhaEuros);
+      linha.querySelector("[data-talao-iva]").textContent = euros((linhaEuros * taxa) / (100 + taxa));
+    });
+    document.querySelector("[data-talao-poupanca]").textContent = euros(aoCentimo(r.liquido) - gasto);
+  };
+
+  let avisou = false;
+  const mexeu = () => {
+    desenha();
+    if (!avisou) {
+      avisou = true;
+      window.posthog?.capture("usou o simulador");
+    }
+  };
+  salarioInput.addEventListener("input", mexeu);
+  carroInput.addEventListener("change", mexeu);
+  casaInput.addEventListener("change", mexeu);
+  desenha();
+</script>
+
+<style>
+  .simulador {
+    display: grid;
+    gap: 2.4rem;
+    justify-items: center;
+  }
+  .simulador > .entrada { margin: 0; }
+
+  .papel {
+    width: min(100%, 25rem);
+    background: var(--papel-branco);
+    padding: 1.6rem 1.4rem 2.2rem;
+    font-family: var(--mono);
+    font-size: 0.92rem;
+    color: var(--tinta);
+    box-shadow: 0 1px 0 #c3cad1, 0 14px 30px -18px #1b243066;
+    /* o rasgo do papel, em baixo */
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 95% 100%, 90% calc(100% - 8px), 85% 100%, 80% calc(100% - 8px), 75% 100%, 70% calc(100% - 8px), 65% 100%, 60% 100%, 55% calc(100% - 8px), 50% 100%, 45% 100%, 40% calc(100% - 8px), 35% 100%, 30% calc(100% - 8px), 25% 100%, 20% calc(100% - 8px), 15% 100%, 10% calc(100% - 8px), 5% 100%, 0 calc(100% - 8px));
+    transform: rotate(-0.6deg);
+  }
+  .contas .rotulo { margin: 0 0 0.4rem; }
+  .salario { display: flex; align-items: baseline; gap: 0.4rem; }
+  .salario input {
+    font: inherit;
+    font-size: 1.5rem;
+    width: 100%;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid var(--linha);
+    color: var(--tinta);
+    background: var(--papel-branco);
+  }
+  .salario .euro { font-size: 1.15rem; }
+  .interruptores { display: flex; flex-wrap: wrap; gap: 1.2rem; margin: 1.1rem 0 0; }
+  .interruptor { display: flex; align-items: center; gap: 0.45rem; cursor: pointer; }
+  .interruptor input { accent-color: var(--caneta); width: 1rem; height: 1rem; }
+
+  .custo {
+    margin: 0;
+    display: grid;
+    gap: 1rem;
+    justify-items: center;
+  }
+  .frase { margin: 0; max-width: 30rem; text-align: center; font-size: 1.25rem; }
+  .papel .barra {
+    display: flex;
+    height: 1.2rem;
+    margin: 0.5rem 0 0.4rem;
+    gap: 2px;
+  }
+  .resto { background: #dfe4e9; }
+  .imposto { background: var(--marcador); outline: 1px solid #e6c400; }
+  .legenda { margin: 0.6rem 0 0; padding: 0; list-style: none; }
+  .legenda li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.8rem;
+    padding: 0.3rem 0;
+    border-bottom: 1px dashed var(--linha);
+  }
+  .legenda li:last-child { border-bottom: 0; }
+  .legenda .valor { white-space: nowrap; }
+  mark {
+    background: linear-gradient(transparent 12%, var(--marcador) 12%, var(--marcador) 88%, transparent 88%);
+    padding: 0 0.2em;
+    color: inherit;
+    font-weight: 600;
+  }
+  .nota-irs { margin: 0.9rem 0 0; color: var(--cinza); font-size: 0.85rem; line-height: 1.5; }
+
+  .pressupostos { max-width: 40rem; }
+  .pressupostos ol { margin: 0; padding-inline-start: 1.3rem; }
+  .pressupostos li p { margin: 0; }
+  .fonte summary { cursor: pointer; color: var(--caneta); }
+  .fonte p { margin: 0.25rem 0 0; font-size: 0.9rem; }
+</style>
+
