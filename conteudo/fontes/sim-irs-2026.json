@@ -526,5 +526,8 @@
       "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/cirs_rep/pages/irs25.aspx",
       "citacao": "Se, porém, as contribuições obrigatórias para regimes de proteção social e para subsistemas legais de saúde excederem o limite fixado na alínea a) do número anterior, aquela dedução é pelo montante total dessas contribuições"
     }
+  ],
+  "notas": [
+    "O IRS a zero no salário mínimo vale só com o pressuposto do tecto de 250 euros por ano de despesas gerais dedutíveis (art. 78.º-B, por titular): é o que a lei deixa deduzir sem facturas — o simulador não sabe as tuas despesas."
   ]
 }
