@@ -31,6 +31,9 @@ MINIMO_EXISTENCIA = max(D("12880"), D("1.5") * MESES * IAS)
 # sim-irs-minimo-abatimento-declive: art. 70.º n.º 2, alínea b) — acima do referencial, o abatimento
 # do mínimo de existência desce 2,60 € por cada € de rendimento bruto acima do valor de referência
 DECLIVE_ABATIMENTO = D("2.60")
+# sim-irs-minimo-abatimento-parcela-final: art. 70.º n.º 2, alínea b) — parcela fixa «Limite despesas
+# gerais ÷ taxa do 1.º escalão» (250 ÷ 0,122 = 2 049,18 €), que sai do abatimento em todos os casos
+PARCELA_LIMITE = D("2049.18")
 # sim-irs-despesas-gerais-tecto: art. 78.º-B n.º 1, tecto anual por titular da dedução à coleta
 # das despesas gerais familiares
 DEDUCAO_COLETA = D("250")
@@ -76,11 +79,15 @@ def calcula_salario(salario_mensal):
         irs = D("0")
     else:
         # art. 70.º n.º 2, alínea b): o abatimento à coletável é a diferença positiva entre o
-        # referencial menos 2,60 € por cada € de bruto acima dele e a soma das deduções específicas;
-        # o IRS incide só na parte da coletável que exceder o abatimento
-        abatimento = max(D("0"), MINIMO_EXISTENCIA - DECLIVE_ABATIMENTO * (bruto - MINIMO_EXISTENCIA) - deducao)
-        # art. 78.º-B n.º 1: da coleta deduz-se o tecto anual das despesas gerais familiares;
-        # a dedução não gera reembolso (IRS nunca negativo)
+        # referencial menos 2,60 € por cada € de bruto acima dele, menos a parcela final (2 049,18 €)
+        # e a soma das deduções específicas; o IRS incide só na parte da coletável que exceder o abatimento.
+        # Mesmo no referencial, o IRS só dá zero com os 250 € de despesas gerais assumidos; sem elas
+        # seria 250 € a 920 €/mês.
+        abatimento = max(D("0"), MINIMO_EXISTENCIA - DECLIVE_ABATIMENTO * (bruto - MINIMO_EXISTENCIA)
+                         - PARCELA_LIMITE - deducao)
+        # art. 78.º-B n.º 1: da coleta deduz-se o tecto anual das despesas gerais familiares; o mínimo
+        # de existência (art. 70.º, n.º 2, al. b) já embute o limite das despesas gerais, e a dedução
+        # à coleta só se tira fora dele. A dedução não gera reembolso (IRS nunca negativo).
         irs = max(D("0"), irs_da_coletavel(coletavel - abatimento) - DEDUCAO_COLETA)
     liquido = bruto - ss_trabalhador - irs
     return {
