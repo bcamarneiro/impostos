@@ -489,6 +489,11 @@ def main():
         + len(soma["numeros"])
     )
     total_paginas = sum(1 for _ in DIST.rglob("*.html"))
+    if total_paginas < 14:
+        # 13 hoje: as 7 fichas + inicio + escada, despesa, soma, metodo,
+        # quem-faz. A 14.ª é a /simulador, que funde depois deste bilhete.
+        print(f"14 páginas, encontrei {total_paginas}")
+        return 1
     print(
         f"OK {total_paginas} páginas ({len(fichas)} fichas), "
         f"{total_numeros} números conferidos, domínios externos: {len(dominios)}"
