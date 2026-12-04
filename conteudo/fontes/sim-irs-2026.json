@@ -30,7 +30,7 @@
     },
     {
       "id": "sim-irs-escalao-1-taxa-media",
-      "rotulo": "Taxa média do IRS para o rendimento até ao limite do 1.º escalão",
+      "rotulo": "Taxa média do IRS do 1.º escalão, aplicada à taxa média dele",
       "valor": 12.2,
       "unidade": "%",
       "ano": 2026,
