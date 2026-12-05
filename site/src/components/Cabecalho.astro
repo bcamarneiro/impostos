@@ -1,0 +1,122 @@
+---
+import { NOME } from "../nome";
+import { ligaTexto } from "../lib/formato";
+
+// Base por omissão: "/" — quando o site for servido de camarneiro.com/impostos
+// (bilhete do 3d), o BASE_URL traz o prefixo e os links mudam sem tocar aqui.
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const caminho = Astro.url.pathname;
+
+// As 7 entradas do menu; «Impostos» é a âncora das fichas no início
+// (o index.astro leva id="fichas" no talão).
+const entradas = [
+  { nome: "Impostos", href: `${base}#fichas`, fichas: true },
+  { nome: "Simulador", href: `${base}simulador/` },
+  { nome: "De cada 100 €", href: `${base}soma/` },
+  { nome: "Escada do IRS", href: `${base}escada/` },
+  { nome: "Despesa", href: `${base}despesa/` },
+  { nome: "Método", href: `${base}metodo/` },
+  { nome: "Quem faz", href: `${base}quem-faz/` },
+];
+
+// A página actual: o início e as fichas /imposto/<id> acendem «Impostos».
+const actual = (entrada: (typeof entradas)[number]) =>
+  entrada.fichas
+    ? caminho === base || caminho.startsWith(`${base}imposto/`)
+    : caminho === entrada.href;
+---
+
+<header class="cab-cabecalho">
+  <a class="cab-marca" href={base} aria-label="Início">
+    <svg class="cab-desenho" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+      <path class="cab-contorno" d="M9 4h14v22l-2.33-1.6-2.34 1.6-2.33-1.6-2.33 1.6-2.34-1.6-2.33 1.6z" />
+      <path class="cab-linha" d="M12.5 10.5h7" />
+      <path class="cab-linha" d="M12.5 14h7" />
+      <path class="cab-traco" d="M10.9 19.7l10.2-1.2" />
+    </svg>
+    <span class="cab-nome">{NOME}</span>
+  </a>
+  <details class="cab-menu">
+    <summary>Menu</summary>
+    <nav aria-label="Páginas">
+      <ul>
+        {entradas.map((entrada) => (
+          <li>
+            <a href={entrada.href} aria-current={actual(entrada) ? "page" : undefined}>{ligaTexto(entrada.nome)}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </details>
+</header>
+
+<style is:inline>
+/* 05/12: cabeçalho e menu. Inline porque as capturas abrem por file:// e
+   para as media queries chegarem ao HTML tal como estão escritas. */
+.cab-cabecalho {
+  width: min(64rem, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 1.1rem 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+}
+.cab-marca {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--tinta);
+  text-decoration: none;
+  font-weight: 700;
+}
+.cab-marca:hover .cab-nome { text-decoration: underline; text-underline-offset: 0.18em; }
+.cab-desenho { flex: none; }
+.cab-contorno { fill: var(--papel-branco); stroke: var(--tinta); stroke-width: 1.6; stroke-linejoin: round; }
+.cab-linha { fill: none; stroke: var(--cinza); stroke-width: 1.4; stroke-linecap: round; }
+.cab-traco { fill: none; stroke: var(--marcador); stroke-width: 4.4; stroke-linecap: round; }
+.cab-menu { font-size: 1rem; }
+.cab-menu summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 0.45rem 0.9rem;
+  border: 1.5px solid var(--caneta);
+  border-radius: 999px;
+  color: var(--caneta);
+  font-weight: 600;
+}
+.cab-menu summary::-webkit-details-marker { display: none; }
+.cab-menu summary:hover { text-decoration: underline; }
+.cab-menu ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  margin: 0.7rem 0 0;
+  padding: 0;
+}
+.cab-menu li + li { margin-top: 0; } /* o li + li global do Base não se aplica ao menu */
+.cab-menu a {
+  display: inline-block;
+  padding: 0.3rem 0.5rem;
+  color: var(--caneta);
+  text-decoration: none;
+}
+.cab-menu a:hover { text-decoration: underline; }
+.cab-menu a[aria-current="page"] { font-weight: 700; text-decoration: underline; text-underline-offset: 0.18em; }
+/* a 1280 px o menu fica numa linha: sem o «Menu» e com o conteúdo visível
+   (o fechado esconde-se no ::details-content do user agent; aqui abre-se
+   por CSS, sem JavaScript) */
+@media (min-width: 80rem) {
+  .cab-menu summary { display: none; }
+  .cab-menu::details-content { content-visibility: visible; display: block; }
+  .cab-menu ul { flex-direction: row; flex-wrap: wrap; gap: 0.1rem 0.9rem; margin: 0; }
+}
+/* a 360 px o menu ocupa a linha dele, por baixo do logótipo */
+@media (max-width: 22.5rem) {
+  .cab-menu { width: 100%; }
+}
+</style>
