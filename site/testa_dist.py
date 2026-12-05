@@ -13,6 +13,11 @@ IMPOSTOS = SITE.parent / "conteudo" / "impostos"
 ESCADA = SITE.parent / "conteudo" / "escada.json"
 DESPESA = SITE.parent / "conteudo" / "despesa.json"
 SOMA = SITE.parent / "conteudo" / "soma.json"
+# As fontes que a /simulador lê (src/pages/simulador.astro).
+SIMULADOR = [
+    "sim-rendimento-quintil", "sim-despesa-ine", "sim-iva-categorias",
+    "sim-referencias", "sim-combustiveis-preco", "sim-irs-2026",
+]
 POSTHOG = {"eu.i.posthog.com", "eu-assets.i.posthog.com"}
 
 # Etiquetas que partem o texto em linha: o que fica de um lado e do
@@ -446,6 +451,12 @@ def main():
         for numero in ficha["numeros"]
         if numero.get("exemplo", {}).get("url")
     }
+    for nome in SIMULADOR:
+        simulador = json.loads(
+            (SITE.parent / "conteudo" / "fontes" / f"{nome}.json").read_text(encoding="utf-8")
+        )
+        fontes |= {n["url"] for n in simulador["numeros"] if n.get("url")}
+        fontes |= {e["url"] for e in simulador.get("apoio") or [] if e.get("url")}
     problemas = []
     dominios = set()
     for caminho in sorted(DIST.rglob("*.html")):
