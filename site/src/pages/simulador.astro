@@ -240,7 +240,8 @@ const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { 
     const inteiro = (absoluto.slice(0, -2) || "0").replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0");
     return inteiro + "," + absoluto.padStart(3, "0").slice(-2) + "\u00a0€";
   };
-  const aoCentimo = (valor) => Number(valor);
+  // O calcula devolve euros em texto («491.90»); o euros() quer cêntimos.
+  const aoCentimo = (valor) => Math.round(Number(valor) * 100);
 
   const salarioInput = document.getElementById("salario");
   const carroInput = document.getElementById("tenho-carro");
