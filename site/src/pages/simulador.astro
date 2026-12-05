@@ -2,7 +2,9 @@
 // O simulador: um salário bruto mensal entra, o ano em impostos sai. A conta
 // é a do simula.ts (constroi(dados) no browser, os dados cravados na página em
 // build); nada sai da página — sem fetch, sem query strings, sem memória.
-// O único evento que a página emite: uma captura sem nenhum valor.
+// O único evento que a página emite: uma captura sem nenhum valor. O Base.astro
+// também emite «abriu fonte» e «abriu ficha» com o id da ficha/número, lido do
+// dataset do link (data-numero), sem valores escritos.
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -179,7 +181,7 @@ const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { 
           </details>
         </li>
         <li>
-          <p>Segurança Social: 11&nbsp;% descontados do teu bruto e 23,75&nbsp;% pagos pelo patrão, por cima.</p>
+          <p>Segurança Social: a parte que sai do teu bruto e a que o patrão paga por cima são as taxas das fichas da Segurança Social tua e do patrão, que o simulador usa.</p>
           <details class="fonte">
             <summary>ver a fonte</summary>
             <p><a href="/imposto/seguranca-social-trabalhador/">A Segurança Social tua</a> e <a href="/imposto/seguranca-social-patrao/">a do patrão</a>, no site.</p>
