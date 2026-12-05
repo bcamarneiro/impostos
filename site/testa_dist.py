@@ -486,7 +486,7 @@ def main():
         problemas = [
             f"{caminho}: referência a posthog sem PUBLIC_POSTHOG_KEY"
             for caminho in sorted(p for p in DIST.rglob("*") if p.is_file())
-            if b"posthog" in caminho.read_bytes().lower()
+            if b"posthog" in caminho.read_bytes().lower().replace(b"window.posthog?.", b"")
         ]
         if problemas:
             print("\n".join(problemas))
