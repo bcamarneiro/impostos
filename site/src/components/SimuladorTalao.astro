@@ -38,8 +38,10 @@ const CATEGORIAS = Array.from({ length: 13 }, (_, i) => String(i + 1).padStart(2
 
 // O peso da categoria no quintil q (0 a 4), ancorado no 3.º quintil
 // (estrutura-XX) e subido/descido pelos trans-XX-* — a fórmula de pesosDe
-// do simula.ts, normalizada para somar 100. Embutidos com 10 casas para o
-// talão não divergir do total da lib mais do que os cêntimos das linhas.
+// do simula.ts. Como o pesosQuintil, as 13 categorias são normalizadas DENTRO
+// de cada quintil para somarem 100 (uma coluna por quintil, não uma linha por
+// categoria). Embutidos com 10 casas para o talão não divergir do total da
+// lib mais do que os cêntimos das linhas.
 const pesoDe = (cat: string): number[] => {
   const p3 = valor(despesa, "estrutura-" + cat);
   const p2 = p3 - valor(despesa, `trans-${cat}-q2-q3`);
@@ -49,10 +51,13 @@ const pesoDe = (cat: string): number[] => {
   return [p1, p2, p3, p4, p5].map((p) => Math.max(0, p));
 };
 const bruto = CATEGORIAS.map(pesoDe);
-const pesos = bruto.map((pesosDaCat) => {
-  const soma = pesosDaCat.reduce((a, p) => a + p, 0);
-  return pesosDaCat.map((p) => Math.round((p / soma) * 1e10) / 1e10);
-});
+const pesosDoQuintil = (q: number): number[] => {
+  const soma = bruto.reduce((a, daCat) => a + daCat[q], 0);
+  return bruto.map((daCat) => Math.round((daCat[q] / soma) * 100 * 1e10) / 1e10);
+};
+const porQuintil = [0, 1, 2, 3, 4].map(pesosDoQuintil);
+// pesos[categoria][quintil], o que o script da página lê: pesos[i][quintil - 1].
+const pesos = CATEGORIAS.map((_, i) => porQuintil.map((coluna) => coluna[i]));
 
 // Rótulos curtos derivados dos do INE: sem «Peso da…», sem a cauda, sem o
 // parêntese; o rótulo completo fica nas taxas do IVA, no details de baixo.
