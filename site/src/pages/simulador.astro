@@ -175,7 +175,7 @@ const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { 
           <details class="fonte">
             <summary>ver a fonte</summary>
             <p>{irsFonte.fonte} — as tabelas e as regras (art. 68.º, 70.º e 78.º-B do CIRS) estão na <a href="/imposto/irs/">ficha do IRS</a>.</p>
-            <p><a href={irsFonte.url}>{ligaTexto(irsFonte.fonte!)}</a></p>
+            <p><a href={irsFonte.url} data-evento="fonte" data-numero={irsFonte.id}>{ligaTexto(irsFonte.fonte!)}</a></p>
           </details>
         </li>
         <li>
@@ -183,8 +183,8 @@ const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { 
           <details class="fonte">
             <summary>ver a fonte</summary>
             <p><a href="/imposto/seguranca-social-trabalhador/">A Segurança Social tua</a> e <a href="/imposto/seguranca-social-patrao/">a do patrão</a>, no site.</p>
-            <p><a href={ssTrabalhador.url}>{ligaTexto(ssTrabalhador.fonte!)}</a></p>
-            <p><a href={ssPatrao.url}>{ligaTexto(ssPatrao.fonte!)}</a></p>
+            <p><a href={ssTrabalhador.url} data-evento="fonte" data-numero={ssTrabalhador.id}>{ligaTexto(ssTrabalhador.fonte!)}</a></p>
+            <p><a href={ssPatrao.url} data-evento="fonte" data-numero={ssPatrao.id}>{ligaTexto(ssPatrao.fonte!)}</a></p>
           </details>
         </li>
         <li>
@@ -204,16 +204,16 @@ const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { 
             <summary>ver a fonte</summary>
             <p><a href={dgeg.url}>{ligaTexto(dgeg.fonte)}</a></p>
             <p><a href={isp.url}>{ligaTexto(isp.fonte!)}</a></p>
-            {co2.url && <p><a href={co2.url}>{ligaTexto(co2.fonte!)}</a></p>}
+            {co2.url && <p><a href={co2.url} data-evento="fonte" data-numero={co2.id}>{ligaTexto(co2.fonte!)}</a></p>}
           </details>
         </li>
         <li>
           <p>Com «Tenho carro», também o IUC do carro de exemplo (1&nbsp;200 cm³, 120 g/km NEDC, matriculado em 2020): {ligaTexto("96,92 € × 1,15 = 111,46 €")} no ano. Com «Tenho casa», o IMI médio de um prédio urbano ({ligaTexto("193,84 €")} em 2024).</p>
           <details class="fonte">
             <summary>ver a fonte</summary>
-            <p>O IUC está contado na <a href="/imposto/iuc/">ficha do IUC</a>; <a href={iucLei.url}>{ligaTexto(iucLei.fonte!)}</a></p>
+            <p>O IUC está contado na <a href="/imposto/iuc/">ficha do IUC</a>; <a href={iucLei.url} data-evento="fonte" data-numero={iucLei.id}>{ligaTexto(iucLei.fonte!)}</a></p>
             <p>{ligaTexto(imi.conta!)}</p>
-            <p><a href={imiBase.url}>{ligaTexto(imiBase.fonte!)}</a></p>
+            <p><a href={imiBase.url} data-evento="fonte" data-numero={imiBase.id}>{ligaTexto(imiBase.fonte!)}</a></p>
           </details>
         </li>
         <li>
@@ -305,6 +305,9 @@ const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { 
   salarioInput.addEventListener("input", mexeu);
   carroInput.addEventListener("change", mexeu);
   casaInput.addEventListener("change", mexeu);
+  // Só o nome do evento, e só quando o interruptor fica ligado.
+  carroInput.addEventListener("change", () => { if (carroInput.checked) window.posthog?.capture("ligou carro"); });
+  casaInput.addEventListener("change", () => { if (casaInput.checked) window.posthog?.capture("ligou casa"); });
   desenha();
 </script>
 
