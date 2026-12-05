@@ -6,6 +6,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { ligaTexto } from "../lib/formato";
 
 interface Numero {
   id: string;
@@ -115,7 +116,7 @@ const taxaTexto = (t: number): string => String(t).replace(".", ",");
           {linha.taxa === 0 ? "sem IVA" : `${taxaTexto(linha.taxa)}\u00a0%`}
           {linha.tipo === "calculado" && " (taxa média, pesos declarados)"}
         </p>
-        {linha.conta && <p class="conta">{linha.conta}</p>}
+        {linha.conta && <p class="conta">{ligaTexto(linha.conta)}</p>}
         {linha.url && linha.fonte && (
           <p class="fonte"><a href={linha.url}>{linha.fonte}</a></p>
         )}
