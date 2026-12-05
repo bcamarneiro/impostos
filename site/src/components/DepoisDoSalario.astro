@@ -1,0 +1,115 @@
+---
+// «E depois do salário» (02/12, pedido do Bruno): por baixo das colunas da /soma, três
+// interruptores por coluna. O X de cada um sai da conta da lib (simula.ts, espelho do
+// simula.py) NA BUILD, para o salário dessa coluna: nada cravado à mão. Ligado, mostra o
+// imposto anual; «Ver as contas» dá a conta e as fontes. Sem JavaScript: o interruptor é
+// uma caixa de marcar, e o CSS mostra o resultado quando está ligada.
+import { calcula } from "../lib/simula";
+import { mostraValor } from "../lib/formato";
+
+interface Coluna { id: string; nome: string; salario: number; }
+interface Props { colunas: Coluna[]; }
+const { colunas } = Astro.props;
+
+const euros = (valor: number) => `${mostraValor(valor)}\u00a0€`;
+// Cêntimos inteiros: a soma de dois montantes não arrasta erros de vírgula flutuante.
+const centimos = (texto: string | number) => Math.round(Number(texto) * 100) / 100;
+
+const linhas = colunas.map((coluna) => {
+  // Com os dois interruptores ligados: o IVA não depende deles, o IMI e o ISP/IUC sim.
+  const r = calcula(coluna.salario, true, true);
+  return {
+    ...coluna,
+    quintil: r.quintil,
+    gasto: centimos(r.gasto),
+    iva: centimos(r.iva),
+    imi: centimos(r.imi),
+    carro: centimos(Number(r.isp) + Number(r.iuc)),
+    isp: centimos(r.isp),
+    iuc: centimos(r.iuc),
+  };
+});
+---
+
+<section class="depois" aria-label="E depois do salário: impostos que não saem do salário">
+  <h2>E depois do salário</h2>
+  <p class="intro">O que pagas noutros impostos, por ano, se a tua vida for esta. Liga o que é teu.</p>
+  <div class="colunas">
+    {linhas.map((c) => (
+      <div class="coluna-depois">
+        <p class="nome-depois">{c.nome} · {euros(c.salario)} por mês</p>
+
+        <input type="checkbox" class="sw" id={`${c.id}-compras`} />
+        <label class="interruptor" for={`${c.id}-compras`}>Fazes compras?</label>
+        <div class="mostra">
+          <p>+<span class="x" data-x="iva" data-salario={c.salario}>{euros(c.iva)}</span> por ano em impostos</p>
+          <details>
+            <summary>Ver as contas</summary>
+            <p>Gastas por ano {euros(c.gasto)}, a despesa típica do teu quintil ({c.quintil}.º). Sobre esse gasto entra o IVA à taxa de cada categoria.</p>
+            <p>Fontes: <a href="/imposto/iva/">IVA</a>, com a estrutura do INE.</p>
+          </details>
+        </div>
+
+        <input type="checkbox" class="sw" id={`${c.id}-casa`} />
+        <label class="interruptor" for={`${c.id}-casa`}>Tens casa?</label>
+        <div class="mostra">
+          <p>+<span class="x" data-x="imi" data-salario={c.salario}>{euros(c.imi)}</span> por ano em impostos</p>
+          <details>
+            <summary>Ver as contas</summary>
+            <p>O IMI médio de um prédio urbano, a mesma casa de referência para qualquer salário.</p>
+            <p>Fonte: <a href="/imposto/imi/">IMI</a>.</p>
+          </details>
+        </div>
+
+        <input type="checkbox" class="sw" id={`${c.id}-carro`} />
+        <label class="interruptor" for={`${c.id}-carro`}>Tens carro?</label>
+        <div class="mostra">
+          <p>+<span class="x" data-x="carro" data-salario={c.salario}>{euros(c.carro)}</span> por ano em impostos</p>
+          <details>
+            <summary>Ver as contas</summary>
+            <p>ISP sobre o combustível: {euros(c.isp)}. IUC do carro de referência: {euros(c.iuc)}.</p>
+            <p>Fontes: <a href="/imposto/combustiveis/">combustíveis</a> e <a href="/imposto/iuc/">IUC</a>.</p>
+          </details>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .depois { margin-top: 2.5rem; }
+  .depois h2 { margin: 0 0 0.4rem; font-size: 1.6rem; }
+  .intro { margin: 0 0 1rem; color: var(--cinza); }
+  .colunas { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+  .coluna-depois {
+    padding: 1.2rem 1.2rem 1rem;
+    background: var(--papel-branco);
+    border-radius: 3px;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .nome-depois { margin: 0; font-weight: 700; }
+  .sw { position: absolute; opacity: 0; pointer-events: none; }
+  .interruptor {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    cursor: pointer; font-weight: 600; user-select: none;
+  }
+  .interruptor::before {
+    content: ""; width: 2.2rem; height: 1.2rem; border: 1.5px solid var(--tinta);
+    border-radius: 999px; background: #eef1f4; position: relative;
+  }
+  .interruptor::after {
+    content: ""; position: absolute; margin-left: 0.2rem; width: 0.8rem; height: 0.8rem;
+    border-radius: 50%; background: var(--tinta); transform: translateY(0.1rem);
+  }
+  .interruptor { position: relative; }
+  .sw:checked + .interruptor::before { background: var(--marcador); }
+  .sw:checked + .interruptor::after { transform: translate(1rem, 0.1rem); }
+  .sw:focus-visible + .interruptor { outline: 2px solid var(--tinta); outline-offset: 2px; }
+  .mostra { display: none; }
+  .sw:checked + .interruptor + .mostra { display: block; }
+  .mostra p { margin: 0.2rem 0 0.4rem; font-family: var(--mono); font-size: 0.95rem; }
+  .x { font-weight: 800; }
+  .mostra details { font-size: 0.85rem; color: var(--cinza); }
+  .mostra details p { font-family: inherit; font-size: 0.85rem; }
+</style>

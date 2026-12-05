@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import Base from "../layouts/Base.astro";
 import { ligaTexto, mostraValor } from "../lib/formato";
+import DepoisDoSalario from "../components/DepoisDoSalario.astro";
 
 interface Numero {
   id: string;
@@ -87,6 +88,17 @@ const colunas = [
   };
 });
 const euros = (v: number) => `${mostraValor(v)}\u00a0€`;
+// Os salários das colunas de cima, da escada (o mesmo número que a conta usa).
+const salarioDe = (id: string): number => {
+  const numero = escada.numeros.find((cada: Numero) => cada.id === id);
+  if (!numero) throw new Error(`Falta o número ${id}.`);
+  return numero.valor;
+};
+const depoisDoSalario = [
+  { id: "minimo", nome: "Salário mínimo", salario: salarioDe("salario-minimo-mensal-2026") },
+  { id: "regular", nome: "Salário regular", salario: salarioDe("salario-regular-mensal-2026") },
+  { id: "dobro", nome: "O dobro do regular", salario: salarioDe("dobro-salario-regular-2026") },
+];
 ---
 
 <Base titulo={ligaTexto(soma.titulo)}>
@@ -113,6 +125,7 @@ const euros = (v: number) => `${mostraValor(v)}\u00a0€`;
         </figure>
       ))}
     </section>
+    <DepoisDoSalario colunas={depoisDoSalario} />
     <p class="leitura">Do salário mínimo ao dobro do regular, a fatia passa de {euros(colunas[0].por100)} para {euros(colunas[2].por100)} em cada 100{"\u00a0"}€.</p>
 
     <details class="tudo">
