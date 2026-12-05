@@ -96,7 +96,7 @@ const dentro = (preco: number, t: number) => (preco * t) / (100 + t);
     font-family: var(--mono);
     font-size: 0.92rem;
     color: var(--tinta);
-    box-shadow: 0 1px 0 #c3cad1, 0 14px 30px -18px #1b243066;
+    box-shadow: var(--sombra);
     /* o rasgo do talão, em baixo */
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 95% 100%, 90% calc(100% - 8px), 85% 100%, 80% calc(100% - 8px), 75% 100%, 70% calc(100% - 8px), 65% 100%, 60% calc(100% - 8px), 55% 100%, 50% calc(100% - 8px), 45% 100%, 40% calc(100% - 8px), 35% 100%, 30% calc(100% - 8px), 25% 100%, 20% calc(100% - 8px), 15% 100%, 10% calc(100% - 8px), 5% 100%, 0 calc(100% - 8px));
     transform: rotate(-0.6deg);
@@ -142,8 +142,8 @@ const dentro = (preco: number, t: number) => (preco * t) / (100 + t);
     margin: 0.5rem 0 0.4rem;
     gap: 2px;
   }
-  .resto { background: #dfe4e9; }
-  .imposto { background: var(--marcador); outline: 1px solid #e6c400; }
+  .resto { background: var(--resto); }
+  .imposto { background: var(--marcador); outline: 1px solid var(--marcador-borda); }
   .conta { margin: 0; }
   mark {
     background: linear-gradient(transparent 12%, var(--marcador) 12%, var(--marcador) 88%, transparent 88%);

@@ -1,7 +1,9 @@
 """A navegação que o Base.astro põe em todas as páginas: logótipo ligado a /,
 menu com as 7 entradas (aria-current na página certa, dobrado num <details> a
 360 px), link «Saltar para o conteúdo» e rodapé. Lê o dist (construído de
-fresco se faltar) — é o HTML que o visitante recebe."""
+fresco se faltar) — é o HTML que o visitante recebe. E o modo escuro: o
+script do tema no <head> antes dos estilos (sem piscar), o botão no
+cabeçalho, os tokens da noite e zero cores literais fora do Base.astro."""
 import re
 import subprocess
 from html.parser import HTMLParser
@@ -250,3 +252,95 @@ def test_sem_cores_literais_fora_dos_tokens():
         sem_tokens = re.sub(r"--[\w-]+\s*:[^;]*;", "", css)
         sobras = re.findall(r"#[0-9a-fA-F]{3,8}\b|rgba?\(", sem_tokens)
         assert not sobras, f"{relativo}: cores literais fora dos tokens: {sobras}"
+
+
+# Os seis tokens que a noite redefine, nos dois caminhos (a escolha do
+# visitante e a do sistema). O --marcador fica de fora: amarelo nos dois
+# temas; o texto que pousa nele tem o token próprio, sempre escuro.
+NOITE = ("--balcao", "--papel-branco", "--tinta", "--cinza", "--linha", "--caneta")
+
+
+def bloco_do_seletor(css, seletor):
+    """O corpo de uma regra «seletor { … }» (sem chaves dentro)."""
+    achado = re.findall(re.escape(seletor) + r"\s*\{(.*?)\}", css, re.S)
+    return achado[0] if achado else None
+
+
+def test_o_tema_tem_as_duas_vias_e_os_tokens_da_noite():
+    css = (RAIZ / "site" / "src" / "layouts" / "Base.astro").read_text(encoding="utf-8")
+    escolhido = bloco_do_seletor(css, ':root[data-tema="escuro"]')
+    assert escolhido is not None, "falta o bloco :root[data-tema=\"escuro\"]"
+    sistema = bloco_do_seletor(css, ':root:not([data-tema="claro"])')
+    assert sistema is not None, "falta o bloco :root:not([data-tema=\"claro\"]) dentro da media query"
+    assert "@media (prefers-color-scheme: dark)" in css, "falta a media query do sistema"
+    for via in (escolhido, sistema):
+        faltam = [token for token in NOITE if token not in via]
+        assert not faltam, f"a via da noite não redefine: {faltam}"
+        assert "color-scheme: dark" in via, "os controlos do formulário não acompanham a noite"
+    # o marcador fica amarelo e o seu texto é sempre tinta escura: o token
+    # define-se uma vez e a noite não o toca
+    assert "--tinta-no-marcador" in css, "falta o --tinta-no-marcador"
+    for via in (escolhido, sistema):
+        assert "--tinta-no-marcador:" not in via, "a noite não pode clarear a tinta do marcador"
+    assert "color-scheme: light dark" in css, "falta o color-scheme no :root"
+    claro = bloco_do_seletor(css, ':root[data-tema="claro"]')
+    assert claro is not None and "color-scheme: light" in claro, (
+        "escolher claro num sistema escuro não devolve os controlos claros"
+    )
+    assert re.search(r"mark\s*\{[^}]*--tinta-no-marcador", css, re.S), (
+        "o texto dos mark não usa o token do marcador"
+    )
+
+
+def test_o_script_do_tema_vem_antes_dos_estilos(paginas):
+    """Sem piscar: o script lê o localStorage e põe data-tema no <html>
+    antes do primeiro estilo chegar ao ecrã — em todas as páginas."""
+    for caminho in sorted(DIST.rglob("*.html")):
+        cabeca = caminho.read_text(encoding="utf-8").split("</head>")[0]
+        pelo_titulo = cabeca.find("<title>")
+        tema = re.search(r"<script[^>]*>(.*?)</script>", cabeca[pelo_titulo:], re.S)
+        assert tema is not None, f"{caminho}: sem o script do tema no <head>"
+        corpo = tema.group(1)
+        assert "localStorage" in corpo, f"{caminho}: o script do tema não lê o localStorage"
+        assert "data-tema" in corpo, f"{caminho}: o script do tema não põe data-tema no <html>"
+        assert "tema-js" in corpo, f"{caminho}: o script não liga o botão (.tema-js)"
+        primeiro_estilo = min(
+            (pos for pos in (cabeca.find("<style"), cabeca.find('rel="stylesheet"')) if pos != -1),
+            default=-1,
+        )
+        assert primeiro_estilo != -1, f"{caminho}: sem estilos no <head>"
+        assert pelo_titulo < pelo_titulo + tema.start() < primeiro_estilo, (
+            f"{caminho}: o script do tema não vem antes dos estilos"
+        )
+
+
+def test_o_cabecalho_tem_o_botao_de_tema(paginas):
+    for onde, arvore in paginas.items():
+        cabecalho = por_tag(arvore, "header")[0]
+        botoes = [b for b in por_tag(cabecalho, "button") if "tema-botao" in (b.attrs.get("class") or "")]
+        assert botoes, f"{onde}: o cabeçalho não tem o botão do tema"
+        rotulo = botoes[0].attrs.get("aria-label") or ""
+        assert "tema" in rotulo.lower(), f"{onde}: o botão do tema não diz o que faz"
+    # sem JavaScript o botão esconde-se (o <html> só leva .tema-js quando
+    # há scripts) e o site segue o sistema
+    css = (RAIZ / "site" / "src" / "components" / "Cabecalho.astro").read_text(encoding="utf-8")
+    assert ".tema-js .tema-botao" in css, "o botão devia só aparecer com JavaScript"
+    bloco = bloco_do_seletor(css, ".tema-botao")
+    assert bloco is not None and "display: none" in bloco, "o botão devia estar escondido por omissão"
+    # e o alternar está no Base: guarda a escolha e põe data-tema no <html>
+    base = (RAIZ / "site" / "src" / "layouts" / "Base.astro").read_text(encoding="utf-8")
+    assert 'localStorage.setItem("tema"' in base, "a escolha não fica no localStorage"
+    assert 'setAttribute("data-tema", seguinte)' in base, "o botão não põe data-tema no <html>"
+
+
+def test_nenhuma_cor_literal_fora_do_base():
+    """O grep do bilhete, em Python: nenhum .astro fora do Base.astro pode
+    ter cor escrita à mão — tudo por tokens."""
+    padrao = re.compile(r"#[0-9a-fA-F]{3,6}|rgba?\(")
+    for ficheiro in sorted((RAIZ / "site" / "src").rglob("*.astro")):
+        if ficheiro.name == "Base.astro":
+            continue
+        sobras = padrao.findall(ficheiro.read_text(encoding="utf-8"))
+        assert not sobras, (
+            f"{ficheiro.relative_to(RAIZ)}: cores literais fora dos tokens: {sobras}"
+        )
