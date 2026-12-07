@@ -110,7 +110,7 @@ const contaAbastecimento = (litros: number, taxa: number) =>
     font-family: var(--mono);
     font-size: 0.92rem;
     color: var(--tinta);
-    box-shadow: 0 1px 0 #c3cad1, 0 14px 30px -18px #1b243066;
+    box-shadow: var(--sombra);
     /* o rasgo do talão, em baixo */
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 95% 100%, 90% calc(100% - 8px), 85% 100%, 80% calc(100% - 8px), 75% 100%, 70% calc(100% - 8px), 65% 100%, 60% calc(100% - 8px), 55% 100%, 50% calc(100% - 8px), 45% 100%, 40% calc(100% - 8px), 35% 100%, 30% calc(100% - 8px), 25% 100%, 20% calc(100% - 8px), 15% 100%, 10% calc(100% - 8px), 5% 100%, 0 calc(100% - 8px));
     transform: rotate(-0.6deg);
@@ -195,13 +195,13 @@ const contaAbastecimento = (litros: number, taxa: number) =>
   }
 
   .resto {
-    background: #dfe4e9;
+    background: var(--resto);
     min-width: 0.55rem;
   }
 
   .imposto {
     background: var(--marcador);
-    outline: 1px solid #e6c400;
+    outline: 1px solid var(--marcador-borda);
     min-width: 0.55rem;
   }
 

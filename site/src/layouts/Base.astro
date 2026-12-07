@@ -7,6 +7,9 @@ import "@fontsource-variable/bricolage-grotesque/wght.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/600.css";
 
+import Cabecalho from "../components/Cabecalho.astro";
+import Rodape from "../components/Rodape.astro";
+
 const { titulo } = Astro.props;
 const chave = import.meta.env.PUBLIC_POSTHOG_KEY;
 ---
@@ -18,11 +21,47 @@ const chave = import.meta.env.PUBLIC_POSTHOG_KEY;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Os impostos explicados em linguagem simples." />
     <title>{titulo}</title>
+    <script is:inline>
+      // O tema lê-se antes da primeira pintura, para não piscar: a escolha
+      // guardada (localStorage, nunca sai do aparelho) põe data-tema no
+      // <html>; sem escolha ou sem JavaScript, segue o sistema
+      // (prefers-color-scheme). .tema-js liga o botão do cabeçalho.
+      var d = document.documentElement;
+      d.classList.add("tema-js");
+      try {
+        var tema = localStorage.getItem("tema");
+        if (tema === "claro" || tema === "escuro") d.setAttribute("data-tema", tema);
+      } catch (e) {}
+    </script>
   </head>
   <body>
-    <main>
+    <a class="salta" href="#conteudo">Saltar para o conteúdo</a>
+    <Cabecalho />
+    <main id="conteudo">
       <slot />
     </main>
+    <Rodape />
+    <script is:inline>
+      // O botão do tema no cabeçalho: alterna claro/escuro e guarda a
+      // escolha no localStorage (nunca sai do aparelho). Sem JavaScript o
+      // botão nem se mostra — o <html> só leva .tema-js quando há
+      // scripts — e o site segue o sistema.
+      (function () {
+        var botao = document.querySelector(".tema-botao");
+        if (!botao) return;
+        botao.addEventListener("click", function () {
+          var raiz = document.documentElement;
+          var sistema = window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? "escuro"
+            : "claro";
+          var seguinte = (raiz.getAttribute("data-tema") || sistema) === "escuro"
+            ? "claro"
+            : "escuro";
+          raiz.setAttribute("data-tema", seguinte);
+          try { localStorage.setItem("tema", seguinte); } catch (e) {}
+        });
+      })();
+    </script>
     {chave && (
       <script define:vars={{ chave }}>
         !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)")}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagResult isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags resetGroupPropertiesForFlags setGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
@@ -65,6 +104,17 @@ const chave = import.meta.env.PUBLIC_POSTHOG_KEY;
     --sol: var(--marcador);
     --linha: #c9d0d7;
 
+    /* tokens da noite e das barras (05/12): o marcador fica amarelo nos
+       dois temas, por isso o texto que pousa nele tem token próprio */
+    --tinta-no-marcador: #1b2430; /* sempre escuro, como um marcador num papel real */
+    --mel: #ffd000; /* o segundo amarelo (a fatia que fica para o patrão) */
+    --resto: #dfe4e9; /* nas barras, o que não é imposto */
+    --marcador-borda: #e6c400; /* contorno do imposto nas barras */
+    --papel-suave: #eef1f4; /* papéis secundários: o interruptor, «cai na conta», a linha aberta */
+    --sombra: 0 1px 0 #c3cad1, 0 14px 30px -18px #1b243066;
+    --sombra-talao: 0 1px 0 #c3cad1, 0 18px 36px -20px #1b243066;
+    --sombra-morna: rgb(30 24 16 / 0.12); /* a sombra quente da nota de cobrança */
+
     /* tipografia: alojada no site (fontsource), sem domínios externos */
     --sans: "Bricolage Grotesque Variable", system-ui, sans-serif;
     --serif: var(--sans);
@@ -88,6 +138,46 @@ const chave = import.meta.env.PUBLIC_POSTHOG_KEY;
     background: var(--papel);
     font-family: var(--sans);
     line-height: 1.6;
+    color-scheme: light dark;
+  }
+
+  /* A noite (05/12), por duas vias que se mantêm emparelhadas (a mesma
+     lista de tokens nas duas): a escolha do visitante e a do sistema,
+     para quem nunca escolheu. Os controlos do formulário acompanham a
+     que estiver a valer (color-scheme em cada via; com escolha explícita
+     contrária ao sistema, a regra do data-tema="claro" manda). */
+  :root[data-tema="escuro"] {
+    --balcao: #12161d; /* a bancada à noite: quase preto azulado */
+    --papel-branco: #252d38; /* os papéis escurecem, não ficam brancos */
+    --tinta: #dde5ee;
+    --cinza: #a2aeb9;
+    --linha: #6d7a87;
+    --caneta: #8fb1f2; /* a caneta azul clara */
+    --resto: #3d4956;
+    --papel-suave: #303a46;
+    --sombra: 0 1px 0 #000000, 0 14px 30px -18px #00000080;
+    --sombra-talao: 0 1px 0 #000000, 0 18px 36px -20px #00000080;
+    --sombra-morna: rgb(0 0 0 / 0.45);
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-tema="claro"]) {
+      --balcao: #12161d;
+      --papel-branco: #252d38;
+      --tinta: #dde5ee;
+      --cinza: #a2aeb9;
+      --linha: #6d7a87;
+      --caneta: #8fb1f2;
+      --resto: #3d4956;
+      --papel-suave: #303a46;
+      --sombra: 0 1px 0 #000000, 0 14px 30px -18px #00000080;
+      --sombra-talao: 0 1px 0 #000000, 0 18px 36px -20px #00000080;
+      --sombra-morna: rgb(0 0 0 / 0.45);
+      color-scheme: dark;
+    }
+  }
+  :root[data-tema="claro"] {
+    color-scheme: light;
   }
 
   * {
@@ -96,6 +186,24 @@ const chave = import.meta.env.PUBLIC_POSTHOG_KEY;
 
   body {
     margin: 0;
+  }
+
+  /* «Saltar para o conteúdo»: fora do ecrã até receber o foco do teclado */
+  .salta {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 10;
+    padding: 0.6rem 1rem;
+    background: var(--papel-branco);
+    border: 1.5px solid var(--caneta);
+    border-radius: 0 0 6px 6px;
+    color: var(--tinta);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .salta:focus {
+    top: 0;
   }
 
   main {
@@ -112,6 +220,20 @@ const chave = import.meta.env.PUBLIC_POSTHOG_KEY;
   a:focus-visible {
     outline: 2px solid var(--verde);
     outline-offset: 2px;
+  }
+
+  /* O texto que pousa no marcador é sempre tinta escura, nos dois temas —
+     os mark das fichas dizem color: inherit, e na noite a tinta vira
+     clara, por isso aqui manda o token (o !important fala com todas as
+     fichas de uma vez). */
+  mark {
+    color: var(--tinta-no-marcador) !important;
+  }
+  /* Os dois sítios fora de <mark> com fundo de marcador: o último passo
+     do fluxo de cada ficha e o degrau destacado da escada. */
+  .fluxo li:last-child,
+  .escada li.destaque {
+    color: var(--tinta-no-marcador);
   }
 
   details.tudo {
