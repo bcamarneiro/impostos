@@ -176,7 +176,7 @@ const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { 
           <p>Solteiro, sem dependentes, trabalho por conta de outrem, no continente, 14 meses de salário por ano. O IRS é o que se apura na declaração anual, não a retenção mensal.</p>
           <details class="fonte">
             <summary>ver a fonte</summary>
-            <p>{irsFonte.fonte} — as tabelas e as regras (art. 68.º, 70.º e 78.º-B do CIRS) estão na <a href="/imposto/irs/">ficha do IRS</a>.</p>
+            <p>{irsFonte.fonte} — as tabelas e as regras (art. 68.º, 70.º e 78.º-B do CIRS) estão na <a href={`${import.meta.env.BASE_URL}imposto/irs/`}>ficha do IRS</a>.</p>
             <p><a href={irsFonte.url} data-evento="fonte" data-numero={irsFonte.id}>{ligaTexto(irsFonte.fonte!)}</a></p>
           </details>
         </li>
@@ -184,7 +184,7 @@ const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { 
           <p>Segurança Social: a parte que sai do teu bruto e a que o patrão paga por cima são as taxas das fichas da Segurança Social tua e do patrão, que o simulador usa.</p>
           <details class="fonte">
             <summary>ver a fonte</summary>
-            <p><a href="/imposto/seguranca-social-trabalhador/">A Segurança Social tua</a> e <a href="/imposto/seguranca-social-patrao/">a do patrão</a>, no site.</p>
+            <p><a href={`${import.meta.env.BASE_URL}imposto/seguranca-social-trabalhador/`}>A Segurança Social tua</a> e <a href={`${import.meta.env.BASE_URL}imposto/seguranca-social-patrao/`}>a do patrão</a>, no site.</p>
             <p><a href={ssTrabalhador.url} data-evento="fonte" data-numero={ssTrabalhador.id}>{ligaTexto(ssTrabalhador.fonte!)}</a></p>
             <p><a href={ssPatrao.url} data-evento="fonte" data-numero={ssPatrao.id}>{ligaTexto(ssPatrao.fonte!)}</a></p>
           </details>
@@ -213,7 +213,7 @@ const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { 
           <p>Com «Tenho carro», também o IUC do carro de exemplo (1&nbsp;200 cm³, 120 g/km NEDC, matriculado em 2020): {ligaTexto("96,92 € × 1,15 = 111,46 €")} no ano. Com «Tenho casa», o IMI médio de um prédio urbano ({ligaTexto("193,84 €")} em 2024).</p>
           <details class="fonte">
             <summary>ver a fonte</summary>
-            <p>O IUC está contado na <a href="/imposto/iuc/">ficha do IUC</a>; <a href={iucLei.url} data-evento="fonte" data-numero={iucLei.id}>{ligaTexto(iucLei.fonte!)}</a></p>
+            <p>O IUC está contado na <a href={`${import.meta.env.BASE_URL}imposto/iuc/`}>ficha do IUC</a>; <a href={iucLei.url} data-evento="fonte" data-numero={iucLei.id}>{ligaTexto(iucLei.fonte!)}</a></p>
             <p>{ligaTexto(imi.conta!)}</p>
             <p><a href={imiBase.url} data-evento="fonte" data-numero={imiBase.id}>{ligaTexto(imiBase.fonte!)}</a></p>
           </details>

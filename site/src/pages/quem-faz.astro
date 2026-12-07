@@ -12,7 +12,7 @@ const linhas = quemFaz.texto[3].split("\n");
 
 <Base titulo={quemFaz.titulo}>
   <article class="pagina">
-    <nav class="caminho"><a href="/">O dia</a></nav>
+    <nav class="caminho"><a href={import.meta.env.BASE_URL}>O dia</a></nav>
     <header class="cabeca">
       <h1>{quemFaz.titulo}</h1>
     </header>
@@ -20,7 +20,7 @@ const linhas = quemFaz.texto[3].split("\n");
       <div class="bloco"><p>{quemFaz.texto[0]}</p></div>
       <div class="bloco"><p>{quemFaz.texto[1]}</p></div>
       <div class="bloco">
-        <p>{terceiro.slice(0, corte)}<a href="/metodo">{terceiro.slice(corte)}</a></p>
+        <p>{terceiro.slice(0, corte)}<a href={`${import.meta.env.BASE_URL}metodo`}>{terceiro.slice(corte)}</a></p>
       </div>
       <div class="bloco assinatura">
         <p class="nome">{linhas[0]}</p>
