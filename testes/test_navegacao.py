@@ -1,5 +1,5 @@
 """A navegação que o Base.astro põe em todas as páginas: logótipo ligado a /,
-menu com as 7 entradas (aria-current na página certa, dobrado num <details> a
+menu com as 8 entradas (aria-current na página certa, dobrado num <details> a
 360 px), link «Saltar para o conteúdo» e rodapé. Lê o dist (construído de
 fresco se faltar) — é o HTML que o visitante recebe. E o modo escuro: o
 script do tema no <head> antes dos estilos (sem piscar), o botão no
@@ -14,7 +14,7 @@ import pytest
 RAIZ = Path(__file__).resolve().parent.parent
 DIST = RAIZ / "site" / "dist"
 
-# As 7 entradas do menu, pela ordem do bilhete; «Impostos» é a âncora das
+# As 8 entradas do menu, pela ordem do bilhete; «Impostos» é a âncora das
 # fichas no início (o talão do index.astro leva id="fichas"). Base por
 # omissão: hrefs sem prefixo — quando o site for servido de
 # camarneiro.com/impostos (bilhete do 3d), estes hrefs passam a levar o
@@ -176,7 +176,7 @@ def test_logotipo_liga_ao_inicio(paginas):
         )
 
 
-def test_menu_tem_as_sete_entradas(paginas):
+def test_menu_tem_as_oito_entradas(paginas):
     for onde, arvore in paginas.items():
         nav = nav_do_menu(arvore)
         assert nav is not None, f"{onde}: sem o nav do menu"
