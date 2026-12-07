@@ -108,9 +108,9 @@ const momentos: MomentoPronto[] = dia.momentos.map((momento) => {
       <p class="abertura">{ligaTexto(dia.texto)}</p>
       <p class="dica">Toca numa linha do talão para veres o imposto que lá está.</p>
       <nav class="depois">
-        <a href="/escada/">O salário, degrau a degrau</a>
-        <a href="/soma/">Tudo somado num mês</a>
-        <a href="/despesa/">Para onde vai o dinheiro</a>
+        <a href={`${import.meta.env.BASE_URL}escada/`}>O salário, degrau a degrau</a>
+        <a href={`${import.meta.env.BASE_URL}soma/`}>Tudo somado num mês</a>
+        <a href={`${import.meta.env.BASE_URL}despesa/`}>Para onde vai o dinheiro</a>
       </nav>
     </header>
 
@@ -148,9 +148,9 @@ const momentos: MomentoPronto[] = dia.momentos.map((momento) => {
                   )}
                   <p class="fichas">
                     {momento.impostos.map((ficha) => (
-                      <a href={`/imposto/${ficha.id}/`} data-evento="ficha" data-momento={momento.id} data-imposto={ficha.id}>Abrir {ligaTexto(ficha.nome_simples)}</a>
+                      <a href={`${import.meta.env.BASE_URL}imposto/${ficha.id}/`} data-evento="ficha" data-momento={momento.id} data-imposto={ficha.id}>Abrir {ligaTexto(ficha.nome_simples)}</a>
                     ))}
-                    {momento.id === "trabalho" && <a href="/escada/">A escada do salário</a>}
+                    {momento.id === "trabalho" && <a href={`${import.meta.env.BASE_URL}escada/`}>A escada do salário</a>}
                   </p>
                 </div>
               </details>

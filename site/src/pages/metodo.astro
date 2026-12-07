@@ -7,7 +7,7 @@ const metodo = metodoJson;
 
 <Base titulo={metodo.titulo}>
   <article class="pagina">
-    <nav class="caminho"><a href="/">O dia</a></nav>
+    <nav class="caminho"><a href={import.meta.env.BASE_URL}>O dia</a></nav>
     <header class="cabeca">
       <h1>{metodo.titulo}</h1>
     </header>

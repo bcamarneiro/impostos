@@ -53,10 +53,10 @@ function parcelaDe(id: string): Numero {
 
 // As referências entre «…» do texto são ligações às outras páginas.
 const ligacoes: Record<string, string> = {
-  "Do que a empresa paga ao que te cai na conta": "/escada",
-  "Para onde vai o dinheiro": "/despesa",
-  "Segurança Social (a tua parte)": "/imposto/seguranca-social-trabalhador",
-  "Segurança Social (a parte do patrão)": "/imposto/seguranca-social-patrao",
+  "Do que a empresa paga ao que te cai na conta": `${import.meta.env.BASE_URL}escada/`,
+  "Para onde vai o dinheiro": `${import.meta.env.BASE_URL}despesa/`,
+  "Segurança Social (a tua parte)": `${import.meta.env.BASE_URL}imposto/seguranca-social-trabalhador/`,
+  "Segurança Social (a parte do patrão)": `${import.meta.env.BASE_URL}imposto/seguranca-social-patrao/`,
 };
 
 function comLigacoes(frase: string): { texto: string; destino?: string }[] {
