@@ -124,7 +124,7 @@ const imagemOg = `${siteRaiz}${base}imagens/og/${idOg}.png`;
           var dados = { imposto: a.dataset.imposto };
           if (a.dataset.momento) dados.momento = a.dataset.momento;
           if (a.dataset.numero) dados.numero = a.dataset.numero;
-          posthog.capture(a.dataset.evento === 'ficha' ? 'abriu ficha' : 'abriu fonte', dados);
+          posthog.capture(a.dataset.evento === 'ficha' ? 'abriu ficha' : a.dataset.evento === 'erro' ? 'erro' : 'abriu fonte', dados);
         });
       </script>
     )}

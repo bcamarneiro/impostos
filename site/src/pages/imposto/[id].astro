@@ -10,6 +10,7 @@ import NotaImi from "../../components/NotaImi.astro";
 import EscaloesIrs from "../../components/EscaloesIrs.astro";
 import TalaoCombustiveis from "../../components/TalaoCombustiveis.astro";
 import { ligaTexto, mostraValor } from "../../lib/formato";
+import { URL_SITE } from "../../nome";
 
 interface Numero {
   id: string;
@@ -127,6 +128,17 @@ const parcelaDe = (id: string): Numero | undefined =>
 const citacoes = Array.isArray(ficha.destino.citacao)
   ? ficha.destino.citacao
   : [ficha.destino.citacao];
+
+// «Está errado?»: um mailto: com o imposto, o número e o caminho da página.
+// O email aparece só no href; o PostHog recebe o nome do evento, não o texto.
+const EMAIL_CORRECOES = "bruno@camarneiro.com";
+const siteRaiz = (URL_SITE ?? "").replace(/\/+$/, "");
+const paginaErro = `${siteRaiz}${Astro.url.pathname}`;
+const erroDe = (numero: Numero): string => {
+  const assunto = `Erro: ${ficha.id} — ${numero.id}`;
+  const corpo = `Página: ${paginaErro}\n`;
+  return `mailto:${EMAIL_CORRECOES}?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+};
 
 const apoio = ficha.apoio ?? [];
 const momentos = ficha.momentos ?? [];
@@ -249,6 +261,7 @@ const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patr
                 <blockquote>{citacao}</blockquote>
               ))}
             </details>
+            <p class="erro"><a href={erroDe(numero)} data-evento="erro" data-imposto={ficha.id} data-numero={numero.id}>Está errado?</a></p>
           </li>
         ))}
       </ul>

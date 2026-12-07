@@ -452,3 +452,22 @@ def test_a_og_image_existe_no_dist_e_tem_1200x630(paginas):
         assert (RAIZ / "site" / "public" / imagem.lstrip("/")).is_file(), (
             f"{imagem}: não está em site/public"
         )
+
+
+def test_a_pagina_contribuir_existe_no_dist():
+    assert (DIST / "contribuir" / "index.html").is_file(), "falta /contribuir/index.html"
+
+
+def test_cada_numero_tem_o_erro_com_o_assunto_certo(paginas):
+    """Cada ficha com números tem um «Está errado?» por número, com o assunto
+    «Erro: <imposto> — <número>» no mailto: e data-evento="erro"."""
+    for onde, arvore in paginas.items():
+        if not onde.startswith("imposto/"):
+            continue
+        erros = [a for a in por_tag(arvore, "a") if a.attrs.get("data-evento") == "erro"]
+        imposto = onde.split("/", 1)[1]
+        for a in erros:
+            href = a.attrs.get("href", "")
+            assert href.startswith("mailto:bruno@camarneiro.com?subject=Erro%3A%20"), f"{onde}: {href}"
+            assert a.attrs.get("data-imposto") == imposto, f"{onde}: data-imposto errado"
+            assert a.attrs.get("data-numero"), f"{onde}: «Está errado?» sem data-numero"
