@@ -19,7 +19,7 @@ DIST = RAIZ / "site" / "dist"
 # omissão: hrefs sem prefixo — quando o site for servido de
 # camarneiro.com/impostos (bilhete do 3d), estes hrefs passam a levar o
 # prefixo e as asserções mudam com ele.
-MENU = ["/#fichas", "/simulador/", "/soma/", "/escada/", "/despesa/", "/metodo/", "/quem-faz/"]
+MENU = ["/#fichas", "/simulador/", "/soma/", "/escada/", "/despesa/", "/metodo/", "/quem-faz/", "/contribuir/"]
 
 FICHEIROS_DA_NAVEGACAO = (
     "site/src/layouts/Base.astro",
@@ -468,6 +468,11 @@ def test_cada_numero_tem_o_erro_com_o_assunto_certo(paginas):
         imposto = onde.split("/", 1)[1]
         for a in erros:
             href = a.attrs.get("href", "")
-            assert href.startswith("mailto:bruno@camarneiro.com?subject=Erro%3A%20"), f"{onde}: {href}"
             assert a.attrs.get("data-imposto") == imposto, f"{onde}: data-imposto errado"
             assert a.attrs.get("data-numero"), f"{onde}: «Está errado?» sem data-numero"
+            if href.startswith("mailto:"):
+                assert href.startswith("mailto:bruno@camarneiro.com?subject=Erro%3A%20"), f"{onde}: {href}"
+            else:
+                assert href.startswith(
+                    "https://github.com/bcamarneiro/impostos/issues/new?template=erro.yml&title=Erro%3A%20"
+                ), f"{onde}: {href}"

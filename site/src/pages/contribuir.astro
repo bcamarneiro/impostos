@@ -16,6 +16,10 @@ const contribuir = contribuirJson;
         <div class="bloco"><p>{paragrafo}</p></div>
       ))}
     </section>
+    <section class="vias">
+      <a href="https://github.com/bcamarneiro/impostos/issues/new/choose">Pelo GitHub (conta gratuita): abre um pedido</a>
+      <a href="mailto:bruno@camarneiro.com">Por email: bruno@camarneiro.com</a>
+    </section>
   </article>
 </Base>
 
@@ -54,5 +58,13 @@ const contribuir = contribuirJson;
   .bloco p {
     margin: 0;
     line-height: 1.55;
+  }
+  .vias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.6rem;
+  }
+  .vias a {
+    font-weight: 600;
   }
 </style>
