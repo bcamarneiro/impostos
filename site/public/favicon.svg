@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- O mesmo desenho do logótipo do cabeçalho (Cabecalho.astro): o talão
+       com as linhas e o traço do marcador. As cores são as dos tokens do
+       tema claro (--papel-branco, --tinta, --cinza, --marcador), à mão:
+       o SVG do favicon não vê os tokens do CSS. -->
+  <path fill="#ffffff" stroke="#1b2430" stroke-width="1.6" stroke-linejoin="round" d="M9 4h14v22l-2.33-1.6-2.34 1.6-2.33-1.6-2.33 1.6-2.34-1.6-2.33 1.6z" />
+  <path fill="none" stroke="#5d6874" stroke-width="1.4" stroke-linecap="round" d="M12.5 10.5h7" />
+  <path fill="none" stroke="#5d6874" stroke-width="1.4" stroke-linecap="round" d="M12.5 14h7" />
+  <path fill="none" stroke="#ffe14d" stroke-width="4.4" stroke-linecap="round" d="M10.9 19.7l10.2-1.2" />
+</svg>

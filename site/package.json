@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node seo.mjs",
     "captura": "astro build && node captura.mjs",
     "preview": "astro preview"
   },

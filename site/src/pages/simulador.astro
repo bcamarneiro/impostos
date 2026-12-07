@@ -90,7 +90,10 @@ const paraBrowser = fonteLib
   .replace(/^export /gm, "");
 const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { lang: "ts" })).code;
 ---
-<Base titulo="O simulador: o teu ano em impostos">
+<Base
+  titulo="O simulador: o teu ano em impostos"
+  descricao="Escreve o salário bruto mensal e vê, num ano de 14 meses, para onde vai o teu dinheiro — e o do patrão."
+>
   <article class="simulador">
     <h1>O teu ano em impostos</h1>
     <p class="entrada">
