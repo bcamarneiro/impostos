@@ -1,0 +1,38 @@
+name: Corrigir erro
+description: Um número, uma data ou uma frase das fichas não confere com a fonte.
+title: "Erro: "
+labels: ["correcção", "triagem"]
+body:
+  - type: input
+    id: pagina
+    attributes:
+      label: Página
+      description: O imposto ou a página onde está o erro (por exemplo, IMI ou /escada). Se vieste pelo «Está errado?», já vem preenchido.
+      placeholder: "IMI"
+    validations:
+      required: true
+  - type: input
+    id: numero
+    attributes:
+      label: Número
+      description: O nome do número na ficha (por exemplo, taxa-geral). Está no fim da frase do «Está errado?».
+      placeholder: "taxa-geral"
+    validations:
+      required: true
+  - type: textarea
+    id: devia_ser
+    attributes:
+      label: O que está escrito e o que devia estar
+      description: Cola o trecho que está errado e diz o que devia dizer.
+    validations:
+      required: true
+  - type: textarea
+    id: fonte
+    attributes:
+      label: Fonte
+      description: Ligação, diploma ou referência completa que sustenta a correcção.
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "Este pedido fica **público** no GitHub. Podes usar a tua conta GitHub, mesmo sob pseudónimo. Não precisas de saber programar."

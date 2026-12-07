@@ -10,6 +10,7 @@ import NotaImi from "../../components/NotaImi.astro";
 import EscaloesIrs from "../../components/EscaloesIrs.astro";
 import TalaoCombustiveis from "../../components/TalaoCombustiveis.astro";
 import { ligaTexto, mostraValor } from "../../lib/formato";
+import { URL_SITE } from "../../nome";
 
 interface Numero {
   id: string;
@@ -127,6 +128,21 @@ const parcelaDe = (id: string): Numero | undefined =>
 const citacoes = Array.isArray(ficha.destino.citacao)
   ? ficha.destino.citacao
   : [ficha.destino.citacao];
+
+// «Está errado?»: um mailto: com o imposto, o número e o caminho da página.
+// O email aparece só no href; o PostHog recebe o nome do evento, não o texto.
+// Ao lado, o formulário «Corrigir erro» do GitHub já com o assunto preenchido.
+const EMAIL_CORRECOES = "bruno@camarneiro.com";
+const FORMULARIO_ERRO = "https://github.com/bcamarneiro/impostos/issues/new?template=erro.yml";
+const siteRaiz = (URL_SITE ?? "").replace(/\/+$/, "");
+const paginaErro = `${siteRaiz}${Astro.url.pathname}`;
+const assuntoErro = (numero: Numero): string => `Erro: ${ficha.id} — ${numero.id}`;
+const erroDe = (numero: Numero): string => {
+  const corpo = `Página: ${paginaErro}\n`;
+  return `mailto:${EMAIL_CORRECOES}?subject=${encodeURIComponent(assuntoErro(numero))}&body=${encodeURIComponent(corpo)}`;
+};
+const formularioDe = (numero: Numero): string =>
+  `${FORMULARIO_ERRO}&title=${encodeURIComponent(assuntoErro(numero))}`;
 
 const apoio = ficha.apoio ?? [];
 const momentos = ficha.momentos ?? [];
@@ -249,6 +265,7 @@ const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patr
                 <blockquote>{citacao}</blockquote>
               ))}
             </details>
+            <p class="erro"><a href={erroDe(numero)} data-evento="erro" data-imposto={ficha.id} data-numero={numero.id}>Está errado?</a> ou <a href={formularioDe(numero)} data-evento="erro" data-imposto={ficha.id} data-numero={numero.id}>abre um pedido no GitHub</a></p>
           </li>
         ))}
       </ul>

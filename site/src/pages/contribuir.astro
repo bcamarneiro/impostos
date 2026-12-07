@@ -1,0 +1,70 @@
+---
+import Base from "../layouts/Base.astro";
+import contribuirJson from "../../../conteudo/paginas/contribuir.json";
+
+const contribuir = contribuirJson;
+---
+
+<Base titulo={contribuir.titulo} descricao="Como mandar um número errado, uma fonte melhor ou uma pergunta.">
+  <article class="pagina">
+    <nav class="caminho"><a href={import.meta.env.BASE_URL}>O dia</a></nav>
+    <header class="cabeca">
+      <h1>{contribuir.titulo}</h1>
+    </header>
+    <section class="blocos">
+      {contribuir.texto.map((paragrafo: string) => (
+        <div class="bloco"><p>{paragrafo}</p></div>
+      ))}
+    </section>
+    <section class="vias">
+      <a href="https://github.com/bcamarneiro/impostos/issues/new/choose">Pelo GitHub (conta gratuita): abre um pedido</a>
+      <a href="mailto:bruno@camarneiro.com">Por email: bruno@camarneiro.com</a>
+    </section>
+  </article>
+</Base>
+
+<style>
+  /* o mesmo aspecto do método: o título pesado e cada parágrafo num bloco */
+  .pagina {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .caminho a {
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .caminho a::before {
+    content: "‹ ";
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(2.8rem, 10vw, 5rem);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+    max-width: 18ch;
+    text-wrap: balance;
+  }
+  .blocos {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  }
+  .bloco {
+    background: var(--papel-branco);
+    padding: 1.3rem;
+    border-radius: 3px;
+  }
+  .bloco p {
+    margin: 0;
+    line-height: 1.55;
+  }
+  .vias {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.6rem;
+  }
+  .vias a {
+    font-weight: 600;
+  }
+</style>

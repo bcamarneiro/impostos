@@ -19,7 +19,7 @@ DIST = RAIZ / "site" / "dist"
 # omissão: hrefs sem prefixo — quando o site for servido de
 # camarneiro.com/impostos (bilhete do 3d), estes hrefs passam a levar o
 # prefixo e as asserções mudam com ele.
-MENU = ["/#fichas", "/simulador/", "/soma/", "/escada/", "/despesa/", "/metodo/", "/quem-faz/"]
+MENU = ["/#fichas", "/simulador/", "/soma/", "/escada/", "/despesa/", "/metodo/", "/quem-faz/", "/contribuir/"]
 
 FICHEIROS_DA_NAVEGACAO = (
     "site/src/layouts/Base.astro",
@@ -403,3 +403,76 @@ def test_sem_url_site_o_site_fica_privado(paginas):
         assert 'rel="canonical"' not in caminho.read_text(encoding="utf-8"), (
             f"{caminho}: canonical sem URL_SITE"
         )
+
+
+# — SEO 2 (bilhete t_9e4d2201): a carta de partilha — os og:, o twitter:card
+# e a og:image 1200×630 de cada página, gerada na build e presente no dist.
+
+def _metas(arvore):
+    """{property ou name: content} das <meta> da página."""
+    return {
+        m.attrs.get("property") or m.attrs.get("name"): m.attrs.get("content")
+        for m in por_tag(arvore, "meta")
+        if m.attrs.get("property") or m.attrs.get("name")
+    }
+
+
+def test_cada_pagina_tem_a_carta_de_partilha(paginas):
+    imagens = {}
+    for onde, arvore in paginas.items():
+        metas = _metas(arvore)
+        titulo = textinho(por_tag(arvore, "title")[0])
+        assert metas.get("og:title") == titulo, f"{onde}: og:title ≠ <title>"
+        assert metas.get("og:description") == metas.get("description"), (
+            f"{onde}: og:description ≠ description"
+        )
+        assert metas.get("og:type") == "website", f"{onde}: og:type"
+        assert metas.get("og:locale") == "pt_PT", f"{onde}: og:locale"
+        assert metas.get("twitter:card") == "summary_large_image", f"{onde}: twitter:card"
+        imagem = metas.get("og:image") or ""
+        # sem URL_SITE: caminho relativo à raiz, sem domínio nenhum
+        assert re.fullmatch(r"/imagens/og/[a-z0-9-]+\.png", imagem), (
+            f"{onde}: og:image {imagem!r}"
+        )
+        assert "og:url" not in metas, f"{onde}: og:url sem URL_SITE"
+        assert imagem not in imagens, f"{onde}: og:image igual à de {imagens[imagem]}"
+        imagens[imagem] = onde
+
+
+def test_a_og_image_existe_no_dist_e_tem_1200x630(paginas):
+    for onde, arvore in paginas.items():
+        imagem = _metas(arvore)["og:image"]
+        ficheiro = DIST / imagem.lstrip("/")
+        assert ficheiro.is_file(), f"{onde}: {imagem} não está no dist"
+        cabeca = ficheiro.read_bytes()[:24]
+        assert cabeca[:8] == b"\x89PNG\r\n\x1a\n", f"{imagem}: não é PNG"
+        largura = int.from_bytes(cabeca[16:20], "big")
+        altura = int.from_bytes(cabeca[20:24], "big")
+        assert (largura, altura) == (1200, 630), f"{imagem}: {largura}×{altura}"
+        assert (RAIZ / "site" / "public" / imagem.lstrip("/")).is_file(), (
+            f"{imagem}: não está em site/public"
+        )
+
+
+def test_a_pagina_contribuir_existe_no_dist():
+    assert (DIST / "contribuir" / "index.html").is_file(), "falta /contribuir/index.html"
+
+
+def test_cada_numero_tem_o_erro_com_o_assunto_certo(paginas):
+    """Cada ficha com números tem um «Está errado?» por número, com o assunto
+    «Erro: <imposto> — <número>» no mailto: e data-evento="erro"."""
+    for onde, arvore in paginas.items():
+        if not onde.startswith("imposto/"):
+            continue
+        erros = [a for a in por_tag(arvore, "a") if a.attrs.get("data-evento") == "erro"]
+        imposto = onde.split("/", 1)[1]
+        for a in erros:
+            href = a.attrs.get("href", "")
+            assert a.attrs.get("data-imposto") == imposto, f"{onde}: data-imposto errado"
+            assert a.attrs.get("data-numero"), f"{onde}: «Está errado?» sem data-numero"
+            if href.startswith("mailto:"):
+                assert href.startswith("mailto:bruno@camarneiro.com?subject=Erro%3A%20"), f"{onde}: {href}"
+            else:
+                assert href.startswith(
+                    "https://github.com/bcamarneiro/impostos/issues/new?template=erro.yml&title=Erro%3A%20"
+                ), f"{onde}: {href}"

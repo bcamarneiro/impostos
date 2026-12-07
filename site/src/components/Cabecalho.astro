@@ -9,7 +9,7 @@ const base = import.meta.env.BASE_URL.endsWith("/")
   : `${import.meta.env.BASE_URL}/`;
 const caminho = Astro.url.pathname;
 
-// As 7 entradas do menu; «Impostos» é a âncora das fichas no início
+// As 8 entradas do menu; «Impostos» é a âncora das fichas no início
 // (o index.astro leva id="fichas" no talão).
 const entradas = [
   { nome: "Impostos", href: `${base}#fichas`, fichas: true },
@@ -19,6 +19,7 @@ const entradas = [
   { nome: "Despesa", href: `${base}despesa/` },
   { nome: "Método", href: `${base}metodo/` },
   { nome: "Quem faz", href: `${base}quem-faz/` },
+  { nome: "Contribuir", href: `${base}contribuir/` },
 ];
 
 // A página actual: o início e as fichas /imposto/<id> acendem «Impostos».
