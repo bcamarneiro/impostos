@@ -46,7 +46,7 @@ const linhas = colunas.map((coluna) => {
           <details>
             <summary>Ver as contas</summary>
             <p>Gastas por ano {euros(c.gasto)}, a despesa típica do teu quintil ({c.quintil}.º). Sobre esse gasto entra o IVA à taxa de cada categoria.</p>
-            <p>Fontes: <a href="/imposto/iva/">IVA</a>, com a estrutura do INE.</p>
+            <p>Fontes: <a href={`${import.meta.env.BASE_URL}imposto/iva/`}>IVA</a>, com a estrutura do INE.</p>
           </details>
         </div>
 
@@ -57,7 +57,7 @@ const linhas = colunas.map((coluna) => {
           <details>
             <summary>Ver as contas</summary>
             <p>O IMI médio de um prédio urbano, a mesma casa de referência para qualquer salário.</p>
-            <p>Fonte: <a href="/imposto/imi/">IMI</a>.</p>
+            <p>Fonte: <a href={`${import.meta.env.BASE_URL}imposto/imi/`}>IMI</a>.</p>
           </details>
         </div>
 
@@ -68,7 +68,7 @@ const linhas = colunas.map((coluna) => {
           <details>
             <summary>Ver as contas</summary>
             <p>ISP sobre o combustível: {euros(c.isp)}. IUC do carro de referência: {euros(c.iuc)}.</p>
-            <p>Fontes: <a href="/imposto/combustiveis/">combustíveis</a> e <a href="/imposto/iuc/">IUC</a>.</p>
+            <p>Fontes: <a href={`${import.meta.env.BASE_URL}imposto/combustiveis/`}>combustíveis</a> e <a href={`${import.meta.env.BASE_URL}imposto/iuc/`}>IUC</a>.</p>
           </details>
         </div>
       </div>
