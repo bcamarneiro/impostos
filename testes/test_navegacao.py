@@ -344,3 +344,62 @@ def test_nenhuma_cor_literal_fora_do_base():
         assert not sobras, (
             f"{ficheiro.relative_to(RAIZ)}: cores literais fora dos tokens: {sobras}"
         )
+
+
+# — SEO (bilhete t_87fc1709): cada página com a sua description, os títulos
+# com o NOME, o favicon no head e, sem URL_SITE, o site privado.
+
+def test_cada_pagina_tem_a_sua_description(paginas):
+    vistas = {}
+    for onde, arvore in paginas.items():
+        metas = [m for m in por_tag(arvore, "meta") if m.attrs.get("name") == "description"]
+        assert len(metas) == 1, f"{onde}: {len(metas)} meta description"
+        conteudo = metas[0].attrs.get("content") or ""
+        assert conteudo.strip(), f"{onde}: meta description vazia"
+        assert conteudo not in vistas, (
+            f"{onde}: description repetida, igual à de {vistas[conteudo]}"
+        )
+        vistas[conteudo] = onde
+
+
+def test_o_titulo_leva_o_nome(paginas):
+    for onde, arvore in paginas.items():
+        titulos = por_tag(arvore, "title")
+        assert len(titulos) == 1, f"{onde}: {len(titulos)} <title>"
+        texto = textinho(titulos[0])
+        if onde == "":
+            # no início, só o NOME e a frase — sem «página · NOME»
+            assert texto == "Os teus impostos — os impostos explicados em linguagem simples", (
+                f"o título do início é {texto!r}"
+            )
+        else:
+            assert texto.endswith(" · Os teus impostos"), f"{onde}: o título é {texto!r}"
+
+
+def test_o_head_tem_o_favicon(paginas):
+    for onde, arvore in paginas.items():
+        icones = [l for l in por_tag(arvore, "link") if l.attrs.get("rel") == "icon"]
+        assert len(icones) == 1, f"{onde}: {len(icones)} link rel=icon"
+        assert icones[0].attrs.get("type") == "image/svg+xml", f"{onde}: o favicon não é SVG"
+        assert icones[0].attrs.get("href", "").endswith("favicon.svg"), f"{onde}: favicon errado"
+        tocaveis = [l for l in por_tag(arvore, "link") if l.attrs.get("rel") == "apple-touch-icon"]
+        assert len(tocaveis) == 1, f"{onde}: {len(tocaveis)} apple-touch-icon"
+    assert (DIST / "favicon.svg").is_file(), "o dist não tem o favicon.svg"
+    assert (DIST / "apple-touch-icon.png").is_file(), "o dist não tem o apple-touch-icon.png"
+
+
+def test_sem_url_site_o_site_fica_privado(paginas):
+    fonte = (RAIZ / "site" / "src" / "nome.ts").read_text(encoding="utf-8")
+    assert re.search(r'export const URL_SITE = import\.meta\.env\.URL_SITE \?\? ""', fonte), (
+        "o URL_SITE devia ler-se de variável de ambiente (o 3d liga-o depois)"
+    )
+    robots = DIST / "robots.txt"
+    assert robots.is_file(), "o dist não tem robots.txt"
+    assert "Disallow: /" in robots.read_text(encoding="utf-8"), (
+        "sem URL_SITE, o robots.txt devia proibir tudo"
+    )
+    assert not (DIST / "sitemap.xml").exists(), "sem URL_SITE não devia haver sitemap.xml"
+    for caminho in sorted(DIST.rglob("*.html")):
+        assert 'rel="canonical"' not in caminho.read_text(encoding="utf-8"), (
+            f"{caminho}: canonical sem URL_SITE"
+        )

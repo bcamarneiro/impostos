@@ -13,7 +13,10 @@ const citacoesDe = (citacao: any) =>
   Array.isArray(citacao) ? citacao : citacao ? [citacao] : [];
 ---
 
-<Base titulo={ligaTexto(`${despesa.titulo} — impostos`)}>
+<Base
+  titulo={ligaTexto(`${despesa.titulo} — impostos`)}
+  descricao="Para onde foi o dinheiro do Estado em 2026, repartido por função, de janeiro a agosto."
+>
   <h1>{ligaTexto(despesa.titulo)}</h1>
 
   <p class="entrada">{ligaTexto(despesa.texto[0])}</p>

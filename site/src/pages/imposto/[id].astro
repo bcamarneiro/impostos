@@ -137,7 +137,7 @@ const momentos = ficha.momentos ?? [];
 const comPapel = ["iva", "irs", "seguranca-social-trabalhador", "seguranca-social-patrao", "iuc", "imi", "combustiveis"];
 const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patrao"];
 ---
-<Base titulo={ligaTexto(ficha.nome_simples)}>
+<Base titulo={ligaTexto(ficha.nome_simples)} descricao={ficha.o_que_e[0]}>
   <article class="ficha">
     <nav class="caminho"><a href="/">O dia</a></nav>
     <div class={comPapel.includes(ficha.id) ? "topo com-papel" : "topo"}>

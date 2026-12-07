@@ -1,6 +1,7 @@
 ---
 interface Props {
-  titulo: string;
+  titulo?: string;
+  descricao: string;
 }
 
 import "@fontsource-variable/bricolage-grotesque/wght.css";
@@ -9,9 +10,28 @@ import "@fontsource/ibm-plex-mono/600.css";
 
 import Cabecalho from "../components/Cabecalho.astro";
 import Rodape from "../components/Rodape.astro";
+import { NOME, URL_SITE } from "../nome";
 
-const { titulo } = Astro.props;
+const { titulo, descricao } = Astro.props;
 const chave = import.meta.env.PUBLIC_POSTHOG_KEY;
+
+// Base por omissão: "/" — quando o site for servido de camarneiro.com/impostos
+// (bilhete do 3d), o BASE_URL traz o prefixo e o favicon muda sem tocar aqui.
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+// O título leva o nome do site: «<página> · <NOME>». No início, sem
+// titulo, é só o NOME e a frase — a description, em minúsculas e sem o
+// ponto final («Os teus impostos — os impostos explicados…»).
+const tituloCompleto = titulo
+  ? `${titulo} · ${NOME}`
+  : `${NOME} — ${descricao.charAt(0).toLowerCase()}${descricao.slice(1).replace(/\.$/, "")}`;
+
+// O canonical só quando o URL_SITE existe: sem domínio (hal-iqdc), nada
+// se indexa — a build também não escreve sitemap (ver o seo.mjs).
+const siteRaiz = URL_SITE.replace(/\/+$/, "");
+const canonical = siteRaiz ? `${siteRaiz}${Astro.url.pathname}` : null;
 ---
 
 <!doctype html>
@@ -19,8 +39,11 @@ const chave = import.meta.env.PUBLIC_POSTHOG_KEY;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Os impostos explicados em linguagem simples." />
-    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <title>{tituloCompleto}</title>
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
+    {canonical && <link rel="canonical" href={canonical} />}
     <script is:inline>
       // O tema lê-se antes da primeira pintura, para não piscar: a escolha
       // guardada (localStorage, nunca sai do aparelho) põe data-tema no

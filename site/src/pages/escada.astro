@@ -79,7 +79,10 @@ const casos: CasoPronto[] = escada.casos.map((caso) => ({
 const citacoesDe = (citacao: string | string[]): string[] =>
   Array.isArray(citacao) ? citacao : [citacao];
 ---
-<Base titulo={ligaTexto(escada.titulo)}>
+<Base
+  titulo={ligaTexto(escada.titulo)}
+  descricao="A escada dos salários: do que a empresa paga por ti ao que te cai na conta, em três salários."
+>
   <article>
     <h1>{ligaTexto(escada.titulo)}</h1>
     <p class="entrada">{ligaTexto(escada.texto[0])}</p>

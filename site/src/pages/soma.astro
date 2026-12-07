@@ -101,7 +101,10 @@ const depoisDoSalario = [
 ];
 ---
 
-<Base titulo={ligaTexto(soma.titulo)}>
+<Base
+  titulo={ligaTexto(soma.titulo)}
+  descricao="Quanto sai do salário antes de cair na conta: a Segurança Social do trabalhador, a parte do patrão e o IRS retido."
+>
   <article class="soma">
     <h1>{ligaTexto(soma.titulo)}</h1>
     <p class="entrada">{ligaTexto(soma.texto[0])}</p>
