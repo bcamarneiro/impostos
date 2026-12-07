@@ -23,7 +23,7 @@ const base = import.meta.env.BASE_URL.endsWith("/")
 
 // O título leva o nome do site: «<página> · <NOME>». No início, sem
 // titulo, é só o NOME e a frase — a description, em minúsculas e sem o
-// ponto final («Os teus impostos — os impostos explicados…»).
+// ponto final (a frase da description, não o nome escrito à mão).
 const tituloCompleto = titulo
   ? `${titulo} · ${NOME}`
   : `${NOME} — ${descricao.charAt(0).toLowerCase()}${descricao.slice(1).replace(/\.$/, "")}`;
