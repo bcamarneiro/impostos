@@ -143,6 +143,11 @@ const actual = (entrada: (typeof entradas)[number]) =>
   .cab-menu summary { display: none; }
   .cab-menu::details-content { content-visibility: visible; display: block; }
   .cab-menu ul { flex-direction: row; flex-wrap: wrap; gap: 0.1rem 0.9rem; margin: 0; }
+  /* sem ::details-content (Chrome ≤130, Safari ≤18.3, Firefox ≤142) o menu fechado
+     perdia-se: aqui o «Menu» volta e abre-se ao clicar, como a 360 */
+  @supports not selector(::details-content) {
+    .cab-menu summary { display: inline-block; }
+  }
 }
 /* a 360 px o menu ocupa a linha dele, por baixo do logótipo */
 @media (max-width: 22.5rem) {
