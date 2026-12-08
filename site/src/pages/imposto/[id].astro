@@ -77,7 +77,7 @@ export function getStaticPaths() {
   }
   const pasta = join(raiz, "conteudo", "impostos");
   // O dia inteiro: os momentos das fichas ligam ao seu ponto do dia
-  // (/inicio#momento) com a hora que o dia.json dá.
+  // (/#momento) com a hora que o dia.json dá.
   const dia = JSON.parse(readFileSync(join(raiz, "conteudo", "dia.json"), "utf-8")) as {
     momentos: { id: string; quando?: string }[];
   };
@@ -276,7 +276,7 @@ const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patr
         <h2>Onde o encontras no dia</h2>
         <ul>
           {momentos.map((id) => (
-            <li><a href={`${import.meta.env.BASE_URL}inicio#${id}`}>{ligaTexto(quando[id] ?? id)}</a></li>
+            <li><a href={`${import.meta.env.BASE_URL}#${id}`}>{ligaTexto(quando[id] ?? id)}</a></li>
           ))}
         </ul>
       </section>

@@ -378,10 +378,10 @@ def main():
                     f"{caminho}: numeros[{numero['id']}].exemplo: {', '.join(faltas)}"
                 )
         for id_momento in ficha.get("momentos") or []:
-            if f"/inicio#{id_momento}" not in hrefs:
+            if f"/#{id_momento}" not in hrefs:
                 faltam_momento += 1
                 problemas.append(
-                    f"{caminho}: momentos: falta href /inicio#{id_momento}"
+                    f"{caminho}: momentos: falta href /#{id_momento}"
                 )
     if problemas:
         print(
