@@ -2,7 +2,8 @@
 // apple-touch-icon.png a partir do mesmo SVG do favicon (o playwright
 // que já está nas devDependencies pinta-o aos 180×180 dos iPhones, sem
 // serviços externos) e escreve o robots.txt — e o sitemap.xml, só quando
-// o URL_SITE (site/src/nome.ts, lido de variável de ambiente) existe.
+// o URL_SITE (site/src/nome.ts, lido de variável de ambiente) existe, com
+// o BASE_PATH e a barra final, como o Astro (trailingSlash: "always").
 // Enquanto vazio — o domínio ainda não existe (hal-iqdc) — o robots.txt
 // proíb tudo: o site fica privado e nada se indexa antes de tempo.
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
@@ -13,6 +14,9 @@ import { chromium } from "playwright";
 const aqui = dirname(fileURLToPath(import.meta.url));
 const dist = join(aqui, "dist");
 const urlSite = (process.env.URL_SITE ?? "").replace(/\/+$/, "");
+// BASE_PATH: "" ou "/impostos" (sem barra no fim), como no astro.config.
+const base = (process.env.BASE_PATH ?? "").replace(/^\/+|\/+$/g, "");
+const prefixo = base ? `/${base}` : "";
 
 // — apple-touch-icon.png: o favicon.svg aos 180×180, pousado na bancada
 // (--balcao do tema claro), com uma folga à volta como um ícone de app.
@@ -50,12 +54,12 @@ if (!urlSite) {
 } else {
   writeFileSync(
     join(dist, "robots.txt"),
-    `User-agent: *\nAllow: /\nSitemap: ${urlSite}/sitemap.xml\n`,
+    `User-agent: *\nAllow: /\nSitemap: ${urlSite}${prefixo}/sitemap.xml\n`,
   );
   writeFileSync(
     join(dist, "sitemap.xml"),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-      rotas.map((rota) => `  <url><loc>${urlSite}${rota}</loc></url>`).join("\n") +
+      rotas.map((rota) => `  <url><loc>${urlSite}${prefixo}${rota === "/" ? "/" : `${rota}/`}</loc></url>`).join("\n") +
       "\n</urlset>\n",
   );
   console.log(
