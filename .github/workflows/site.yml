@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   construir:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: site
@@ -48,7 +48,7 @@ jobs:
 
   publicar:
     needs: construir
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
