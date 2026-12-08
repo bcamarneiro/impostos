@@ -1,8 +1,20 @@
 # Só manual: o site publica-se a pedido, não a cada push.
+# Constrói e confere na raiz (o testa_dist não conhece o prefixo), depois
+# volta a construir com o prefixo /impostos e publica no GitHub Pages
+# (camarneiro.com/impostos/).
 name: site
 
 on:
   workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   construir:
@@ -18,8 +30,28 @@ jobs:
           cache: npm
           cache-dependency-path: site/package-lock.json
       - run: npm ci
+      - run: npx playwright install --with-deps chromium
       - run: npm run build
         env:
           PUBLIC_POSTHOG_KEY: ${{ vars.PUBLIC_POSTHOG_KEY }}
           PUBLIC_POSTHOG_HOST: ${{ vars.PUBLIC_POSTHOG_HOST }}
       - run: python3 testa_dist.py
+      - run: npm run build
+        env:
+          BASE_PATH: /impostos
+          URL_SITE: https://camarneiro.com
+          PUBLIC_POSTHOG_KEY: ${{ vars.PUBLIC_POSTHOG_KEY }}
+          PUBLIC_POSTHOG_HOST: ${{ vars.PUBLIC_POSTHOG_HOST }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/dist
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

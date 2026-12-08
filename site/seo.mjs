@@ -13,6 +13,8 @@ import { chromium } from "playwright";
 const aqui = dirname(fileURLToPath(import.meta.url));
 const dist = join(aqui, "dist");
 const urlSite = (process.env.URL_SITE ?? "").replace(/\/+$/, "");
+// No GitHub Pages de camarneiro.com o site vive em /impostos (BASE_PATH).
+const base = (process.env.BASE_PATH ?? "").replace(/\/+$/, "");
 
 // — apple-touch-icon.png: o favicon.svg aos 180×180, pousado na bancada
 // (--balcao do tema claro), com uma folga à volta como um ícone de app.
@@ -41,7 +43,7 @@ function lista(dir) {
 }
 const rotas = lista(dist).map((ficheiro) => {
   const r = relative(dist, ficheiro).replace(/(^|\/)index\.html$/, "");
-  return r ? "/" + r : "/";
+  return r ? "/" + r + "/" : "/";
 });
 
 if (!urlSite) {
@@ -50,12 +52,12 @@ if (!urlSite) {
 } else {
   writeFileSync(
     join(dist, "robots.txt"),
-    `User-agent: *\nAllow: /\nSitemap: ${urlSite}/sitemap.xml\n`,
+    `User-agent: *\nAllow: /\nSitemap: ${urlSite}${base}/sitemap.xml\n`,
   );
   writeFileSync(
     join(dist, "sitemap.xml"),
     `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-      rotas.map((rota) => `  <url><loc>${urlSite}${rota}</loc></url>`).join("\n") +
+      rotas.map((rota) => `  <url><loc>${urlSite}${base}${rota}</loc></url>`).join("\n") +
       "\n</urlset>\n",
   );
   console.log(
