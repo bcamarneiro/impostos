@@ -219,7 +219,7 @@ const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patr
 
     <section class="numeros">
       <h2>As taxas</h2>
-      {ficha.id === "irs" && <EscaloesIrs numeros={ficha.numeros} />}
+      {ficha.id === "irs" && <EscaloesIrs numeros={ficha.numeros} erroDe={erroDe} formularioDe={formularioDe} />}
       <ul>
         {ficha.numeros
           .filter((numero) => !(ficha.id === "irs" && (numero.id.endsWith("-taxa") || numero.id.endsWith("-limite"))))

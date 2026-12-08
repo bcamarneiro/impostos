@@ -38,7 +38,11 @@ function dataDoNumero(numero: Numero): string | null {
   return null;
 }
 
-const { numeros } = Astro.props as { numeros: Numero[] };
+const { numeros, erroDe, formularioDe } = Astro.props as {
+  numeros: Numero[];
+  erroDe: (numero: Numero) => string;
+  formularioDe: (numero: Numero) => string;
+};
 
 const taxas = numeros.filter((n) => n.id.endsWith("-taxa"));
 const limites = numeros.filter((n) => n.id.endsWith("-limite"));
@@ -85,10 +89,12 @@ const degraus: Degrau[] = taxas.map((taxa, i) => {
       <li>
         <p class="valor"><a href={d.taxa.url} data-evento="fonte" data-imposto="irs" data-numero={d.taxa.id}><mark>{mostraValor(d.taxa.valor)}{" "}<span class="unidade">{ligaTexto(d.taxa.unidade)}</span></mark></a></p>
         <p class="rotulo">{ligaTexto(d.taxa.rotulo)}</p>
+        <p class="erro"><a href={erroDe(d.taxa)} data-evento="erro" data-imposto="irs" data-numero={d.taxa.id}>Está errado?</a> ou <a href={formularioDe(d.taxa)} data-evento="erro" data-imposto="irs" data-numero={d.taxa.id}>abre um pedido no GitHub</a></p>
         {d.limite && (
           <>
             <p class="valor"><a href={d.limite.url} data-evento="fonte" data-imposto="irs" data-numero={d.limite.id}><mark>{mostraValor(d.limite.valor)}{" "}<span class="unidade">{ligaTexto(d.limite.unidade)}</span></mark></a></p>
             <p class="rotulo">{ligaTexto(d.limite.rotulo)}</p>
+            <p class="erro"><a href={erroDe(d.limite)} data-evento="erro" data-imposto="irs" data-numero={d.limite.id}>Está errado?</a> ou <a href={formularioDe(d.limite)} data-evento="erro" data-imposto="irs" data-numero={d.limite.id}>abre um pedido no GitHub</a></p>
           </>
         )}
         <p class="quando">{d.taxa.ano}, {ligaTexto(d.taxa.ambito)}</p>
@@ -192,6 +198,7 @@ const degraus: Degrau[] = taxas.map((taxa, i) => {
   .lei .data { color: var(--cinza); white-space: nowrap; }
   .unidade { font-size: 0.5em; font-weight: 700; }
   .lei a { color: inherit; }
+  .lei .erro { font-size: 0.85rem; color: var(--cinza); }
   .lei blockquote {
     margin: 0.35rem 0 0;
     padding-left: 0.8rem;
