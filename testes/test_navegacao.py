@@ -171,9 +171,12 @@ def test_logotipo_liga_ao_inicio(paginas):
         assert cabecalhos, f"{onde}: sem <header>"
         logo = [a for a in por_tag(cabecalhos[0], "a") if a.attrs.get("href") == "/"]
         assert logo, f"{onde}: o cabeçalho não tem o a[href=\"/\"] do logótipo"
-        assert "início" in (logo[0].attrs.get("aria-label") or "").lower(), (
-            f"{onde}: o logótipo não tem aria-label Início"
+        # O nome acessível é o texto visível: sem aria-label, para o «clicar Os teus impostos» funcionar (WCAG 2.5.3)
+        assert "aria-label" not in logo[0].attrs, (
+            f"{onde}: o logótipo tem aria-label, e o nome tem de ser o texto visível"
         )
+        nome = textinho(logo[0])
+        assert "Os teus impostos" in nome, f"{onde}: o nome do logótipo é «{nome}»"
 
 
 def test_menu_tem_as_oito_entradas(paginas):
