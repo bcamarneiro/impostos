@@ -92,7 +92,7 @@ const parteDeAjustes = ((100 * ajustes.valor) / total.valor).toFixed(1).replace(
     </ol>
   </div>
   <figcaption>
-    A área de cada quadrado é proporcional à despesa da área; as onze somam o total:
+    A área de cada quadrado é proporcional à despesa da área; as onze somam o total:{" "}
     {mostraValor(total.valor)}{"\u00a0"}<span class="unidade">{ligaTexto(total.unidade)}</span>.
     Os ajustes contabilísticos são quase invisíveis ({parteDeAjustes}{"\u00a0"}%) e o seu
     quadrado fica com o mínimo de 2 px.
@@ -155,8 +155,7 @@ const parteDeAjustes = ((100 * ajustes.valor) / total.valor).toFixed(1).replace(
     font-weight: 600;
   }
   .unidade {
-    font-size: 0.72rem;
-    opacity: 0.75;
+    font-size: 0.84rem;
   }
   /* dentro dos grandes, ao lado dos pequenos */
   .dentro .rotulo {
@@ -216,7 +215,7 @@ const parteDeAjustes = ((100 * ajustes.valor) / total.valor).toFixed(1).replace(
   }
   @media (max-width: 480px) {
     .rotulo {
-      font-size: 0.62rem;
+      font-size: 0.75rem;
     }
   }
 </style>
