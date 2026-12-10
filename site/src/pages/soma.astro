@@ -87,7 +87,11 @@ const colunas = [
     patrao: ((empresa - sai) / custo) * 100,
   };
 });
-const euros = (v: number) => `${mostraValor(v)}\u00a0€`;
+// Todos os euros da página com duas casas: 310 fica «310,00 €»; os que já têm casas ficam como estão.
+const euros = (v: number) => {
+  const valor = mostraValor(v);
+  return `${valor.includes(",") ? valor : `${valor},00`}\u00a0€`;
+};
 // Os salários das colunas de cima, da escada (o mesmo número que a conta usa).
 const salarioDe = (id: string): number => {
   const numero = escada.numeros.find((cada: Numero) => cada.id === id);
