@@ -106,7 +106,7 @@ const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { 
     <section class="papel contas" aria-label="O teu salário">
       <p class="rotulo">Salário bruto mensal</p>
       <label class="salario">
-        <input type="number" id="salario" min="0" step="0.01" value="1000" inputmode="decimal" autocomplete="off" aria-label="Salário bruto mensal, em euros" />
+        <input type="number" id="salario" min="0" step="0.01" max="100000" value="1000" inputmode="decimal" autocomplete="off" aria-label="Salário bruto mensal, em euros" />
         <span class="euro">€</span>
       </label>
       <div class="interruptores">
@@ -116,8 +116,8 @@ const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { 
     </section>
 
     <section class="custo" aria-label="De cada 100 euros, quantos vão para impostos">
-      <p class="frase">
-        De cada 100&nbsp;€ que o teu trabalho custa, <strong data-impostos-em-100>0</strong> vão para impostos.
+      <p class="frase" role="status">
+        De cada 100&nbsp;€ que o teu trabalho custa, <strong data-impostos-em-100>0</strong>&nbsp;€ vão para impostos.
       </p>
       <div class="papel barra-papel">
         <div class="barra" data-barra aria-hidden="true">
@@ -253,9 +253,24 @@ const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { 
   const casaInput = document.getElementById("tenho-casa");
   const partes = ["fica", "irs", "ss-tua", "ss-patrao", "iva", "isp", "imi", "iuc"];
 
+  // Sem salário válido, a frase vira instrução e o resto da página esconde-se.
+  const frase = document.querySelector(".frase");
+  const fraseDeOrigem = frase.innerHTML;
+  const porEsconder = [".barra-papel", ".legenda", "[data-talao]", "[data-nota-irs]"].map((s) => document.querySelector(s));
+
   const desenha = () => {
-    const salario = Number.isFinite(salarioInput.valueAsNumber) ? salarioInput.valueAsNumber : 0;
-    const r = conta.calcula(salario, carroInput.checked, casaInput.checked);
+    const n = salarioInput.valueAsNumber;
+    const acima = Number.isFinite(n) && n > 100000;
+    if (acima || Number.isNaN(n) || !salarioInput.validity.valid) {
+      frase.textContent = acima
+        ? "Acima de 100 000 € não simulamos."
+        : "Escreve o teu salário bruto mensal, por exemplo 1 200.";
+      for (const bloco of porEsconder) bloco.hidden = true;
+      return;
+    }
+    frase.innerHTML = fraseDeOrigem;
+    for (const bloco of porEsconder) bloco.hidden = false;
+    const r = conta.calcula(n, carroInput.checked, casaInput.checked);
 
     // A barra parte o custo do trabalho (bruto + SS do patrão): o que sobra
     // para ti já sem o IVA, o ISP, o IMI e o IUC, e cada imposto.
@@ -344,7 +359,7 @@ const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { 
     font-size: 1.5rem;
     width: 100%;
     padding: 0.4rem 0.6rem;
-    border: 1px solid var(--linha);
+    border: 1px solid var(--cinza);
     color: var(--tinta);
     background: var(--papel-branco);
   }
@@ -360,6 +375,7 @@ const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { 
     justify-items: center;
   }
   .frase { margin: 0; max-width: 30rem; text-align: center; font-size: 1.25rem; }
+  .barra-papel { overflow-x: clip; }
   .papel .barra {
     display: flex;
     height: 1.2rem;
@@ -377,6 +393,8 @@ const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { 
     border-bottom: 1px dashed var(--linha);
   }
   .legenda li:last-child { border-bottom: 0; }
+  .legenda li[hidden] { display: none; }
+  .talao[hidden] { display: none; }
   .legenda .valor { white-space: nowrap; }
   mark {
     background: linear-gradient(transparent 12%, var(--marcador) 12%, var(--marcador) 88%, transparent 88%);
