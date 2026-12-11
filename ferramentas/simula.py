@@ -28,6 +28,8 @@ LIMIAR_DUAS_PARTES = D("8059")
 IAS = D("537.13")
 # sim-irs-minimo-12880, sim-irs-minimo-referencia e sim-irs-ias: art. 70.º n.º 1, o maior entre 12 880 € e 1,5 × 14 × IAS
 MINIMO_EXISTENCIA = max(D("12880"), D("1.5") * MESES * IAS)
+# Salário mensal abaixo do qual o simulador não simula (o mínimo de existência ÷ 14).
+SALARIO_MINIMO = (MINIMO_EXISTENCIA / MESES).quantize(CENT, rounding=ROUND_HALF_UP)
 # sim-irs-minimo-abatimento-declive: art. 70.º n.º 2, alínea b) — acima do referencial, o abatimento
 # do mínimo de existência desce 2,60 € por cada € de rendimento bruto acima do valor de referência
 DECLIVE_ABATIMENTO = D("2.60")

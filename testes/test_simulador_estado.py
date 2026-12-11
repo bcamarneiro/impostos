@@ -101,3 +101,12 @@ def test_o_script_tem_os_dois_estados_com_frase(html):
     assert "Escreve o teu salário bruto mensal" in script, \
         "falta a frase do campo vazio/inválido no script"
     assert "Acima de 100 000 €" in script, "falta a frase do valor acima de 100 000 € no script"
+
+
+def test_o_script_tem_o_estado_abaixo_do_minimo(html):
+    script = _normaliza(_script_da_pagina(html))
+    assert re.search(r"Abaixo de.{0,200}não simulamos", script, re.S), \
+        "o script não tem o ramo «Abaixo de … não simulamos»"
+    assert "Abaixo de 920" not in script, "o mínimo está cravado no script, tem de vir do constroi"
+    assert "setTimeout" in script and "clearTimeout" in script, \
+        "o desenho do salário não é atrasado (setTimeout/clearTimeout)"

@@ -265,10 +265,13 @@ const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { 
   const desenha = () => {
     const n = salarioInput.valueAsNumber;
     const acima = Number.isFinite(n) && n > 100000;
-    if (acima || Number.isNaN(n) || !salarioInput.validity.valid) {
+    const abaixo = Number.isFinite(n) && n >= 0 && n < Number(conta.salarioMinimo);
+    if (acima || abaixo || Number.isNaN(n) || !salarioInput.validity.valid) {
       frase.textContent = acima
         ? "Acima de 100 000 € não simulamos."
-        : "Escreve o teu salário bruto mensal, por exemplo 1 200.";
+        : abaixo
+          ? `Abaixo de ${euros(aoCentimo(conta.salarioMinimo))} não simulamos.`
+          : "Escreve o teu salário bruto mensal, por exemplo 1 200.";
       for (const bloco of porEsconder) bloco.hidden = true;
       return;
     }
@@ -328,14 +331,23 @@ const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { 
   };
 
   let avisou = false;
-  const mexeu = () => {
-    desenha();
+  const usou = () => {
     if (!avisou) {
       avisou = true;
       window.posthog?.capture("usou o simulador");
     }
   };
-  salarioInput.addEventListener("input", mexeu);
+  // O salário desenha-se 400 ms depois da última tecla (a frase não anuncia a cada número).
+  let atraso;
+  salarioInput.addEventListener("input", () => {
+    clearTimeout(atraso);
+    atraso = setTimeout(desenha, 400);
+    usou();
+  });
+  const mexeu = () => {
+    desenha();
+    usou();
+  };
   carroInput.addEventListener("change", mexeu);
   casaInput.addEventListener("change", mexeu);
   // Só o nome do evento, e só quando o interruptor fica ligado.

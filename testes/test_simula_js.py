@@ -52,3 +52,7 @@ def test_js_da_o_mesmo_que_python():
         sal = linha["salario"]
         _confere(linha["sem"], simula.calcula(sal), str(sal))
         _confere(linha["com"], simula.calcula(sal, True, True), "%d com carro e casa" % sal)
+
+
+def test_salario_minimo_do_espelho():
+    assert str(simula.SALARIO_MINIMO) == "920.00"
