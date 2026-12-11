@@ -3,17 +3,20 @@ import Base from "../layouts/Base.astro";
 import metodoJson from "../../../conteudo/paginas/metodo.json";
 
 const metodo = metodoJson;
+const liga = (p: string) => p
+  .replace("O simulador", `<a href="${import.meta.env.BASE_URL}simulador/">O simulador</a>`)
+  .replace("«O que sai antes da conta»", `<a href="${import.meta.env.BASE_URL}soma/">«O que sai antes da conta»</a>`);
 ---
 
 <Base titulo={metodo.titulo} descricao="Cada número oficial vem de uma fonte oficial.">
   <article class="pagina">
-    <nav class="caminho"><a href={import.meta.env.BASE_URL}>O dia</a></nav>
+    <nav class="caminho"><a href={import.meta.env.BASE_URL}>Início</a></nav>
     <header class="cabeca">
       <h1>{metodo.titulo}</h1>
     </header>
     <section class="blocos">
       {metodo.texto.map((paragrafo: string) => (
-        <div class="bloco"><p>{paragrafo}</p></div>
+        <div class="bloco"><p><Fragment set:html={liga(paragrafo)} /></p></div>
       ))}
     </section>
   </article>
