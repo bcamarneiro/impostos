@@ -315,7 +315,8 @@ const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patr
 
 <style>
   .ficha { display: grid; gap: 3rem; }
-  .caminho a { font-weight: 600; text-decoration: none; }
+  .caminho a { display: inline-block; padding: 0.7rem 0; font-weight: 600; text-decoration: none; }
+  .erro a { display: inline-block; padding: 0.5rem 0.3rem; }
   .caminho a::before { content: "‹ "; }
   .cabeca { max-width: 38rem; }
   .topo { display: grid; gap: 2.5rem; }
@@ -415,10 +416,12 @@ const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patr
     color: var(--caneta);
     font-weight: 600;
     width: fit-content;
+    padding: 0.6rem 0;
   }
   summary:focus-visible { outline: 2px solid var(--caneta); outline-offset: 2px; }
   details[open] summary { margin-bottom: 0.6rem; }
   details .fonte, details .quando, .data { font-size: 0.9rem; color: var(--cinza); }
+  details .fonte a { display: inline-block; padding: 0.35rem 0; }
   blockquote {
     margin: 0 0 0.6rem;
     padding: 0.5rem 0.8rem;

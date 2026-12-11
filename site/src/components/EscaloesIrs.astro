@@ -71,11 +71,11 @@ const degraus: Degrau[] = taxas.map((taxa, i) => {
       </li>
     ))}
   </ol>
-  <ol class="deitada" aria-hidden="true">
+  <ol class="deitada">
     {degraus.map((d, i) => (
       <li>
         <span class="faixa">{d.limite ? `até ${mostraValor(d.limite.valor)}\u00a0${d.limite.unidade}` : `acima de ${mostraValor(degraus[i - 1]?.limite?.valor ?? 0)}\u00a0${degraus[i - 1]?.limite?.unidade ?? "€"}`}</span>
-        <span class="linha"><span class="cheio" style={`width: ${d.altura}%`}></span><mark>{mostraValor(d.taxa.valor)}{"\u00a0"}{d.taxa.unidade}</mark></span>
+        <span class="linha"><span class="cheio" style={`width: ${d.altura}%`}></span><a class="taxa-lista" href={d.taxa.url} data-evento="fonte" data-imposto="irs" data-numero={d.taxa.id}><mark>{mostraValor(d.taxa.valor)}{"\u00a0"}{d.taxa.unidade}</mark></a></span>
       </li>
     ))}
   </ol>
@@ -173,6 +173,7 @@ const degraus: Degrau[] = taxas.map((taxa, i) => {
     .linha { display: flex; align-items: center; gap: 0.4rem; min-width: 0; }
     .cheio { height: 0.9rem; background: var(--papel-branco); border: 1.5px solid var(--tinta); border-radius: 0 3px 3px 0; flex: none; max-width: calc(100% - 4.5rem); }
     .linha mark { white-space: nowrap; }
+    .deitada a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 0.18em; }
   }
   .degrau:first-child .taxa { left: 0; transform: none; }
   .taxa .unidade { font-size: 1em; }
