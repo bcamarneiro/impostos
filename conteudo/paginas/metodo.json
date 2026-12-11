@@ -1,7 +1,7 @@
 {
   "tipo": "pagina",
   "id": "metodo",
-  "titulo": "Como sabemos que os números estão certos?",
+  "titulo": "Como sabemos que está certo",
   "texto": [
     "Cada número oficial vem de uma fonte oficial. Em «Ver a lei», um toque abaixo do número, está a frase exacta da página onde ele aparece.",
     "Um programa confere isto sozinho. Abre cada fonte e confere que a frase existe na página. Fá-lo a cada mudança.",
