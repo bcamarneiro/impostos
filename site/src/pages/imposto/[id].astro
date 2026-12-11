@@ -190,7 +190,6 @@ const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patr
         <NotaImi numeros={ficha.numeros} />
       </section>
     )}
-    </div>
 
     <section class="perguntas">
       {ficha.o_que_e.length > 1 && (
@@ -216,6 +215,7 @@ const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patr
         </details>
       </div>
     </section>
+    </div>
 
     <section class="numeros">
       <h2>As taxas</h2>
@@ -321,7 +321,10 @@ const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patr
   .topo { display: grid; gap: 2.5rem; }
   @media (min-width: 56rem) {
     .com-papel { grid-template-columns: 1fr 25rem; align-items: start; }
-    .com-papel .palco { margin-top: -1rem; }
+    /* a cabeça e as perguntas na coluna da esquerda; o recibo ao lado das duas */
+    .com-papel .cabeca { grid-column: 1; grid-row: 1; }
+    .com-papel .perguntas { grid-column: 1; grid-row: 2; }
+    .com-papel .palco { grid-column: 2; grid-row: 1 / span 2; margin-top: -1rem; }
   }
   h1 {
     margin: 0;

@@ -122,8 +122,8 @@ const citacoesDe = (citacao: string | string[]): string[] =>
     {casos.map((caso) => (
       <section>
         <h2>{ligaTexto(caso.rotulo)}</h2>
-        <BarraCusto caso={caso} />
         <div class="caso-cabeca">
+          <BarraCusto caso={caso} />
           <aside class="papel">
             <p class="rotulo">{ligaTexto(caso.salario.rotulo)}</p>
             <p class="valor">
@@ -237,6 +237,17 @@ const citacoesDe = (citacao: string | string[]): string[] =>
   }
   .caso-cabeca {
     margin-top: var(--esp2);
+    display: grid;
+    gap: var(--esp2);
+  }
+  /* a partir de 56rem, a barra do custo e o papel do salário lado a lado;
+     o «Ver as contas» de baixo fica fora da grelha, a largura toda */
+  @media (min-width: 56rem) {
+    .caso-cabeca {
+      grid-template-columns: minmax(0, 1fr) 25rem;
+      gap: var(--esp3);
+      align-items: start;
+    }
   }
   .papel {
     margin: 0;
