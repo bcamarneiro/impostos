@@ -108,6 +108,8 @@ const actual = (entrada: (typeof entradas)[number]) =>
   .tema-botao { order: 3; } /* no ecrã largo fica à direita do menu */
 }
 .cab-menu { font-size: 1rem; }
+/* quando a marca, o tema e o «Menu» não cabem, o «Menu» salta para a 2.ª linha e fica à direita */
+.cab-menu { margin-left: auto; }
 .cab-menu summary {
   cursor: pointer;
   list-style: none;
@@ -157,14 +159,11 @@ const actual = (entrada: (typeof entradas)[number]) =>
   .cab-menu ul { flex-direction: row; flex-wrap: wrap; gap: 0.1rem 0.9rem; margin: 0; }
   .cab-menu nav { background: none; border: 0; border-radius: 0; padding: 0; }
   .cab-menu li.sobre { border-top: 0; margin-top: 0; padding-top: 0; }
+  .cab-menu { margin-left: 0; } /* a ≥80rem o menu já não é pílula e o tema fica à direita dele */
   /* sem ::details-content (Chrome ≤130, Safari ≤18.3, Firefox ≤142) o menu fechado
      perdia-se: aqui o «Menu» volta e abre-se ao clicar, como a 360 */
   @supports not selector(::details-content) {
     .cab-menu summary { display: inline-block; }
   }
-}
-/* a 360 px o «Menu» fica na 1.ª linha, à direita do botão do tema */
-@media (max-width: 22.5rem) {
-  .cab-menu { margin-left: auto; }
 }
 </style>

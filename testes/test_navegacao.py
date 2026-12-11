@@ -225,8 +225,10 @@ def test_menu_dobra_sem_javascript(paginas):
 
 def test_menu_dobra_a_360_e_estende_a_1280(paginas):
     css = "\n".join(style.texto for style in por_tag(paginas[""], "style"))
-    assert "max-width: 22.5rem" in css, "falta a dobra a 360 px (22,5 rem)"
+    assert "max-width: 22.5rem" not in css, "a media de 22.5 rem tinha de sair (ERRO 2 da conferência 3)"
+    assert ".cab-menu { margin-left: auto; }" in css, "falta o «Menu» à direita em todas as larguras"
     assert "min-width: 80rem" in css, "falta a extensão a 1280 px (80 rem)"
+    assert ".cab-menu { margin-left: 0; }" in css, "falta o reset do menu a ≥80rem"
 
 
 def test_rodape(paginas):
