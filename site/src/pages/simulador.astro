@@ -96,22 +96,18 @@ const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { 
 >
   <article class="simulador">
     <h1>Simulador</h1>
-    <p class="entrada">
-      Escreve o salário bruto mensal e vê, num ano de 14 meses, para onde vai o
-      teu dinheiro — e o do patrão: o que pagas de IRS e de Segurança Social e o
-      que já vem dentro dos preços do que gastas. Tudo se calcula aqui na
-      página; o que escreves não sai dela.
-    </p>
+    <p class="entrada">Escreve o salário bruto mensal. Vês para onde vai o teu ano.</p>
 
     <section class="papel contas" aria-label="O teu salário">
-      <p class="rotulo">Salário bruto mensal</p>
-      <label class="salario">
-        <input type="number" id="salario" min="0" step="0.01" max="100000" value="1000" inputmode="decimal" autocomplete="off" aria-label="Salário bruto mensal, em euros" />
+      <label class="rotulo" for="salario">Salário bruto mensal</label>
+      <div class="salario">
+        <input type="number" id="salario" min="0" step="0.01" max="100000" value="1000" inputmode="decimal" enterkeyhint="done" placeholder="ex.: 1 200" autocomplete="off" />
         <span class="euro">€</span>
-      </label>
+      </div>
+      <p class="nota-campo">O que escreves não sai da página.</p>
       <div class="interruptores">
-        <label class="interruptor"><input type="checkbox" id="tenho-carro" /> Tenho carro</label>
-        <label class="interruptor"><input type="checkbox" id="tenho-casa" /> Tenho casa</label>
+        <label class="interruptor"><input type="checkbox" id="tenho-carro" /> Tenho carro (ISP, IUC)</label>
+        <label class="interruptor"><input type="checkbox" id="tenho-casa" /> Tenho casa (IMI)</label>
       </div>
     </section>
 
@@ -368,7 +364,8 @@ const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { 
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), 95% 100%, 90% calc(100% - 8px), 85% 100%, 80% calc(100% - 8px), 75% 100%, 70% calc(100% - 8px), 65% 100%, 60% 100%, 55% calc(100% - 8px), 50% 100%, 45% 100%, 40% calc(100% - 8px), 35% 100%, 30% calc(100% - 8px), 25% 100%, 20% calc(100% - 8px), 15% 100%, 10% calc(100% - 8px), 5% 100%, 0 calc(100% - 8px));
     transform: rotate(-0.6deg);
   }
-  .contas .rotulo { margin: 0 0 0.4rem; }
+  .contas .rotulo { display: block; margin: 0 0 0.4rem; }
+  .nota-campo { margin: 0.35rem 0 0; font-size: 0.78rem; opacity: 0.8; }
   .salario { display: flex; align-items: baseline; gap: 0.4rem; }
   .salario input {
     font: inherit;
@@ -381,7 +378,7 @@ const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { 
   }
   .salario .euro { font-size: 1.15rem; }
   .interruptores { display: flex; flex-wrap: wrap; gap: 1.2rem; margin: 1.1rem 0 0; }
-  .interruptor { display: flex; align-items: center; gap: 0.45rem; cursor: pointer; }
+  .interruptor { display: flex; align-items: center; gap: 0.45rem; min-height: 44px; padding-block: 0.6rem; cursor: pointer; }
   .interruptor input { accent-color: var(--caneta); width: 1rem; height: 1rem; }
 
   .custo {
