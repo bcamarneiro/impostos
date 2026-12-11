@@ -103,3 +103,11 @@ def test_soma_tem_a_linha_do_salario_com_ligacao_ao_simulador(soma):
     ]
     assert len(ligados) == 1
     assert ligados[0]["href"].rstrip("/").endswith("simulador")
+
+
+def test_talao_da_inicio_mostra_que_abriu_e_leva_o_texto_ao_ecra(inicio):
+    # Achado 13: tocar numa linha abria o texto fora do ecrã, sem sinal nenhum.
+    html = (DIST / "index.html").read_text(encoding="utf-8")
+    assert "scrollIntoView" in html
+    assert "block:'nearest'" in html or 'block:"nearest"' in html or "block: 'nearest'" in html
+    assert html.count('class="sinal"') >= 3

@@ -107,12 +107,6 @@ const momentos: MomentoPronto[] = dia.momentos.map((momento) => {
       <h1>{ligaTexto(dia.titulo)}</h1>
       <p class="abertura">{ligaTexto(dia.texto)}</p>
       <p class="dica">Toca numa linha do talão para veres o imposto que lá está.</p>
-      <nav class="depois">
-        <a class="principal" href={`${import.meta.env.BASE_URL}simulador/`}>Calcula o teu ano</a>
-        <a class="secundario" href={`${import.meta.env.BASE_URL}escada/`}>O salário, degrau a degrau</a>
-        <a href={`${import.meta.env.BASE_URL}soma/`}>O que sai antes da conta</a>
-        <a href={`${import.meta.env.BASE_URL}despesa/`}>Para onde vai o dinheiro</a>
-      </nav>
     </header>
 
     <div class="talao-dia" id="fichas">
@@ -129,6 +123,7 @@ const momentos: MomentoPronto[] = dia.momentos.map((momento) => {
                   <span class="impostos">
                     {momento.impostos.map((ficha) => <mark>{ligaTexto(ficha.nome_simples)}</mark>)}
                   </span>
+                  <span class="sinal" aria-hidden="true"></span>
                 </summary>
                 <div class="aberto">
                   <p class="texto">{ligaTexto(momento.texto)}</p>
@@ -166,7 +161,19 @@ const momentos: MomentoPronto[] = dia.momentos.map((momento) => {
         <span>Impostos diferentes</span><span><mark>{new Set(momentos.flatMap((m) => m.impostos.map((f) => f.id))).size}</mark></span>
       </p>
     </div>
+    <nav class="depois">
+      <a class="principal" href={`${import.meta.env.BASE_URL}simulador/`}>Calcula o teu ano</a>
+      <a class="secundario" href={`${import.meta.env.BASE_URL}escada/`}>O salário, degrau a degrau</a>
+      <a href={`${import.meta.env.BASE_URL}soma/`}>O que sai antes da conta</a>
+      <a href={`${import.meta.env.BASE_URL}despesa/`}>Para onde vai o dinheiro</a>
+    </nav>
   </article>
+  <script is:inline>
+    // Achado 13: ao abrir uma linha, o texto entra no ecrã. O evento toggle não sobe, por isso um a um.
+    document.querySelectorAll('.talao-dia details').forEach((d) => {
+      d.addEventListener('toggle', () => { if (d.open) d.scrollIntoView({ block: 'nearest' }); });
+    });
+  </script>
 </Base>
 
 <style is:inline>
@@ -175,6 +182,8 @@ const momentos: MomentoPronto[] = dia.momentos.map((momento) => {
 @media (min-width: 56rem) {
   .inicio-dia { grid-template-columns: 1fr 30rem; align-items: start; gap: 4rem; }
   .inicio-dia .abre { position: sticky; top: 3rem; }
+  .inicio-dia .talao-dia { grid-column: 2; grid-row: 1 / span 2; }
+  .inicio-dia .depois { grid-column: 1; grid-row: 2; margin-top: 0; }
 }
 .inicio-dia h1 {
   margin: 0;
@@ -220,6 +229,10 @@ const momentos: MomentoPronto[] = dia.momentos.map((momento) => {
 .talao-dia summary::-webkit-details-marker { display: none; }
 .talao-dia summary:hover .sitio { text-decoration: underline; }
 .talao-dia summary:focus-visible { outline: 2px solid var(--caneta); outline-offset: 2px; }
+.talao-dia summary { position: relative; padding-right: 1.6rem; }
+.talao-dia .sinal { position: absolute; right: 0.2rem; top: 0.85rem; font-family: var(--mono); font-weight: 700; }
+.talao-dia .sinal::before { content: '+'; }
+.talao-dia details[open] > summary .sinal::before { content: '\2212'; }
 .talao-dia .hora { font-weight: 600; }
 .talao-dia .impostos { grid-column: 2; display: flex; flex-wrap: wrap; gap: 0.3rem 0.5rem; }
 .talao-dia mark { background: var(--marcador); color: inherit; padding: 0 0.3em; font-weight: 600; }
