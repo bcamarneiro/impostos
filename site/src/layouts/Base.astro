@@ -55,6 +55,8 @@ const imagemOg = `${siteRaiz}${base}imagens/og/${idOg}.png`;
     <title>{tituloCompleto}</title>
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e3e7eb" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12161d" />
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:title" content={tituloCompleto} />
     <meta property="og:description" content={descricao} />
