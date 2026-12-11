@@ -108,7 +108,8 @@ const momentos: MomentoPronto[] = dia.momentos.map((momento) => {
       <p class="abertura">{ligaTexto(dia.texto)}</p>
       <p class="dica">Toca numa linha do talão para veres o imposto que lá está.</p>
       <nav class="depois">
-        <a href={`${import.meta.env.BASE_URL}escada/`}>O salário, degrau a degrau</a>
+        <a class="principal" href={`${import.meta.env.BASE_URL}simulador/`}>Calcula o teu ano</a>
+        <a class="secundario" href={`${import.meta.env.BASE_URL}escada/`}>O salário, degrau a degrau</a>
         <a href={`${import.meta.env.BASE_URL}soma/`}>O que sai antes da conta</a>
         <a href={`${import.meta.env.BASE_URL}despesa/`}>Para onde vai o dinheiro</a>
       </nav>
@@ -194,6 +195,7 @@ const momentos: MomentoPronto[] = dia.momentos.map((momento) => {
   text-decoration: none;
   font-weight: 600;
 }
+.inicio-dia .depois a.principal { background: var(--caneta); border-color: var(--caneta); color: var(--papel-branco); }
 .talao-dia {
   background: var(--papel-branco);
   padding: 1.6rem 1.3rem 2.4rem;
