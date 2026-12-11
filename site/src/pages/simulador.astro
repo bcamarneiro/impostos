@@ -119,6 +119,7 @@ const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { 
       <p class="frase" role="status">
         De cada 100&nbsp;€ que o teu trabalho custa, <strong data-impostos-em-100>0</strong>&nbsp;€ vão para impostos.
       </p>
+      <p class="nota-custo">Este número conta o IVA do que gastas, além do que sai do salário. Só o que sai do salário, sem IVA: <a href={`${import.meta.env.BASE_URL}soma/`}>O que sai antes da conta →</a></p>
       <div class="papel barra-papel">
         <div class="barra" data-barra aria-hidden="true">
           <span data-grupo="fica" class="resto"></span>
@@ -428,6 +429,7 @@ const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { 
     font-weight: 600;
   }
   .nota-irs { margin: 0.9rem 0 0; color: var(--cinza); font-size: 0.85rem; line-height: 1.5; }
+  .nota-custo { margin: 0.4rem 0 0.6rem; color: var(--cinza); font-size: 0.9rem; }
 
   .pressupostos { max-width: 40rem; }
   .pressupostos ol { margin: 0; padding-inline-start: 1.3rem; }
