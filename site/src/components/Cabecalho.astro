@@ -49,8 +49,8 @@ const actual = (entrada: (typeof entradas)[number]) =>
     <summary>Menu</summary>
     <nav aria-label="Páginas">
       <ul>
-        {entradas.map((entrada) => (
-          <li>
+        {entradas.map((entrada, i) => (
+          <li class={i === 5 ? "sobre" : undefined}>
             <a href={entrada.href} aria-current={actual(entrada) ? "page" : undefined}>{ligaTexto(entrada.nome)}</a>
           </li>
         ))}
@@ -67,7 +67,7 @@ const actual = (entrada: (typeof entradas)[number]) =>
   margin: 0 auto;
   padding: 1.1rem 0 0;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.4rem 1rem;
@@ -128,9 +128,21 @@ const actual = (entrada: (typeof entradas)[number]) =>
   padding: 0;
 }
 .cab-menu li + li { margin-top: 0; } /* o li + li global do Base não se aplica ao menu */
+/* em coluna, a lista aberta é um painel; os dois grupos separam-se por um fio */
+.cab-menu nav {
+  background: var(--papel-branco);
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  padding: 0.5rem 0.7rem;
+}
+.cab-menu li.sobre {
+  border-top: 1px solid var(--linha);
+  margin-top: 0.7rem;
+  padding-top: 0.7rem;
+}
 .cab-menu a {
   display: inline-block;
-  padding: 0.3rem 0.5rem;
+  padding: 0.5rem 0.6rem;
   color: var(--caneta);
   text-decoration: none;
 }
@@ -143,14 +155,16 @@ const actual = (entrada: (typeof entradas)[number]) =>
   .cab-menu summary { display: none; }
   .cab-menu::details-content { content-visibility: visible; display: block; }
   .cab-menu ul { flex-direction: row; flex-wrap: wrap; gap: 0.1rem 0.9rem; margin: 0; }
+  .cab-menu nav { background: none; border: 0; border-radius: 0; padding: 0; }
+  .cab-menu li.sobre { border-top: 0; margin-top: 0; padding-top: 0; }
   /* sem ::details-content (Chrome ≤130, Safari ≤18.3, Firefox ≤142) o menu fechado
      perdia-se: aqui o «Menu» volta e abre-se ao clicar, como a 360 */
   @supports not selector(::details-content) {
     .cab-menu summary { display: inline-block; }
   }
 }
-/* a 360 px o menu ocupa a linha dele, por baixo do logótipo */
+/* a 360 px o «Menu» fica na 1.ª linha, à direita do botão do tema */
 @media (max-width: 22.5rem) {
-  .cab-menu { width: 100%; }
+  .cab-menu { margin-left: auto; }
 }
 </style>
