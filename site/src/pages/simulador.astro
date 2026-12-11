@@ -121,20 +121,25 @@ const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { 
       </p>
       <div class="papel barra-papel">
         <div class="barra" data-barra aria-hidden="true">
-          <span data-parte="fica" class="resto"></span>
-          <span data-parte="irs" class="imposto"></span>
-          <span data-parte="ss-tua" class="imposto"></span>
-          <span data-parte="ss-patrao" class="imposto"></span>
-          <span data-parte="iva" class="imposto"></span>
-          <span data-parte="isp" class="imposto"></span>
-          <span data-parte="imi" class="imposto"></span>
-          <span data-parte="iuc" class="imposto"></span>
+          <span data-grupo="fica" class="resto"></span>
+          <span data-grupo="teus" class="teus"></span>
+          <span data-grupo="patrao" class="patrao"></span>
         </div>
-        <ul class="legenda">
-          <li data-linha="fica">
-            <span class="rotulo">Fica contigo</span>
-            <span class="valor" data-valor="fica"></span>
+        <ul class="legenda chave">
+          <li data-chave="fica">
+            <span class="rotulo"><span class="tom resto" aria-hidden="true"></span>Fica contigo</span>
+            <span class="valor" data-total="fica"></span>
           </li>
+          <li data-chave="teus">
+            <span class="rotulo"><span class="tom teus" aria-hidden="true"></span>Teus impostos</span>
+            <span class="valor" data-total="teus"></span>
+          </li>
+          <li data-chave="patrao">
+            <span class="rotulo"><span class="tom patrao" aria-hidden="true"></span>Do patrão</span>
+            <span class="valor" data-total="patrao"></span>
+          </li>
+        </ul>
+        <ul class="legenda">
           <li data-linha="irs">
             <span class="rotulo">IRS</span>
             <span class="valor"><mark data-valor="irs"></mark></span>
@@ -252,6 +257,8 @@ const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { 
   const carroInput = document.getElementById("tenho-carro");
   const casaInput = document.getElementById("tenho-casa");
   const partes = ["fica", "irs", "ss-tua", "ss-patrao", "iva", "isp", "imi", "iuc"];
+  // Os três grupos da barra: o que fica, o que é imposto teu e o que é do patrão.
+  const grupos = ["fica", "teus", "patrao"];
 
   // Sem salário válido, a frase vira instrução e o resto da página esconde-se.
   const frase = document.querySelector(".frase");
@@ -291,10 +298,18 @@ const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { 
       isp: carroInput.checked, imi: casaInput.checked, iuc: carroInput.checked,
     };
 
-    for (const cada of partes) {
-      const parte = document.querySelector(`[data-parte="${cada}"]`);
-      parte.style.flexGrow = String(Math.max(0, valor[cada]));
-      parte.hidden = valor[cada] === 0;
+    const total = {
+      fica: valor.fica,
+      teus: valor.irs + valor["ss-tua"] + valor.iva + valor.isp + valor.imi + valor.iuc,
+      patrao: valor["ss-patrao"],
+    };
+    for (const cada of grupos) {
+      const grupo = document.querySelector(`[data-grupo="${cada}"]`);
+      grupo.style.flexGrow = String(Math.max(0, total[cada]));
+      grupo.hidden = total[cada] === 0;
+      document.querySelector(`[data-total="${cada}"]`).textContent = euros(total[cada]);
+    }
+    for (const cada of partes.filter((p) => p !== "fica")) {
       const linha = document.querySelector(`[data-linha="${cada}"]`);
       linha.hidden = !visivel[cada];
       linha.querySelector("[data-valor]").textContent = euros(valor[cada]);
@@ -383,7 +398,17 @@ const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { 
     gap: 2px;
   }
   .resto { background: var(--resto); }
-  .imposto { background: var(--marcador); outline: 1px solid var(--marcador-borda); }
+  .teus { background: var(--marcador); outline: 1px solid var(--marcador-borda); }
+  /* o do patrão: o amarelo escurecido com riscas diagonais, para se ler sem cor nova */
+  .patrao {
+    background: repeating-linear-gradient(135deg, var(--marcador-borda) 0 3px, var(--marcador) 3px 6px);
+    outline: 1px solid var(--marcador-borda);
+  }
+  .tom { display: inline-block; width: 0.8rem; height: 0.8rem; margin-inline-end: 0.45rem; vertical-align: -0.05rem; outline: 1px solid var(--marcador-borda); }
+  .tom.resto { background: var(--resto); outline-color: var(--linha); }
+  .tom.teus { background: var(--marcador); }
+  .tom.patrao { background: repeating-linear-gradient(135deg, var(--marcador-borda) 0 2px, var(--marcador) 2px 4px); }
+  .chave { margin-bottom: 0.4rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--linha); }
   .legenda { margin: 0.6rem 0 0; padding: 0; list-style: none; }
   .legenda li {
     display: grid;
