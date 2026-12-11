@@ -171,6 +171,7 @@ const imagemOg = `${siteRaiz}${base}imagens/og/${idOg}.png`;
     --t4: 1.64rem;
     --t5: 2.05rem;
     --t6: clamp(2.55rem, 9vw, 3.6rem);
+    --h1-pagina: clamp(2.8rem, 10vw, 5rem);
 
     /* espaçamento */
     --esp1: 0.65rem;
@@ -230,6 +231,14 @@ const imagemOg = `${siteRaiz}${base}imagens/og/${idOg}.png`;
 
   body {
     margin: 0;
+  }
+
+  /* molde do h1 de página (o mesmo em todas; as páginas que definem o seu ganham) */
+  h1 {
+    margin: 0;
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
   }
 
   /* «Saltar para o conteúdo»: fora do ecrã até receber o foco do teclado */
