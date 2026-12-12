@@ -327,7 +327,7 @@ export function constroi(dados: DadosFontes) {
   };
 
   // Salário mensal abaixo do qual o simulador não simula (o mínimo de existência ÷ 14).
-  return { irsDaColetavel, calculaSalario, calcula, salarioMinimo: centimo(div(MINIMO_EXISTENCIA, MESES)) };
+  return { irsDaColetavel, calculaSalario, calcula, salarioMinimo: centimo(div(MINIMO_EXISTENCIA, MESES * POT)) };
 }
 
 // Leitura por omissão, igual à do Python: sobe pastas até encontrar conteudo/fontes/
