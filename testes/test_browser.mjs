@@ -55,7 +55,7 @@ const servidor = createServer((req, res) => {
 await new Promise((ok) => servidor.listen(0, "127.0.0.1", ok));
 const base = `http://127.0.0.1:${servidor.address().port}`;
 
-const falhas = { simulador: [], marcador: [], scroll: [], h1: [] };
+const falhas = { simulador: [], marcador: [], scroll: [], h1: [], cabecalho: [], alvos: [], h1_linhas: [], depois: [] };
 const contagem = { paginas: 0, marcas_com_degrade: 0, marcas_em_soma_e_impostos: 0 };
 const norma = (t) => t.replace(/\u00a0/g, " ").trim();
 // O Chromium do Hermes (o que o Playwright 1.58 não acha sozinho nesta máquina: pede o
@@ -197,11 +197,124 @@ async function h1() {
   }
 }
 
+// ---------- cabeçalho a 1440 (R2): o tema na linha do logótipo, o menu por baixo ----------
+async function cabecalho() {
+  for (const tema of ["light", "dark"]) {
+    const ctx = await navegador.newContext({ viewport: { width: 1440, height: 800 }, colorScheme: tema });
+    const pag = await ctx.newPage();
+    await abre(pag, "/");
+    const r = await pag.evaluate(() => {
+      const caixa = (sel) => { const e = document.querySelector(sel); return e ? e.getBoundingClientRect() : null; };
+      const marca = caixa(".cab-marca"), tema = caixa(".tema-botao"), menu = caixa(".cab-menu nav");
+      return marca && tema && menu ? {
+        temaTop: tema.top, marcaTop: marca.top, marcaBottom: marca.bottom, menuTop: menu.top,
+      } : null;
+    });
+    if (r === null) {
+      falhas.cabecalho.push(`/ a 1440 (${tema}): sem .cab-marca, .tema-botao ou .cab-menu nav`);
+    } else {
+      if (Math.abs(r.temaTop - r.marcaTop) > 10) {
+        falhas.cabecalho.push(`/ a 1440 (${tema}): o botão do tema começa em ${Math.round(r.temaTop)} px, ` +
+          `a marca em ${Math.round(r.marcaTop)} px (têm de estar na mesma linha, ±10 px)`);
+      }
+      if (r.menuTop <= r.marcaBottom) {
+        falhas.cabecalho.push(`/ a 1440 (${tema}): o menu começa em ${Math.round(r.menuTop)} px, ` +
+          `dentro da marca (que acaba em ${Math.round(r.marcaBottom)} px)`);
+      }
+    }
+    await ctx.close();
+  }
+}
+
+// ---------- alvos de toque a 390 (R11): «Menu» e botão do tema com 44 px ----------
+async function alvos() {
+  const ctx = await navegador.newContext({ viewport: { width: 390, height: 800 } });
+  const pag = await ctx.newPage();
+  await abre(pag, "/");
+  const r = await pag.evaluate(() => {
+    const medida = (sel) => { const e = document.querySelector(sel); if (!e) return null; const c = e.getBoundingClientRect(); return { w: c.width, h: c.height }; };
+    return { tema: medida(".tema-botao"), menu: medida(".cab-menu summary") };
+  });
+  for (const [nome, m] of [[".tema-botao", r.tema], [".cab-menu summary", r.menu]]) {
+    if (m === null) { falhas.alvos.push(`/ a 390: sem ${nome}`); continue; }
+    if (m.w < 44 || m.h < 44) {
+      falhas.alvos.push(`/ a 390: ${nome} tem ${Math.round(m.w)}×${Math.round(m.h)} px, o mínimo é 44×44`);
+    }
+  }
+  await ctx.close();
+}
+
+// ---------- h1 da home: ≤ 2 linhas e sem palavra órfã (R3), a 1024 e a 1440 ----------
+// Agrupa os caracteres do h1 por linha (a partir da posição vertical de cada um) e
+// olha às palavras de cada linha.
+async function h1Linhas() {
+  for (const largura of [1024, 1440]) {
+    const ctx = await navegador.newContext({ viewport: { width: largura, height: 800 } });
+    const pag = await ctx.newPage();
+    await abre(pag, "/");
+    const linhas = await pag.evaluate(() => {
+      const h1 = document.querySelector("h1");
+      if (!h1) return null;
+      const grupos = [];
+      const anda = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
+      let no;
+      while ((no = anda.nextNode())) {
+        for (let i = 0; i < no.length; i++) {
+          const ch = no.data[i];
+          if (/\s/.test(ch)) continue;
+          const r = document.createRange();
+          r.setStart(no, i);
+          r.setEnd(no, i + 1);
+          const c = r.getBoundingClientRect();
+          if (c.width === 0 && c.height === 0) continue;
+          let g = grupos.find((x) => Math.abs(x.top - c.top) < 10);
+          if (!g) { g = { top: c.top, texto: "" }; grupos.push(g); }
+          g.texto += ch;
+        }
+      }
+      return grupos.sort((a, b) => a.top - b.top).map((g) => g.texto);
+    });
+    if (linhas === null) {
+      falhas.h1_linhas.push(`/ a ${largura}: sem h1`);
+    } else {
+      if (linhas.length > 2) {
+        falhas.h1_linhas.push(`/ a ${largura}: o h1 tem ${linhas.length} linhas (${linhas.join(" / ")}), o máximo é 2`);
+      }
+      for (const l of linhas) {
+        if (l.length <= 3 && linhas.length > 1) {
+          falhas.h1_linhas.push(`/ a ${largura}: a linha «${l}» é uma palavra isolada de ≤ 3 letras`);
+        }
+      }
+    }
+    await ctx.close();
+  }
+}
+
+// ---------- pílulas colam-se ao texto de apoio (R4): ≤ 48 px a 1440 ----------
+async function depois() {
+  const ctx = await navegador.newContext({ viewport: { width: 1440, height: 800 } });
+  const pag = await ctx.newPage();
+  await abre(pag, "/");
+  const d = await pag.evaluate(() => {
+    const dica = document.querySelector(".inicio-dia .dica");
+    const dep = document.querySelector(".inicio-dia .depois");
+    if (!dica || !dep) return null;
+    return dep.getBoundingClientRect().top - dica.getBoundingClientRect().bottom;
+  });
+  if (d === null) falhas.depois.push(`/ a 1440: sem .dica ou .depois`);
+  else if (d > 48) falhas.depois.push(`/ a 1440: vão de ${Math.round(d)} px entre a .dica e o .depois (máximo 48)`);
+  await ctx.close();
+}
+
 try {
   await simulador();
   await marcador();
   await scroll();
   await h1();
+  await cabecalho();
+  await alvos();
+  await h1Linhas();
+  await depois();
 } finally {
   await navegador.close();
   servidor.close();

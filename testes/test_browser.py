@@ -63,6 +63,31 @@ def test_h1_nao_entra_no_recibo(resultado):
     assert resultado["falhas"]["h1"] == []
 
 
+def test_cabecalho_a_1440_tema_na_linha_da_marca(resultado):
+    assert resultado["falhas"]["cabecalho"] == []
+
+
+def test_alvos_de_toque_a_390_com_44_px(resultado):
+    assert resultado["falhas"]["alvos"] == []
+
+
+def test_h1_da_home_cabe_em_2_linhas_sem_orfa(resultado):
+    assert resultado["falhas"]["h1_linhas"] == []
+
+
+def test_pilulas_coladas_ao_texto_de_apoio_a_1440(resultado):
+    assert resultado["falhas"]["depois"] == []
+
+
+def test_comentario_do_clamp_do_h1_diz_a_verdade():
+    # index.astro:197 dizia «não à janela»: o clamp lê a janela em vw, e o comentário tem de o dizer.
+    bloco = (SITE / "src" / "pages" / "index.astro").read_text(encoding="utf-8")
+    comentario = [l for l in bloco.splitlines() if "O clamp" in l]
+    assert comentario, "o comentário do clamp do h1 sumiu"
+    assert "não à janela" not in comentario[0], comentario[0]
+    assert "vw" in comentario[0] or "janela" in comentario[0], comentario[0]
+
+
 def test_o_suite_viu_as_paginas_e_as_marcas(resultado):
     contagem = resultado["contagem"]
     assert contagem["paginas"] >= 16
