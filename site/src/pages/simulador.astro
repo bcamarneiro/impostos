@@ -73,6 +73,10 @@ const despesaFontes = ler("sim-despesa-ine");
 const irsFonte = numero(ler("sim-irs-2026").numeros, "sim-irs-escalao-1-taxa");
 const minimoExistencia = numero(ler("sim-irs-2026").numeros, "sim-irs-minimo-12880");
 const minimoMensal = Math.round((minimoExistencia.valor / 14) * 100) / 100;
+// O mesmo vestido da instrução «Abaixo de …»: cêntimos sempre (920 → 920,00),
+// para o leitor reconhecer o número à primeira (REPARO 2 da conferência).
+const minimoMensalTexto =
+  minimoMensal % 1 === 0 ? `${mostraValor(minimoMensal)},00` : mostraValor(minimoMensal);
 
 // A conta do ISP do carro de exemplo, para o pressuposto: litros = despesa do
 // INE ÷ preço DGEG (a mesma divisão do simula.ts; o imposto exato vem da lib).
@@ -183,12 +187,12 @@ const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { 
           <p>Solteiro, sem dependentes, trabalho por conta de outrem, no continente, 14 meses de salário por ano. O IRS é o que se apura na declaração anual, não a retenção mensal.</p>
           <details class="fonte">
             <summary>ver a fonte</summary>
-            <p>{irsFonte.fonte} — as tabelas e as regras (art. 68.º, 70.º e 78.º-B do CIRS) estão na <a href={`${import.meta.env.BASE_URL}imposto/irs/`}>ficha do IRS</a>.</p>
+            <p>{irsFonte.fonte} — as tabelas e as regras (art. 68.º e 78.º-B do CIRS) estão na <a href={`${import.meta.env.BASE_URL}imposto/irs/`}>ficha do IRS</a>.</p>
             <p><a href={irsFonte.url} data-evento="fonte" data-numero={irsFonte.id}>{ligaTexto(irsFonte.fonte!)}</a></p>
           </details>
         </li>
         <li>
-          <p>O simulador não faz contas abaixo do mínimo de existência por mês, {mostraValor(minimoExistencia.valor)}&nbsp;€ por ano ÷ 14 pagamentos ({mostraValor(minimoMensal)}&nbsp;€) (art. 70.º, n.º 1 do CIRS) — é esse o valor da instrução «Abaixo de …».</p>
+          <p>O simulador não faz contas abaixo do mínimo de existência por mês, {mostraValor(minimoExistencia.valor)}&nbsp;€ por ano (art. 70.º, n.º 1 do CIRS) ÷ 14 pagamentos ({minimoMensalTexto}&nbsp;€) — é esse o valor da instrução «Abaixo de …».</p>
           <details class="fonte">
             <summary>ver a fonte</summary>
             <p><a href={minimoExistencia.url} data-evento="fonte" data-numero={minimoExistencia.id}>{ligaTexto(minimoExistencia.fonte!)}</a></p>
