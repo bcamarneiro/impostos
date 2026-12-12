@@ -143,6 +143,11 @@ const erroDe = (numero: Numero): string => {
 };
 const formularioDe = (numero: Numero): string =>
   `${FORMULARIO_ERRO}&title=${encodeURIComponent(assuntoErro(numero))}`;
+// Um só callout no fim de «As taxas»: o assunto nomeia a ficha, não a taxa.
+const assuntoDaFicha = `Erro: ${ficha.id}`;
+const erroDaFicha = `mailto:${EMAIL_CORRECOES}?subject=${encodeURIComponent(assuntoDaFicha)}&body=${encodeURIComponent(`Página: ${paginaErro}\n`)}`;
+const formularioDaFicha = `${FORMULARIO_ERRO}&title=${encodeURIComponent(assuntoDaFicha)}`;
+const numerosDaLista = ficha.numeros.filter((numero) => !(ficha.id === "irs" && (numero.id.endsWith("-taxa") || numero.id.endsWith("-limite"))));
 
 const apoio = ficha.apoio ?? [];
 const momentos = ficha.momentos ?? [];
@@ -221,9 +226,7 @@ const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patr
       <h2>As taxas</h2>
       {ficha.id === "irs" && <EscaloesIrs numeros={ficha.numeros} erroDe={erroDe} formularioDe={formularioDe} />}
       <ul>
-        {ficha.numeros
-          .filter((numero) => !(ficha.id === "irs" && (numero.id.endsWith("-taxa") || numero.id.endsWith("-limite"))))
-          .map((numero) => (
+        {numerosDaLista.map((numero) => (
           <li class="numero">
             <p class={mostraValor(numero.valor).length > 7 ? "valor longo" : "valor"}><mark>{mostraValor(numero.valor)}{" "}<span class="unidade">{ligaTexto(numero.unidade)}</span></mark></p>
             <p class="rotulo">{ligaTexto(numero.rotulo)}</p>
@@ -265,10 +268,12 @@ const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patr
                 <blockquote>{citacao}</blockquote>
               ))}
             </details>
-            <p class="erro"><a href={erroDe(numero)} data-evento="erro" data-imposto={ficha.id} data-numero={numero.id}>Está errado?</a> ou <a href={formularioDe(numero)} data-evento="erro" data-imposto={ficha.id} data-numero={numero.id}>abre um pedido no GitHub</a></p>
           </li>
         ))}
       </ul>
+      {numerosDaLista.length > 0 && (
+        <p class="erro"><a href={erroDaFicha} data-evento="erro" data-imposto={ficha.id}>Está errado?</a> ou <a href={formularioDaFicha} data-evento="erro" data-imposto={ficha.id}>abre um pedido no GitHub</a></p>
+      )}
     </section>
 
     {momentos.length > 0 && (
@@ -339,9 +344,10 @@ const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patr
      A partir de 56rem o recibo (.palco) está ao lado: o tecto desce (7rem na palavra longa) para a
      palavra não entrar no recibo a 900–1440. */
   h1.palavra-longa { font-size: clamp(3.2rem, 16vw, 8.5rem); }
+  /* A media só vale onde o h1 está dentro do recibo (.com-papel); nas outras fichas o tecto é o de cima. */
   @media (min-width: 56rem) {
-    h1 { font-size: clamp(4rem, 9vw, 8.5rem); }
-    h1.palavra-longa { font-size: clamp(3.2rem, 9vw, 7rem); }
+    .com-papel h1 { font-size: clamp(4rem, 9vw, 8.5rem); }
+    .com-papel h1.palavra-longa { font-size: clamp(3.2rem, 9vw, 7rem); }
   }
   .oficial { margin: 0.8rem 0 0; color: var(--cinza); font-size: 1.05rem; }
   .entrada { margin: 1.4rem 0 0; font-size: 1.45rem; line-height: 1.35; font-weight: 500; }
@@ -357,6 +363,7 @@ const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patr
     display: grid;
     gap: 1rem;
     grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    align-items: start;
   }
   .pergunta {
     background: var(--papel-branco);
@@ -399,7 +406,7 @@ const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patr
     padding: 0;
     display: grid;
     gap: 1rem;
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 22rem));
   }
   .numeros li + li { margin-top: 0; }
   .numero { background: var(--papel-branco); padding: 1.3rem; border-radius: 3px; container-type: inline-size; }

@@ -494,21 +494,35 @@ def test_a_pagina_contribuir_existe_no_dist():
     assert (DIST / "contribuir" / "index.html").is_file(), "falta /contribuir/index.html"
 
 
-def test_cada_numero_tem_o_erro_com_o_assunto_certo(paginas):
-    """Cada ficha com números tem um «Está errado?» por número, com o assunto
-    «Erro: <imposto> — <número>» no mailto: e data-evento="erro"."""
+def test_o_erro_da_ficha_aponta_para_a_ficha(paginas):
+    """Cada ficha tem um único callout «Está errado?» (um mailto e um GitHub,
+    data-evento="erro") a nomear a ficha, com o assunto «Erro: <imposto>»;
+    na ficha do IRS, os erros por número do EscaloesIrs mantêm o data-numero."""
     for onde, arvore in paginas.items():
         if not onde.startswith("imposto/"):
             continue
         erros = [a for a in por_tag(arvore, "a") if a.attrs.get("data-evento") == "erro"]
         imposto = onde.split("/", 1)[1]
+        mailtos = [a for a in erros if a.attrs.get("href", "").startswith("mailto:")]
+        githubs = [a for a in erros if a.attrs.get("href", "").startswith("https://github.com/")]
+        assert mailtos and githubs, f"{onde}: falta o mailto ou o GitHub do callout"
         for a in erros:
             href = a.attrs.get("href", "")
             assert a.attrs.get("data-imposto") == imposto, f"{onde}: data-imposto errado"
-            assert a.attrs.get("data-numero"), f"{onde}: «Está errado?» sem data-numero"
             if href.startswith("mailto:"):
                 assert href.startswith("mailto:bruno@camarneiro.com?subject=Erro%3A%20"), f"{onde}: {href}"
             else:
                 assert href.startswith(
                     "https://github.com/bcamarneiro/impostos/issues/new?template=erro.yml&title=Erro%3A%20"
                 ), f"{onde}: {href}"
+        sem_numero = [a for a in erros if not a.attrs.get("data-numero")]
+        com_numero = [a for a in erros if a.attrs.get("data-numero")]
+        for a in com_numero:
+            assert a.attrs.get("data-numero"), f"{onde}: data-numero vazio"
+        if imposto == "irs":
+            assert len(sem_numero) == 2, (
+                f"{onde}: esperados 2 links de erro sem data-numero, há {len(sem_numero)}"
+            )
+        else:
+            assert len(erros) == 2, f"{onde}: esperados 2 links de erro, há {len(erros)}"
+            assert not com_numero, f"{onde}: data-numero fora do IRS"
