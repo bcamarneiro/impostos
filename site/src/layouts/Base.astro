@@ -72,11 +72,27 @@ const imagemOg = `${siteRaiz}${base}imagens/og/${idOg}.png`;
       // guardada (localStorage, nunca sai do aparelho) põe data-tema no
       // <html>; sem escolha ou sem JavaScript, segue o sistema
       // (prefers-color-scheme). .tema-js liga o botão do cabeçalho.
+      // A barra do browser e o favicon seguem a mesma escolha (REPARO 2 do
+      // lote 3): barra(tema) põe a cor nas metas theme-color e troca o
+      // favicon fixo; sem escolha, ficam como o head os deixa — o sistema.
+      function barra(tema) {
+        var cor = tema === "escuro" ? "#12161d" : "#e3e7eb";
+        var metas = document.querySelectorAll('meta[name="theme-color"]');
+        for (var i = 0; i < metas.length; i++) metas[i].setAttribute("content", cor);
+        var icon = document.querySelector('link[rel="icon"]');
+        if (icon) {
+          var fim = tema === "escuro" ? "favicon-noite.svg" : "favicon-dia.svg";
+          icon.setAttribute("href", (icon.getAttribute("href") || "").replace(/favicon\.svg$/, fim));
+        }
+      }
       var d = document.documentElement;
       d.classList.add("tema-js");
       try {
         var tema = localStorage.getItem("tema");
-        if (tema === "claro" || tema === "escuro") d.setAttribute("data-tema", tema);
+        if (tema === "claro" || tema === "escuro") {
+          d.setAttribute("data-tema", tema);
+          barra(tema);
+        }
       } catch (e) {}
     </script>
   </head>
@@ -104,6 +120,8 @@ const imagemOg = `${siteRaiz}${base}imagens/og/${idOg}.png`;
             ? "claro"
             : "escuro";
           raiz.setAttribute("data-tema", seguinte);
+          // A barra e o favicon acompanham a escolha (REPARO 2 do lote 3).
+          if (typeof barra === "function") barra(seguinte);
           try { localStorage.setItem("tema", seguinte); } catch (e) {}
         });
       })();

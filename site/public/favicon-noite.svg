@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Cópia de favicon.svg sem o bloco de estilo: cores cravadas nos atributos. -->
+  <path class="talao" fill="#252d38" stroke="#dde5ee" stroke-width="1.6" stroke-linejoin="round" d="M9 4h14v22l-2.33-1.6-2.34 1.6-2.33-1.6-2.33 1.6-2.34-1.6-2.33 1.6z" />
+  <path class="linha" fill="none" stroke="#a2aeb9" stroke-width="1.4" stroke-linecap="round" d="M12.5 10.5h7" />
+  <path class="linha" fill="none" stroke="#a2aeb9" stroke-width="1.4" stroke-linecap="round" d="M12.5 14h7" />
+  <path fill="none" stroke="#ffe14d" stroke-width="4.4" stroke-linecap="round" d="M10.9 19.7l10.2-1.2" />
+</svg>
