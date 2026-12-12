@@ -90,6 +90,8 @@ const actual = (entrada: (typeof entradas)[number]) =>
    scripts esconde-se e o site segue o sistema */
 .tema-botao {
   display: none;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0.4rem 0.5rem 0.25rem;
   border: 1.5px solid var(--caneta);
   border-radius: 999px;
@@ -105,7 +107,8 @@ const actual = (entrada: (typeof entradas)[number]) =>
 .tema-circulo { fill: none; stroke: currentColor; stroke-width: 1.6; }
 .tema-metade { fill: currentColor; }
 @media (min-width: 80rem) {
-  .tema-botao { order: 3; } /* no ecrã largo fica à direita do menu */
+  .tema-botao { order: 1; } /* no ecrã largo sobe para a linha do logótipo */
+  .cab-menu { order: 2; flex-basis: 100%; } /* o menu largo vai por baixo */
 }
 .cab-menu { font-size: 1rem; }
 /* quando a marca, o tema e o «Menu» não cabem, o «Menu» salta para a 2.ª linha e fica à direita */
@@ -113,6 +116,11 @@ const actual = (entrada: (typeof entradas)[number]) =>
 .cab-menu summary {
   cursor: pointer;
   list-style: none;
+  display: inline-flex;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  box-sizing: border-box;
   padding: 0.45rem 0.9rem;
   border: 1.5px solid var(--caneta);
   border-radius: 999px;
