@@ -106,6 +106,10 @@ def test_ficha_ss_sem_espaco_morto(resultado):
     assert resultado["falhas"]["ficha"] == []
 
 
+def test_valores_da_despesa_cabem_nos_quadrados_a_320_e_390(resultado):
+    assert resultado["falhas"]["despesa_valores"] == []
+
+
 # ---------- contraste do --cinza (R8): trava, sem browser ----------
 # Lê os hex de Base.astro nos dois temas (claro: :root; escuro: o bloco
 # prefers-color-scheme/data-tema) e calcula o contraste WCAG do --cinza sobre o --balcao

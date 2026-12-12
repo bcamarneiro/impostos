@@ -55,7 +55,7 @@ const servidor = createServer((req, res) => {
 await new Promise((ok) => servidor.listen(0, "127.0.0.1", ok));
 const base = `http://127.0.0.1:${servidor.address().port}`;
 
-const falhas = { simulador: [], marcador: [], scroll: [], h1: [], cabecalho: [], alvos: [], h1_linhas: [], depois: [], quadrados: [], talao: [], ficha: [] };
+const falhas = { simulador: [], marcador: [], scroll: [], h1: [], cabecalho: [], alvos: [], h1_linhas: [], depois: [], quadrados: [], talao: [], ficha: [], despesa_valores: [] };
 const contagem = { paginas: 0, marcas_com_degrade: 0, marcas_em_soma_e_impostos: 0 };
 const norma = (t) => t.replace(/\u00a0/g, " ").trim();
 // O Chromium do Hermes (o que o Playwright 1.58 não acha sozinho nesta máquina: pede o
@@ -398,6 +398,43 @@ async function ficha() {
   await ctx.close();
 }
 
+// ---------- valores da despesa nos quadrados (ERRO 1 do lote 4) ----------
+// A 320 e a 390 os valores dos quadrados grandes (.dentro) não podem sair da borda direita
+// do quadrado (+1 px), e os 11 valores têm de aparecer no texto da página (dentro do quadrado
+// ou na legenda), com NBSP entre grupos, como o mostraValor escreve.
+async function despesa_valores() {
+  const esperados = [
+    "22\u00a0288\u00a0200\u00a0000", "12\u00a0416\u00a0100\u00a0000", "8\u00a0954\u00a0500\u00a0000",
+    "7\u00a0447\u00a0600\u00a0000", "5\u00a0846\u00a0300\u00a0000", "3\u00a0216\u00a0300\u00a0000",
+    "1\u00a0422\u00a0300\u00a0000", "966\u00a0900\u00a0000", "874\u00a0900\u00a0000",
+    "542\u00a0200\u00a0000", "63\u00a0300\u00a0000",
+  ];
+  for (const largura of [320, 390, 1024, 1440]) {
+    const ctx = await navegador.newContext({ viewport: { width: largura, height: 800 }, colorScheme: "light" });
+    const pag = await ctx.newPage();
+    await abre(pag, "/despesa/");
+    const r = await pag.evaluate(() => {
+      const estouros = [];
+      for (const area of document.querySelectorAll(".dentro")) {
+        const quadrado = area.querySelector(".quadrado");
+        const valor = area.querySelector(".valor");
+        if (!quadrado || !valor || valor.getClientRects().length === 0) continue;
+        const sai = valor.getBoundingClientRect().right - quadrado.getBoundingClientRect().right;
+        if (sai > 1) estouros.push({ id: area.id, px: Math.round(sai) });
+      }
+      return { estouros, texto: document.body.textContent };
+    });
+    for (const { id, px } of r.estouros) {
+      falhas.despesa_valores.push(`/despesa/ a ${largura}: o valor de ${id} sai ${px} px do quadrado`);
+    }
+    const em_falta = esperados.filter((v) => !r.texto.includes(v));
+    if (em_falta.length) {
+      falhas.despesa_valores.push(`/despesa/ a ${largura}: não aparecem no texto: ${em_falta.join(" | ")}`);
+    }
+    await ctx.close();
+  }
+}
+
 try {
   await simulador();
   await marcador();
@@ -410,6 +447,7 @@ try {
   await quadrados();
   await talao();
   await ficha();
+  await despesa_valores();
 } finally {
   await navegador.close();
   servidor.close();
