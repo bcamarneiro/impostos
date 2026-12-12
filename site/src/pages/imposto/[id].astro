@@ -335,8 +335,14 @@ const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patr
     letter-spacing: -0.045em;
     font-variation-settings: "wdth" 85;
   }
-  /* «Segurança» (9 letras) não cabe a 360 em 4rem e alarga a coluna: encolhe só quando há palavra longa. */
+  /* A 320–390 «Segurança» (9 letras) não cabe em 4rem e alarga a coluna: o clamp pequeno encolhe-a.
+     A partir de 56rem o recibo (.palco) está ao lado: o tecto desce (7rem na palavra longa) para a
+     palavra não entrar no recibo a 900–1440. */
   h1.palavra-longa { font-size: clamp(3.2rem, 16vw, 8.5rem); }
+  @media (min-width: 56rem) {
+    h1 { font-size: clamp(4rem, 9vw, 8.5rem); }
+    h1.palavra-longa { font-size: clamp(3.2rem, 9vw, 7rem); }
+  }
   .oficial { margin: 0.8rem 0 0; color: var(--cinza); font-size: 1.05rem; }
   .entrada { margin: 1.4rem 0 0; font-size: 1.45rem; line-height: 1.35; font-weight: 500; }
   h2 {
