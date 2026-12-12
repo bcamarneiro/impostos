@@ -2,8 +2,9 @@
 
 Corre o Chromium do Playwright sobre o dist construído. Constrói o dist só quando falta ou
 está mais velho que os ficheiros de site/src/ (como a fixture paginas). Confere a linha
-«RESULTADO: {json}» que o .mjs imprime: o simulador, o marcador à noite e o scroll a 320,
-900, 1024 e 1100 em todas as páginas.
+«RESULTADO: {json}» que o .mjs imprime: o simulador, o marcador à noite, o scroll a 320,
+900, 1024, 1100 e 1440 em todas as páginas, e o h1 fora do recibo (.palco e .talao-dia)
+a 900–1440 nos dois temas.
 """
 import json
 import os
@@ -56,6 +57,10 @@ def test_marcador_cobre_a_caixa_toda_a_noite(resultado):
 
 def test_nenhuma_pagina_tem_scroll_horizontal(resultado):
     assert resultado["falhas"]["scroll"] == []
+
+
+def test_h1_nao_entra_no_recibo(resultado):
+    assert resultado["falhas"]["h1"] == []
 
 
 def test_o_suite_viu_as_paginas_e_as_marcas(resultado):

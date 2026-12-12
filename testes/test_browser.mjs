@@ -5,7 +5,9 @@
 //               de 920,00 €» com 919, «Escreve o teu salário…» com o campo vazio;
 //   marcador  — em tema escuro, nenhum mark com fundo em degradé tem stops transparent (o
 //               marcador tem de cobrir a caixa toda do número);
-//   scroll    — a 320, 900, 1024 e 1100, em todas as páginas do dist, scrollWidth ≤ innerWidth.
+//   scroll    — a 320, 900, 1024, 1100 e 1440, em todas as páginas do dist, scrollWidth ≤ innerWidth;
+//   h1        — a 900–1440 (nos dois temas) o texto do h1 não entra no .palco das fichas nem no
+//               .talao-dia da home.
 // Imprime uma linha «RESULTADO: {json}» com as falhas por bloco; o test_browser.py confere.
 import { createServer } from "node:http";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
@@ -53,7 +55,7 @@ const servidor = createServer((req, res) => {
 await new Promise((ok) => servidor.listen(0, "127.0.0.1", ok));
 const base = `http://127.0.0.1:${servidor.address().port}`;
 
-const falhas = { simulador: [], marcador: [], scroll: [] };
+const falhas = { simulador: [], marcador: [], scroll: [], h1: [] };
 const contagem = { paginas: 0, marcas_com_degrade: 0, marcas_em_soma_e_impostos: 0 };
 const norma = (t) => t.replace(/\u00a0/g, " ").trim();
 // O Chromium do Hermes (o que o Playwright 1.58 não acha sozinho nesta máquina: pede o
@@ -64,6 +66,12 @@ const navegador = await chromium.launch({
 });
 const todas = paginas();
 contagem.paginas = todas.length;
+// Abre a página e espera pelas fontes: sem isto, as medidas (scroll, h1) apanham o texto antes
+// da fonte e a largura da palavra muda.
+async function abre(pag, url) {
+  await pag.goto(base + url, { waitUntil: "load" });
+  await pag.evaluate(() => document.fonts.ready);
+}
 
 // ---------- simulador ----------
 async function simulador() {
@@ -71,7 +79,7 @@ async function simulador() {
   const pag = await ctx.newPage();
   const erros = [];
   pag.on("pageerror", (e) => erros.push(e.message));
-  await pag.goto(base + "/simulador/", { waitUntil: "load" });
+  await abre(pag, "/simulador/");
   const ok = (cond, msg) => { if (!cond) falhas.simulador.push(msg); };
   const escreve = async (v) => { await pag.fill("#salario", v); await pag.waitForTimeout(700); };
   const frase = async () => norma(await pag.locator(".frase").textContent());
@@ -104,7 +112,7 @@ async function marcador() {
   const ctx = await navegador.newContext({ colorScheme: "dark" });
   const pag = await ctx.newPage();
   for (const url of todas) {
-    await pag.goto(base + url, { waitUntil: "load" });
+    await abre(pag, url);
     // Só os marks grandes (corpo de número, ≥ 30 px): as marcas de texto dos componentes
     // (12–88 %) são de propósito e ficam de fora.
     const marcas = await pag.$$eval("mark", (els) =>
@@ -130,11 +138,11 @@ async function marcador() {
 
 // ---------- scroll ----------
 async function scroll() {
-  for (const largura of [320, 900, 1024, 1100]) {
+  for (const largura of [320, 900, 1024, 1100, 1440]) {
     const ctx = await navegador.newContext({ viewport: { width: largura, height: 800 } });
     const pag = await ctx.newPage();
     for (const url of todas) {
-      await pag.goto(base + url, { waitUntil: "load" });
+      await abre(pag, url);
       const r = await pag.evaluate(() => ({
         sw: document.documentElement.scrollWidth, iw: window.innerWidth,
       }));
@@ -144,10 +152,56 @@ async function scroll() {
   }
 }
 
+// ---------- h1 no recibo ----------
+// O h1 não pode entrar no .palco (fichas) nem no .talao-dia (home): a palavra longa fica
+// dentro da coluna do papel. Mede só a caixa do texto (Range sobre o h1) contra a do recibo.
+async function h1() {
+  const alvos = [
+    ...["/imposto/seguranca-social-patrao/", "/imposto/seguranca-social-trabalhador/", "/imposto/iuc/"]
+      .map((url) => ({ url, seletor: ".palco" })),
+    { url: "/", seletor: ".talao-dia" },
+  ];
+  for (const tema of ["light", "dark"]) {
+    for (const largura of [900, 1024, 1100, 1440]) {
+      const ctx = await navegador.newContext({
+        viewport: { width: largura, height: 800 }, colorScheme: tema,
+      });
+      const pag = await ctx.newPage();
+      for (const { url, seletor } of alvos) {
+        await abre(pag, url);
+        const r = await pag.evaluate((sel) => {
+          const h1 = document.querySelector("h1");
+          const caixa = document.querySelector(sel);
+          if (!h1 || !caixa) return null;
+          const texto = document.createRange();
+          texto.selectNodeContents(h1);
+          const c = caixa.getBoundingClientRect();
+          // Sobreposição a dois eixos: cada rect do texto (linha a linha) contra a caixa do recibo.
+          let ox = 0, oy = 0;
+          for (const t of texto.getClientRects()) {
+            const dx = Math.min(t.right, c.right) - Math.max(t.left, c.left);
+            const dy = Math.min(t.bottom, c.bottom) - Math.max(t.top, c.top);
+            if (dx > 0 && dy > 0) { ox = Math.max(ox, dx); oy = Math.max(oy, dy); }
+          }
+          return { ox: Math.round(ox), oy: Math.round(oy) };
+        }, seletor);
+        if (r === null) {
+          falhas.h1.push(`${url} a ${largura} (${tema}): sem h1 ou sem ${seletor}`);
+        } else if (r.ox > 0 && r.oy > 0) {
+          falhas.h1.push(`${url} a ${largura} (${tema}): o h1 entra no ${seletor} ` +
+            `em ${r.ox} px × ${r.oy} px`);
+        }
+      }
+      await ctx.close();
+    }
+  }
+}
+
 try {
   await simulador();
   await marcador();
   await scroll();
+  await h1();
 } finally {
   await navegador.close();
   servidor.close();
