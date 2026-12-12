@@ -229,6 +229,14 @@ def test_menu_dobra_a_360_e_estende_a_1280(paginas):
     assert ".cab-menu { margin-left: auto; }" in css, "falta o «Menu» à direita em todas as larguras"
     assert "min-width: 80rem" in css, "falta a extensão a 1280 px (80 rem)"
     assert ".cab-menu { margin-left: 0; }" in css, "falta o reset do menu a ≥80rem"
+    # o reset tem de viver dentro de uma media de 80rem (REPARO 4 da
+    # conferência das correcções 3): fora dela o margin-left: auto nunca
+    # ganhava e o «Menu» ficava à direita também a ≥1280.
+    corpos = corpos_das_medias(css, "(min-width: 80rem)")
+    assert corpos, "falta o bloco @media (min-width: 80rem) no CSS da página"
+    reset = ".cab-menu { margin-left: 0; }"
+    assert css.count(reset) == 1, "o reset do menu aparece mais do que uma vez"
+    assert "".join(corpos).count(reset) == 1, "o reset do menu está fora da media de 80rem"
 
 
 def test_rodape(paginas):
@@ -269,6 +277,29 @@ def bloco_do_seletor(css, seletor):
     """O corpo de uma regra «seletor { … }» (sem chaves dentro)."""
     achado = re.findall(re.escape(seletor) + r"\s*\{(.*?)\}", css, re.S)
     return achado[0] if achado else None
+
+
+def corpos_das_medias(css, condicao):
+    """Os corpos de todos os blocos @media (<condição>) { … }, chavras contadas."""
+    corpos = []
+    inicio = 0
+    while True:
+        i = css.find("@media", inicio)
+        if i < 0:
+            return corpos
+        j = css.find("{", i)
+        if j < 0 or condicao not in css[i:j]:
+            inicio = i + len("@media")
+            continue
+        nivel, fim = 1, j + 1
+        while nivel:
+            if css[fim] == "{":
+                nivel += 1
+            elif css[fim] == "}":
+                nivel -= 1
+            fim += 1
+        corpos.append(css[j + 1 : fim - 1])
+        inicio = fim
 
 
 def test_o_tema_tem_as_duas_vias_e_os_tokens_da_noite():
