@@ -46,6 +46,9 @@ pequenos.forEach((quadrado, i) => {
 // O maior leva o valor a marcador.
 const ordem = [...quadrados.keys()].sort((a, b) => quadrados[b].valor - quadrados[a].valor);
 for (const i of ordem.slice(0, 1)) quadrados[i].marcado = true;
+// A ≤480 px os grandes que não são o marcado ficam só com o nome dentro do quadrado;
+// o valor vai para a legenda por baixo, no fim (sem número, só para ecrãs estreitos).
+const vaiLegenda = quadrados.filter((quadrado) => quadrado.dentro && !quadrado.marcado);
 
 const ajustes = quadrados.find((quadrado) => quadrado.id === "despesa-ajustes");
 if (!ajustes) throw new Error("Falta o despesa-ajustes em conteudo/despesa.json.");
@@ -65,7 +68,7 @@ const parteDeAjustes = ((100 * ajustes.valor) / total.valor).toFixed(1).replace(
           {quadrado.dentro ? (
             <p class="rotulo">
               <span class="nome">{ligaTexto(quadrado.nome)}</span>
-              <span class="valor">
+              <span class={quadrado.marcado ? "valor" : "valor vai-legenda"}>
                 {quadrado.marcado ? (
                   <mark>{mostraValor(quadrado.valor)}</mark>
                 ) : (
@@ -83,6 +86,14 @@ const parteDeAjustes = ((100 * ajustes.valor) / total.valor).toFixed(1).replace(
     <ol class="legenda">
       {pequenos.map((quadrado) => (
         <li value={quadrado.ref}>
+          <span class="nome">{ligaTexto(quadrado.nome)}</span>
+          <span class="valor">
+            {mostraValor(quadrado.valor)}{"\u00a0"}<span class="unidade">{ligaTexto(quadrado.unidade)}</span>
+          </span>
+        </li>
+      ))}
+      {vaiLegenda.map((quadrado) => (
+        <li class="so-estreito">
           <span class="nome">{ligaTexto(quadrado.nome)}</span>
           <span class="valor">
             {mostraValor(quadrado.valor)}{"\u00a0"}<span class="unidade">{ligaTexto(quadrado.unidade)}</span>
@@ -201,6 +212,10 @@ const parteDeAjustes = ((100 * ajustes.valor) / total.valor).toFixed(1).replace(
   .legenda .nome::after {
     content: " — ";
   }
+  /* a ≤480 px, o valor dos grandes (sem ser o marcado) vai para a legenda, sem número */
+  .so-estreito {
+    display: none;
+  }
   mark {
     background: linear-gradient(transparent 12%, var(--marcador) 12%, var(--marcador) 88%, transparent 88%);
     padding: 0 0.2em;
@@ -216,6 +231,13 @@ const parteDeAjustes = ((100 * ajustes.valor) / total.valor).toFixed(1).replace(
   @media (max-width: 480px) {
     .rotulo {
       font-size: 0.75rem;
+    }
+    .vai-legenda {
+      display: none;
+    }
+    .so-estreito {
+      display: list-item;
+      list-style: none;
     }
   }
 </style>
