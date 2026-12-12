@@ -271,9 +271,7 @@ const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patr
           </li>
         ))}
       </ul>
-      {numerosDaLista.length > 0 && (
-        <p class="erro"><a href={erroDaFicha} data-evento="erro" data-imposto={ficha.id}>Está errado?</a> ou <a href={formularioDaFicha} data-evento="erro" data-imposto={ficha.id}>abre um pedido no GitHub</a></p>
-      )}
+      <p class="erro"><a href={erroDaFicha} data-evento="erro" data-imposto={ficha.id}>Está errado?</a> ou <a href={formularioDaFicha} data-evento="erro" data-imposto={ficha.id}>abre um pedido no GitHub</a></p>
     </section>
 
     {momentos.length > 0 && (
