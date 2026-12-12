@@ -92,3 +92,70 @@ def test_o_suite_viu_as_paginas_e_as_marcas(resultado):
     contagem = resultado["contagem"]
     assert contagem["paginas"] >= 16
     assert contagem["marcas_em_soma_e_impostos"] > 0
+
+
+def test_quadrados_da_despesa_nao_sao_brancos(resultado):
+    assert resultado["falhas"]["quadrados"] == []
+
+
+def test_cabecalho_do_talao_alinha_com_os_valores(resultado):
+    assert resultado["falhas"]["talao"] == []
+
+
+def test_ficha_ss_sem_espaco_morto(resultado):
+    assert resultado["falhas"]["ficha"] == []
+
+
+# ---------- contraste do --cinza (R8): trava, sem browser ----------
+# Lê os hex de Base.astro nos dois temas (claro: :root; escuro: o bloco
+# prefers-color-scheme/data-tema) e calcula o contraste WCAG do --cinza sobre o --balcao
+# (o --papel aponta para o --balcao). Trava AA a 16 px: ≥ 4,5:1.
+import re
+
+BASE = SITE / "src" / "layouts" / "Base.astro"
+MINIMO_AA = 4.5
+
+
+def _hex_para_rgb(h):
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+
+
+def _luminancia(hex_):
+    def canal(c):
+        return c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4
+    r, g, b = (canal(c) for c in _hex_para_rgb(hex_))
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def _contraste(a, b):
+    la, lb = sorted((_luminancia(a), _luminancia(b)), reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+
+def _tokens(bloco, nome):
+    m = re.search(r"--%s:\s*(#[0-9a-fA-F]{6})" % re.escape(nome), bloco)
+    assert m, "--%s não encontrado em Base.astro" % nome
+    return m.group(1)
+
+
+def _blocos_de_tema():
+    texto = BASE.read_text(encoding="utf-8")
+    # Claro: o :root (o primeiro, antes de qualquer [data-tema]). Escuro: o :root[data-tema="escuro"]
+    # que o botão do cabeçalho força. O tema escuro do sistema (@media) tem os mesmos valores.
+    claro = texto[texto.index(":root {"):texto.index(':root[data-tema="escuro"]')]
+    escuro = texto[texto.index(':root[data-tema="escuro"]'):]
+    escuro = escuro[:escuro.index("}")]
+    return {"claro": claro, "escuro": escuro}
+
+
+def test_contraste_do_cinza_e_aa_nos_dois_temas():
+    blocos = _blocos_de_tema()
+    resultados = {}
+    for tema, bloco in blocos.items():
+        cinza = _tokens(bloco, "cinza")
+        balcao = _tokens(bloco, "balcao")
+        resultados[tema] = round(_contraste(cinza, balcao), 3)
+    falhas = [f"{t} {c}" for t, c in resultados.items() if c < MINIMO_AA]
+    assert not falhas, "contraste do --cinza abaixo de 4,5:1: %s" % falhas
+    assert resultados["claro"] >= MINIMO_AA and resultados["escuro"] >= MINIMO_AA

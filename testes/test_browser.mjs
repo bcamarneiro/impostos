@@ -55,7 +55,7 @@ const servidor = createServer((req, res) => {
 await new Promise((ok) => servidor.listen(0, "127.0.0.1", ok));
 const base = `http://127.0.0.1:${servidor.address().port}`;
 
-const falhas = { simulador: [], marcador: [], scroll: [], h1: [], cabecalho: [], alvos: [], h1_linhas: [], depois: [] };
+const falhas = { simulador: [], marcador: [], scroll: [], h1: [], cabecalho: [], alvos: [], h1_linhas: [], depois: [], quadrados: [], talao: [], ficha: [] };
 const contagem = { paginas: 0, marcas_com_degrade: 0, marcas_em_soma_e_impostos: 0 };
 const norma = (t) => t.replace(/\u00a0/g, " ").trim();
 // O Chromium do Hermes (o que o Playwright 1.58 não acha sozinho nesta máquina: pede o
@@ -306,6 +306,98 @@ async function depois() {
   await ctx.close();
 }
 
+// ---------- quadrados da despesa (N1) ----------
+// Os quadrados são papel sobre a tinta: nem branco puro. Com a noite, o painel não muda,
+// por isso o mesmo valor nos dois temas. A legenda (.ref) tem de ser legível sobre o painel.
+async function quadrados() {
+  for (const tema of ["light", "dark"]) {
+    const ctx = await navegador.newContext({ viewport: { width: 1440, height: 800 }, colorScheme: tema });
+    const pag = await ctx.newPage();
+    await abre(pag, "/despesa/");
+    const r = await pag.evaluate(() => ({
+      quadrados: [...document.querySelectorAll(".quadrado")].map((e) => getComputedStyle(e).backgroundColor),
+      palco: getComputedStyle(document.querySelector(".palco")).backgroundColor,
+      refs: [...document.querySelectorAll(".ref")].map((e) => getComputedStyle(e).color),
+    }));
+    if (r.quadrados.length === 0) falhas.quadrados.push(`/despesa/ (${tema}): sem .quadrado`);
+    for (const cor of r.quadrados) {
+      if (cor !== "rgb(227, 231, 235)") {
+        falhas.quadrados.push(`/despesa/ (${tema}): quadrado com fundo ${cor}, o certo é rgb(227, 231, 235)`);
+        break;
+      }
+    }
+    for (const cor of r.refs) {
+      if (cor === r.palco) falhas.quadrados.push(`/despesa/ (${tema}): legenda .ref com a cor do palco (${cor})`);
+    }
+    await ctx.close();
+  }
+}
+
+// ---------- talão do simulador (R7) ----------
+// Uma linha de cabeçalho dentro do .papel, antes da lista, com «gastas» e «IVA» alinhados
+// (bordos direitos, ±8 px) às colunas dos valores do primeiro li.
+async function talao() {
+  const ctx = await navegador.newContext({ viewport: { width: 390, height: 800 } });
+  const pag = await ctx.newPage();
+  await abre(pag, "/simulador/");
+  const r = await pag.evaluate(() => {
+    const papel = document.querySelector(".talao .papel");
+    const cab = papel && papel.querySelector(".cabecalho");
+    const ol = papel && papel.querySelector("ol");
+    const primeiro = ol && ol.querySelector("li");
+    if (!cab || !ol || !primeiro) return null;
+    const celulas = [...cab.children];
+    const direita = (el) => (el ? el.getBoundingClientRect().right : null);
+    return {
+      antesDaLista: !!(cab.compareDocumentPosition(ol) & Node.DOCUMENT_POSITION_FOLLOWING),
+      texto: celulas.length >= 2 ? [celulas[0].textContent.trim(), celulas[celulas.length - 1].textContent.trim()] : [],
+      gasto: celulas.length >= 2 ? direita(celulas[0]) : null,
+      iva: celulas.length >= 2 ? direita(celulas[celulas.length - 1]) : null,
+      euros: direita(primeiro.querySelector(".euros")),
+      ivaValor: direita(primeiro.querySelector(".iva")),
+    };
+  });
+  if (r === null) {
+    falhas.talao.push("/simulador/: falta a linha de cabeçalho .cabecalho no .talao .papel");
+  } else {
+    if (!r.antesDaLista) falhas.talao.push("o cabeçalho do talão não está antes da lista <ol>");
+    if (r.texto[0] !== "gastas" || r.texto[1] !== "IVA") {
+      falhas.talao.push(`o cabeçalho diz ${JSON.stringify(r.texto)}, o certo é ["gastas", "IVA"]`);
+    }
+    if (Math.abs(r.gasto - r.euros) > 8) falhas.talao.push(`«gastas» a ${r.gasto} px, os euros a ${r.euros} px`);
+    if (Math.abs(r.iva - r.ivaValor) > 8) falhas.talao.push(`«IVA» a ${r.iva} px, o IVA da linha a ${r.ivaValor} px`);
+  }
+  await ctx.close();
+}
+
+// ---------- ficha da Segurança Social (N2) ----------
+// A uma largura em que os cartões ficam sozinhos na linha: cada número com no máximo 360 px
+// (não estica à largura toda), e cada pergunta sem espaço morto por baixo do último elemento.
+async function ficha() {
+  const ctx = await navegador.newContext({ viewport: { width: 1024, height: 800 }, colorScheme: "dark" });
+  const pag = await ctx.newPage();
+  await abre(pag, "/imposto/seguranca-social-trabalhador/");
+  const r = await pag.evaluate(() => ({
+    numeros: [...document.querySelectorAll("li.numero")].map((l) => l.getBoundingClientRect().width),
+    perguntas: [...document.querySelectorAll(".perguntas .pergunta")].map((p) => {
+      const ultimo = p.lastElementChild;
+      return ultimo ? p.getBoundingClientRect().bottom - ultimo.getBoundingClientRect().bottom : null;
+    }),
+  }));
+  if (r.numeros.length === 0) falhas.ficha.push("sem li.numero na ficha");
+  for (const w of r.numeros) {
+    if (w > 360) {
+      falhas.ficha.push(`li.numero com ${Math.round(w)} px de largura (máximo 360)`);
+      break;
+    }
+  }
+  if (r.perguntas.length === 0) falhas.ficha.push("sem .pergunta na ficha");
+  r.perguntas.forEach((folga, i) => {
+    if (folga === null || folga > 26) falhas.ficha.push(`pergunta ${i + 1}: ${folga} px de espaço por baixo do último elemento (máximo 26)`);
+  });
+  await ctx.close();
+}
+
 try {
   await simulador();
   await marcador();
@@ -315,6 +407,9 @@ try {
   await alvos();
   await h1Linhas();
   await depois();
+  await quadrados();
+  await talao();
+  await ficha();
 } finally {
   await navegador.close();
   servidor.close();
