@@ -136,6 +136,8 @@ const depoisDoSalario = [
     <p class="leitura">Do salário mínimo ao dobro do regular, a fatia passa de {euros(colunas[0].por100)} para {euros(colunas[2].por100)} em cada 100{"\u00a0"}€.</p>
     <p class="salario-proprio">E o teu salário? <a href={`${import.meta.env.BASE_URL}simulador/`}>Mete o teu número no simulador →</a></p>
 
+    <section class="fontes">
+      <h2>Contas e fontes</h2>
     <details class="tudo">
       <summary>O que entra e o que fica de fora</summary>
       {soma.texto.slice(1).map((frase) => (
@@ -184,6 +186,7 @@ const depoisDoSalario = [
         ))}
       </dl>
     </details>
+    </section>
   </article>
 </Base>
 
@@ -253,4 +256,6 @@ const depoisDoSalario = [
   .parcelas { margin: 0.2rem 0 0; padding-left: 1rem; }
   .glossario dt { font-weight: 700; }
   .glossario dd { margin: 0 0 0.6rem; }
+  .fontes { margin-top: 2.5rem; }
+  .fontes h2 { margin: 0 0 var(--esp2); font-size: var(--t4); font-weight: 700; line-height: 1.15; }
 </style>
