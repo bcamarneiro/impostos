@@ -180,7 +180,7 @@ const momentos: MomentoPronto[] = dia.momentos.map((momento) => {
 /* 01/12: o dia como um talão. Inline porque as capturas abrem por file://. */
 .inicio-dia { display: grid; gap: 2.5rem; }
 @media (min-width: 56rem) {
-  .inicio-dia { grid-template-columns: 1fr 30rem; align-items: start; gap: 4rem; }
+  .inicio-dia { grid-template-columns: minmax(0, 1fr) 30rem; align-items: start; gap: 4rem; }
   .inicio-dia .abre { position: sticky; top: 3rem; }
   .inicio-dia .talao-dia { grid-column: 2; grid-row: 1 / span 2; }
   .inicio-dia .depois { grid-column: 1; grid-row: 2; margin-top: 0; }

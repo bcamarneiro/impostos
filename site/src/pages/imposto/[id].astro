@@ -321,7 +321,7 @@ const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patr
   .cabeca { max-width: 38rem; }
   .topo { display: grid; gap: 2.5rem; }
   @media (min-width: 56rem) {
-    .com-papel { grid-template-columns: 1fr 25rem; align-items: start; }
+    .com-papel { grid-template-columns: minmax(0, 1fr) 25rem; align-items: start; }
     /* a cabeça e as perguntas na coluna da esquerda; o recibo ao lado das duas */
     .com-papel .cabeca { grid-column: 1; grid-row: 1; }
     .com-papel .perguntas { grid-column: 1; grid-row: 2; }
