@@ -24,6 +24,13 @@ const liquido = degrau("medio-cai-na-conta");
 const parte = degrau("medio-parte-patrao");
 const custo = degrau("medio-custo-empresa");
 
+// Na ficha do IRS o 24,1 % vem da tabela de retenção do mês, e os escalões
+// da ficha são para a conta final do ano; nas da Segurança Social a legenda é a mesma.
+const legenda =
+  destaque === "irs"
+    ? "O recibo é o salário regular de 2026. O desconto do IRS de cada mês segue a tabela de retenção de 2026 (Despacho 233-A/2026) — diferente dos escalões da ficha, que são para a conta final do ano."
+    : "O recibo é o salário regular de 2026; as taxas são as da ficha, mais abaixo, e a lei fica um toque abaixo de cada número.";
+
 const euros = (valor: number) => `${mostraValor(valor)}\u00a0€`;
 
 interface Linha {
@@ -93,10 +100,7 @@ const patrao: Linha[] = [
       ))}
     </ul>
   </div>
-  <figcaption>
-    O recibo é o salário regular de 2026; as taxas são as da ficha, mais abaixo, e a lei
-    fica um toque abaixo de cada número.
-  </figcaption>
+  <figcaption>{legenda}</figcaption>
 </figure>
 
 <style>
