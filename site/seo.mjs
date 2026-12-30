@@ -57,9 +57,14 @@ if (!urlSite) {
     const rota = "/" + relative(dist, ficheiro).replace(/index\.html$/, "");
     const tipo = rota === "/" ? "WebSite" : rota.startsWith("/imposto/") ? "BreadcrumbList" : null;
     const achados = [...readFileSync(ficheiro, "utf-8").matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
-      .map((m) => JSON.parse(m[1])["@type"]);
-    if (achados.join() !== (tipo ?? "")) {
-      console.error(`${rota}: JSON-LD «${achados.join()}», esperava «${tipo ?? "nenhum"}»`);
+      .map((m) => JSON.parse(m[1]));
+    if (rota === "/" && !achados[0]?.author?.sameAs?.length) {
+      console.error("/: o JSON-LD não diz quem é o autor (author.sameAs)");
+      process.exit(1);
+    }
+    const tipos = achados.map((a) => a["@type"]).join();
+    if (tipos !== (tipo ?? "")) {
+      console.error(`${rota}: JSON-LD «${tipos}», esperava «${tipo ?? "nenhum"}»`);
       process.exit(1);
     }
   }

@@ -50,11 +50,17 @@ const imagemOg = `${siteRaiz}${base}imagens/og/${idOg}.png`;
 
 // Dados estruturados, só com endereço: no início, o nome do site (é daqui
 // que o Google o tira); nas fichas, as migalhas. O seo.mjs confere-os.
+const AUTOR = {
+  "@type": "Person",
+  name: "Bruno Camarneiro",
+  url: "https://camarneiro.com",
+  sameAs: ["https://camarneiro.com", "https://github.com/bcamarneiro"],
+};
 const inicio = `${siteRaiz}${base}`;
 const dados = !canonical
   ? null
   : idOg === "inicio"
-    ? { "@type": "WebSite", name: NOME, alternateName: new URL(inicio).hostname, url: inicio, inLanguage: "pt-PT" }
+    ? { "@type": "WebSite", name: NOME, alternateName: new URL(inicio).hostname, url: inicio, inLanguage: "pt-PT", author: AUTOR }
     : migalha
       ? {
           "@type": "BreadcrumbList",

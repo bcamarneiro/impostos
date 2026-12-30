@@ -246,7 +246,7 @@ def test_rodape(paginas):
         texto = textinho(pes[0])
         assert "Os teus impostos" in texto, f"{onde}: o rodapé não mostra o NOME"
         hrefs = {a.attrs.get("href") for a in por_tag(pes[0], "a")}
-        assert {"/metodo/", "/quem-faz/"} <= hrefs, f"{onde}: faltam links no rodapé"
+        assert {"/metodo/", "/quem-faz/", "/privacidade/"} <= hrefs, f"{onde}: faltam links no rodapé"
         assert "não sai" in texto, f"{onde}: falta a nota de privacidade no rodapé"
 
 

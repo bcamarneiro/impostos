@@ -41,9 +41,12 @@ def script_do_dist():
     assert proc.returncode == 0, "npm run build saiu %d:\n%s\n%s" % (
         proc.returncode, proc.stdout[-2000:], proc.stderr[-2000:])
     html = PAGINA.read_text(encoding="utf-8")
-    m = re.search(r'<script type="module">(.*?)</script>', html, re.S)
+    # Embutido na página ou, se passa dos 4 kB, num ficheiro à parte: depende da build.
+    m = re.search(r'<script type="module"(?: src="([^"]+)")?>(.*?)</script>', html, re.S)
     assert m, "o dist/simulador/index.html não tem <script type=\"module\">"
-    return m.group(1)
+    if m.group(1):
+        return (PAGINA.parent.parent / m.group(1).lstrip("/")).read_text(encoding="utf-8")
+    return m.group(2)
 
 
 def _conversao(script):

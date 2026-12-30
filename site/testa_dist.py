@@ -176,6 +176,9 @@ def main():
     if not (DIST / "quem-faz" / "index.html").is_file():
         print("Falta a página /quem-faz")
         return 1
+    if not (DIST / "privacidade" / "index.html").is_file():
+        print("Falta a página /privacidade")
+        return 1
 
     # 2. Cada página mostra os números e liga às respectivas fontes.
     #    E cada valor mostra-se no formato da norma (não no de hoje).
@@ -508,6 +511,9 @@ def main():
         # No simulador as contas são do script: a zero, não podem passar ao texto.
         if caminho.parent.name == "simulador" and re.search(r"(?<![\d,])0(,00)? €", texto):
             problemas.append(f"{md}: tem resultados a zero")
+    inicio_md = DIST / "index.md"
+    if not inicio_md.is_file() or inicio_md.read_bytes() != (DIST / "index.html.md").read_bytes():
+        problemas.append(f"{inicio_md}: falta, ou difere do index.html.md")
     # As marcas do Markdown (escapes, «> », recuos) não contam na comparação.
     def corrido(texto):
         return " ".join(re.sub(r"\\(?=[\\*_`\[\]<])|^[ ]*> ?", "", texto, flags=re.M).split())
@@ -537,13 +543,20 @@ def main():
         return 1
 
     # 4. Sem chave pública, o PostHog não pode aparecer em ficheiro nenhum.
+    # A página da privacidade diz-lhe o nome, uma vez, no texto: só essa frase passa.
     if not os.environ.get("PUBLIC_POSTHOG_KEY"):
+        def sem_o_permitido(caminho):
+            conteudo = caminho.read_bytes().replace(b"window.posthog?.", b"")
+            if caminho.parent == DIST / "privacidade":
+                conteudo = conteudo.replace("fica no PostHog, na União Europeia".encode(), b"", 1)
+            return conteudo.lower()
+
         problemas = [
             f"{caminho}: referência a posthog sem PUBLIC_POSTHOG_KEY"
             for caminho in sorted(p for p in DIST.rglob("*") if p.is_file())
             # vercel.json é config do servidor (rewrites /ingest), não corre no browser.
             if caminho.name != "vercel.json"
-            and b"posthog" in caminho.read_bytes().lower().replace(b"window.posthog?.", b"")
+            and b"posthog" in sem_o_permitido(caminho)
         ]
         if problemas:
             print("\n".join(problemas))

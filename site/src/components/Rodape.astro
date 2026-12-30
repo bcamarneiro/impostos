@@ -17,11 +17,12 @@ const base = import.meta.env.BASE_URL.endsWith("/")
     <a href={`${base}metodo/`}>Como sabemos que está certo</a>
     <a href={`${base}quem-faz/`}>Quem faz este site</a>
     <a href={`${base}contribuir/`}>Contribuir</a>
+    <a href={`${base}privacidade/`} aria-current={Astro.url.pathname === `${base}privacidade/` ? "page" : undefined}>Privacidade</a>
     <a href={PARLAMENTO}>O que o Parlamento vota sobre impostos (Debaixo d'olho, do mesmo autor)</a>
   </nav>
   <p class="rod-privacidade">
-    O que escreves no simulador não sai da página: o salário e as compras
-    calculam-se aqui no browser, sem cookies e sem nada a sair do aparelho.
+    O salário que escreves no simulador não sai da página: as contas fazem-se
+    no teu navegador. O site conta visitas e cliques, sem cookies.
   </p>
 </footer>
 

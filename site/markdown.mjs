@@ -155,6 +155,8 @@ for (const ficheiro of lista(dist)) {
   const p = await page.evaluate(converte, { html: readFileSync(ficheiro, "utf-8"), urlSite, pagina });
   const origem = urlSite ? `Página: ${pagina}\n\n` : "";
   writeFileSync(`${ficheiro}.md`, `${origem}${p.md}\n`);
+  // O início também em /index.md, o endereço que alguns agentes tentam.
+  if (!caminho) writeFileSync(join(dist, "index.md"), `${origem}${p.md}\n`);
   paginas.push({ ...p, caminho });
 }
 await browser.close();
@@ -170,6 +172,10 @@ if (urlSite) {
     `# ${nome}\n\n> ${descricao}\n\n` +
       "Os números oficiais têm a fonte ao lado e os calculados mostram a conta. Cada página tem uma versão em Markdown: " +
       "junta index.html.md ao endereço dela.\n\n" +
+      "Serve para saber quanto se paga de cada imposto em Portugal, para onde vai o dinheiro e em que lei está. " +
+      "O simulador faz a conta de um salário por conta de outrem no continente, para uma pessoa solteira e sem dependentes: " +
+      "o IRS é o que se apura na declaração anual, não o que se desconta em cada mês. Não faz a conta de casais, " +
+      "recibos verdes, pensões ou empresas.\n\n" +
       `## Impostos\n\n${fichas.map(linha).join("\n")}\n\n## Outras páginas\n\n${outras.map(linha).join("\n")}\n`,
   );
   // Os testes correm na build sem endereço, onde não há llms.txt: confere-se aqui.

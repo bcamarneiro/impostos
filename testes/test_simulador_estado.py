@@ -44,7 +44,11 @@ def _css_da_pagina(html):
 
 
 def _script_da_pagina(html):
-    return " ".join(re.findall(r"<script(?![^>]*application/json)[^>]*>(.*?)</script>", html, re.S))
+    # Os embutidos e, se a build o puser à parte (passa dos 4 kB), o ficheiro _astro/*.js ligado.
+    bloco = " ".join(re.findall(r"<script(?![^>]*application/json)[^>]*>(.*?)</script>", html, re.S))
+    for src in re.findall(r'<script type="module" src="([^"]+)"', html):
+        bloco += " " + (PAGINA.parent.parent / src.lstrip("/")).read_text(encoding="utf-8")
+    return bloco
 
 
 def test_a_frase_e_uma_regiao_viva(html):
