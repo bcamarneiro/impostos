@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import regras from "../../../conteudo/regras.json";
 import AreasDespesa from "../components/AreasDespesa.astro";
 import despesaJson from "../../../conteudo/despesa.json";
 import { ligaTexto, mostraValor } from "../lib/formato";
@@ -14,7 +15,7 @@ const citacoesDe = (citacao: any) =>
 ---
 
 <Base
-  titulo={ligaTexto(`${despesa.titulo} — impostos`)}
+  titulo={`Para onde vai o dinheiro do Estado em ${regras.ano}`}
   descricao="Para onde foi o dinheiro do Estado em 2026, repartido por função, de janeiro a agosto."
 >
   <h1>{ligaTexto(despesa.titulo)}</h1>

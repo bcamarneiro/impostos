@@ -405,7 +405,7 @@ def test_o_titulo_leva_o_nome(paginas):
         texto = textinho(titulos[0])
         if onde == "":
             # no início, só o NOME e a frase — sem «página · NOME»
-            assert texto == "Os teus impostos — os impostos explicados em linguagem simples", (
+            assert texto == "Os teus impostos — quanto pagas e para onde vai o dinheiro", (
                 f"o título do início é {texto!r}"
             )
         else:

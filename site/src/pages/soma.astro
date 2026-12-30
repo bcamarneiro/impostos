@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import Base from "../layouts/Base.astro";
+import regras from "../../../conteudo/regras.json";
 import { ligaTexto, mostraValor } from "../lib/formato";
 import DepoisDoSalario from "../components/DepoisDoSalario.astro";
 
@@ -106,7 +107,7 @@ const depoisDoSalario = [
 ---
 
 <Base
-  titulo={ligaTexto(soma.titulo)}
+  titulo={`Descontos no salário em ${regras.ano}`}
   descricao="Quanto sai do salário antes de cair na conta: a Segurança Social do trabalhador, a parte do patrão e o IRS retido."
 >
   <article class="soma">
