@@ -16,8 +16,8 @@ interface Props {
 const { numeros } = Astro.props;
 const daFicha = (id: string) => numeros.find((numero) => numero.id === id)?.valor ?? 0;
 
-const gasolina = daFicha("isp-gasolina-sem-chumbo"); // 471,56 € por 1 000 litros
-const gasoleo = daFicha("isp-gasoleo-rodoviario"); // 305,68 € por 1 000 litros
+const gasolina = daFicha("isp-gasolina-sem-chumbo");
+const gasoleo = daFicha("isp-gasoleo-rodoviario");
 const DIVISOR = 1000; // a conta da ficha é por 1 000 litros
 const LITROS = 40; // um exemplo, como o PRECO do TalaoIva
 

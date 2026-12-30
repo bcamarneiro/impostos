@@ -41,7 +41,7 @@ def topo(ident):
 
 def escrito(valor):
     inteiro, _, casas = str(valor).partition(".")
-    return f"{inteiro},{casas.ljust(2, '0')}" if casas else inteiro
+    return f"{inteiro},{casas.ljust(2, '0')}" if casas.strip("0") else inteiro      # 475.0 mostra-se «475»
 
 
 @pytest.mark.parametrize("caminho", FICHAS, ids=lambda c: c.stem)

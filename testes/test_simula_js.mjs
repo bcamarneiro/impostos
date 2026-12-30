@@ -2,6 +2,7 @@
 // (`ferramentas/simula.py` do main). A grelha crava os valores do Python; os campos
 // completos saem numa linha «RESULTADO: {json}» para o pytest (test_simula_js.py)
 // os conferir contra o Python a sério. No fim: «JS = Python OK» e exit 0.
+import { readFileSync } from "node:fs";
 import { calcula } from "../site/src/lib/simula.ts";
 
 // Grelha do bilhete (salário mensal → irs | ss_trabalhador | ss_patrao | liquido | quintil | iva | poupanca).
@@ -13,8 +14,12 @@ const GRELHA = [
   [5000, "18922.49", "7700.00", "16625.00", "43377.51", 5, "3016.84", "0.1933"],
 ];
 
-// Com os interruptores (qualquer salário): isp 616.49, iuc 111.46, imi 193.84.
-const INTERRUPTORES = { isp: "616.49", iuc: "111.46", imi: "193.84" };
+// Com os interruptores (qualquer salário): iuc 111.46, imi 193.84. A taxa do ISP muda por
+// portaria: lê-se da fonte. 1 782 € ÷ 1,823 € por litro × (taxa + adicionamento de CO2) ÷ 1 000.
+const { numeros } = JSON.parse(readFileSync(new URL("../conteudo/fontes/combustiveis.json", import.meta.url), "utf-8"));
+const taxa = (id) => numeros.find((n) => n.id === id).valor;
+const isp = ((1782 / 1.823) * (taxa("isp-gasolina-sem-chumbo") + taxa("co2-gasolina")) / 1000).toFixed(2);
+const INTERRUPTORES = { isp, iuc: "111.46", imi: "193.84" };
 
 let falhou = false;
 

@@ -63,9 +63,11 @@ if (!urlSite) {
       process.exit(1);
     }
   }
+  // Content-Signal (contentsignals.org): sim a aparecer em pesquisas e a ser lido para
+  // responder a perguntas. Do treino de modelos (ai-train) não se diz nada.
   writeFileSync(
     join(dist, "robots.txt"),
-    `User-agent: *\nAllow: /\nSitemap: ${urlSite}${prefixo}/sitemap.xml\n`,
+    `User-agent: *\nContent-Signal: search=yes, ai-input=yes\nAllow: /\nSitemap: ${urlSite}${prefixo}/sitemap.xml\n`,
   );
   writeFileSync(
     join(dist, "sitemap.xml"),
