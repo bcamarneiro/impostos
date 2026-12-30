@@ -7,15 +7,23 @@ acima, o IRS incide só sobre a parte da coletável que exceder o abatimento, qu
 de bruto acima do referencial (art. 70.º, n.º 2, alínea b). Da coleta deduz-se o tecto legal das despesas
 gerais familiares (art. 78.º-B), 250 € por titular — pressuposto: a pessoa atinge o tecto.
 """
+import json
 import pathlib
 import sys
-from decimal import Decimal as D
+from decimal import ROUND_HALF_UP, Decimal as D
 
 import pytest
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "ferramentas"))
 import simula  # noqa: E402
+
+# A taxa do ISP muda por portaria, quase todas as semanas: lê-se da fonte e a conta faz-se aqui,
+# sem o simula. 1 782 € de combustível ÷ 1,823 € por litro × (taxa + adicionamento de CO2) ÷ 1 000.
+_TAXAS = {n["id"]: D(str(n["valor"])) for n in json.loads(
+    (RAIZ / "conteudo" / "fontes" / "combustiveis.json").read_text(encoding="utf-8"))["numeros"]}
+ISP_DO_CARRO = (D("1782") / D("1.823") * (_TAXAS["isp-gasolina-sem-chumbo"] + _TAXAS["co2-gasolina"])
+                / 1000).quantize(D("0.01"), ROUND_HALF_UP)
 
 
 def test_920_esta_no_minimo_de_existencia():
@@ -203,15 +211,14 @@ def test_920_sem_interruptores_quintil_2_sem_poupanca():
 
 
 def test_920_com_carro_e_casa():
-    # mesma pessoa, com os dois interruptores: ISP 1 782 ÷ 1,823 = 977,51 l; × 471,56 €/1 000 l = 460,95 €
-    # mais o adicionamento de CO2 × 159,11 €/1 000 l = 155,53 € (CIEC art. 92.º-A) → 616,49 €
+    # mesma pessoa, com os dois interruptores: o ISP é o ISP_DO_CARRO, lá em cima
     # IMI médio 193,84 €; IUC 111,46 € (ficha iuc.json, carro de exemplo)
     r = simula.calcula("920", tenho_carro=True, tenho_casa=True)
     assert r["quintil"] == 2
     assert r["poupanca"] == D("0.0000")
     assert r["gasto"] == D("11463.20")
     assert r["iva"] == D("993.17")
-    assert r["isp"] == D("616.49")
+    assert r["isp"] == ISP_DO_CARRO
     assert r["imi"] == D("193.84")
     assert r["iuc"] == D("111.46")
 
@@ -235,7 +242,7 @@ def test_1000_com_carro_e_casa():
     assert r["poupanca"] == D("0.0000")
     assert r["gasto"] == D("11968.10")
     assert r["iva"] == D("1036.91")
-    assert r["isp"] == D("616.49")
+    assert r["isp"] == ISP_DO_CARRO
     assert r["imi"] == D("193.84")
     assert r["iuc"] == D("111.46")
 
@@ -258,7 +265,7 @@ def test_1434_com_carro_e_casa():
     assert r["poupanca"] == D("0.0000")
     assert r["gasto"] == D("15853.95")
     assert r["iva"] == D("1421.11")
-    assert r["isp"] == D("616.49")
+    assert r["isp"] == ISP_DO_CARRO
     assert r["imi"] == D("193.84")
     assert r["iuc"] == D("111.46")
 
@@ -281,7 +288,7 @@ def test_2500_com_carro_e_casa():
     assert r["poupanca"] == D("0.0000")
     assert r["gasto"] == D("25129.12")
     assert r["iva"] == D("2166.47")
-    assert r["isp"] == D("616.49")
+    assert r["isp"] == ISP_DO_CARRO
     assert r["imi"] == D("193.84")
     assert r["iuc"] == D("111.46")
 
@@ -305,6 +312,6 @@ def test_5000_com_carro_e_casa():
     assert r["poupanca"] == D("0.1933")
     assert r["gasto"] == D("34992.64")
     assert r["iva"] == D("3016.84")
-    assert r["isp"] == D("616.49")
+    assert r["isp"] == ISP_DO_CARRO
     assert r["imi"] == D("193.84")
     assert r["iuc"] == D("111.46")
