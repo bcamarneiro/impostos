@@ -22,6 +22,7 @@ POSTHOG = {"eu.i.posthog.com", "eu-assets.i.posthog.com"}
 # O repositório público: o «Corrigir erro» e os formulários de issue. É só
 # um link (a), nunca carrega nada da página; outro caminho do GitHub reprova.
 REPO = "https://github.com/bcamarneiro/impostos"
+PARLAMENTO = "https://debaixo-dolho.vercel.app/temas/impostos"
 
 # Etiquetas que partem o texto em linha: o que fica de um lado e do
 # outro não conta na mesma posição de quebra.
@@ -475,6 +476,7 @@ def main():
                 host in POSTHOG
                 or (tag == "a" and referencia in fontes)
                 or host == "transparencia.gov.pt"
+                or (tag == "a" and referencia == PARLAMENTO)
                 or (tag == "a" and (referencia == REPO or referencia.startswith(REPO + "/")
                                     or referencia.startswith(REPO + "?")))
             )
