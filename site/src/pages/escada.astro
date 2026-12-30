@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import BarraCusto from "../components/BarraCusto.astro";
 import Base from "../layouts/Base.astro";
+import regras from "../../../conteudo/regras.json";
 import { ligaTexto, mostraValor } from "../lib/formato";
 
 interface Numero {
@@ -80,7 +81,7 @@ const citacoesDe = (citacao: string | string[]): string[] =>
   Array.isArray(citacao) ? citacao : [citacao];
 ---
 <Base
-  titulo={ligaTexto(escada.titulo)}
+  titulo={`Do salário bruto ao líquido em ${regras.ano}`}
   descricao="A escada dos salários: do que a empresa paga por ti ao que te cai na conta, em três salários."
 >
   <article>

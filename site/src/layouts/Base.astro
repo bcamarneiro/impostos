@@ -2,6 +2,10 @@
 interface Props {
   titulo?: string;
   descricao: string;
+  /** Só o início: a frase a seguir ao NOME no título. */
+  frase?: string;
+  /** Só as fichas: o nome da página nas migalhas (JSON-LD). */
+  migalha?: string;
 }
 
 import "@fontsource-variable/bricolage-grotesque/wght.css";
@@ -12,7 +16,7 @@ import Cabecalho from "../components/Cabecalho.astro";
 import Rodape from "../components/Rodape.astro";
 import { NOME, URL_SITE } from "../nome";
 
-const { titulo, descricao } = Astro.props;
+const { titulo, descricao, frase, migalha } = Astro.props;
 const chave = import.meta.env.PUBLIC_POSTHOG_KEY;
 // Pages: PUBLIC_POSTHOG_HOST=https://e.camarnei.ro (proxy próprio). Vercel: por omissão, /ingest (rewrite).
 const host = import.meta.env.PUBLIC_POSTHOG_HOST || "/ingest";
@@ -24,11 +28,10 @@ const base = import.meta.env.BASE_URL.endsWith("/")
   : `${import.meta.env.BASE_URL}/`;
 
 // O título leva o nome do site: «<página> · <NOME>». No início, sem
-// titulo, é só o NOME e a frase — a description, em minúsculas e sem o
-// ponto final (a frase da description, não o nome escrito à mão).
+// titulo, é «<NOME> — <frase>».
 const tituloCompleto = titulo
   ? `${titulo} · ${NOME}`
-  : `${NOME} — ${descricao.charAt(0).toLowerCase()}${descricao.slice(1).replace(/\.$/, "")}`;
+  : `${NOME} — ${frase}`;
 
 // O canonical só quando o URL_SITE existe: sem domínio (hal-iqdc), nada
 // se indexa — a build também não escreve sitemap (ver o seo.mjs).
@@ -44,6 +47,24 @@ const semBase = Astro.url.pathname.startsWith(base)
   : Astro.url.pathname.replace(/^\/+/, "");
 const idOg = semBase.replace(/\/+$/, "").replace(/\//g, "-") || "inicio";
 const imagemOg = `${siteRaiz}${base}imagens/og/${idOg}.png`;
+
+// Dados estruturados, só com endereço: no início, o nome do site (é daqui
+// que o Google o tira); nas fichas, as migalhas. O seo.mjs confere-os.
+const inicio = `${siteRaiz}${base}`;
+const dados = !canonical
+  ? null
+  : idOg === "inicio"
+    ? { "@type": "WebSite", name: NOME, alternateName: new URL(inicio).hostname, url: inicio, inLanguage: "pt-PT" }
+    : migalha
+      ? {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Início", item: inicio },
+            { "@type": "ListItem", position: 2, name: migalha, item: canonical },
+          ],
+        }
+      : null;
+const jsonLd = dados && JSON.stringify({ "@context": "https://schema.org", ...dados }).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
@@ -60,6 +81,7 @@ const imagemOg = `${siteRaiz}${base}imagens/og/${idOg}.png`;
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:title" content={tituloCompleto} />
     <meta property="og:description" content={descricao} />
+    <meta property="og:site_name" content={NOME} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_PT" />
     <meta property="og:image" content={imagemOg} />
@@ -95,6 +117,7 @@ const imagemOg = `${siteRaiz}${base}imagens/og/${idOg}.png`;
         }
       } catch (e) {}
     </script>
+    {jsonLd && <script is:inline type="application/ld+json" set:html={jsonLd} />}
   </head>
   <body>
     <a class="salta" href="#conteudo">Saltar para o conteúdo</a>
@@ -134,6 +157,7 @@ const imagemOg = `${siteRaiz}${base}imagens/og/${idOg}.png`;
           ui_host: 'https://eu.posthog.com',
           persistence: 'memory',
           disable_session_recording: true,
+          disable_surveys: true,
           autocapture: false,
           capture_pageview: true,
           capture_pageleave: true

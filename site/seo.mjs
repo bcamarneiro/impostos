@@ -52,6 +52,17 @@ if (!urlSite) {
   writeFileSync(join(dist, "robots.txt"), "User-agent: *\nDisallow: /\n");
   console.log("OK apple-touch-icon.png + robots.txt (privado: Disallow: /)");
 } else {
+  // Os testes correm na build sem endereço, onde não há JSON-LD: confere-se aqui.
+  for (const ficheiro of lista(dist)) {
+    const rota = "/" + relative(dist, ficheiro).replace(/index\.html$/, "");
+    const tipo = rota === "/" ? "WebSite" : rota.startsWith("/imposto/") ? "BreadcrumbList" : null;
+    const achados = [...readFileSync(ficheiro, "utf-8").matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
+      .map((m) => JSON.parse(m[1])["@type"]);
+    if (achados.join() !== (tipo ?? "")) {
+      console.error(`${rota}: JSON-LD «${achados.join()}», esperava «${tipo ?? "nenhum"}»`);
+      process.exit(1);
+    }
+  }
   writeFileSync(
     join(dist, "robots.txt"),
     `User-agent: *\nAllow: /\nSitemap: ${urlSite}${prefixo}/sitemap.xml\n`,

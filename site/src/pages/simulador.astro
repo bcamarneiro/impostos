@@ -9,6 +9,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import Base from "../layouts/Base.astro";
+import regras from "../../../conteudo/regras.json";
 import SimuladorTalao from "../components/SimuladorTalao.astro";
 import { ligaTexto, mostraValor } from "../lib/formato";
 import { readFileSync as importar } from "node:fs";
@@ -97,7 +98,7 @@ const paraBrowser = fonteLib
 const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { lang: "ts" })).code;
 ---
 <Base
-  titulo="Simulador"
+  titulo={`Simulador: quanto pagas de impostos em ${regras.ano}`}
   descricao="Escreve o salário bruto mensal e vê, num ano de 14 meses, para onde vai o teu dinheiro — e o do patrão."
 >
   <article class="simulador">
@@ -228,7 +229,7 @@ const contaCodigo = (await transformWithOxc(paraBrowser, "simula-browser.ts", { 
           </details>
         </li>
         <li>
-          <p>Com «Tenho carro», também o IUC do carro de exemplo (1&nbsp;200 cm³, 120 g/km NEDC, matriculado em 2020): {ligaTexto("96,92 € × 1,15 = 111,46 €")} no ano. Com «Tenho casa», o IMI médio de um prédio urbano ({ligaTexto("193,84 €")} em 2024).</p>
+          <p>Com «Tenho carro», também o IUC do carro de exemplo (a gasolina, 1&nbsp;200 cm³, 120 g/km NEDC, matriculado em 2020): {ligaTexto("96,92 € × 1,15 = 111,46 €")} no ano. Com «Tenho casa», o IMI médio de um prédio urbano ({ligaTexto("193,84 €")} em 2024).</p>
           <details class="fonte">
             <summary>ver a fonte</summary>
             <p>O IUC está contado na <a href={`${import.meta.env.BASE_URL}imposto/iuc/`}>ficha do IUC</a>; <a href={iucLei.url} data-evento="fonte" data-numero={iucLei.id}>{ligaTexto(iucLei.fonte!)}</a></p>
