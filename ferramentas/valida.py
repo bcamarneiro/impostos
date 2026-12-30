@@ -274,7 +274,9 @@ def confere_numero(n, p, ids, regras, erros, parcelas_verifica=None):
     valor_ok = isinstance(v, (int, float)) and not isinstance(v, bool)
     if not valor_ok:
         erros.append((f"{p}.valor", "tem de ser um número"))
-    if n.get("ano") != regras["ano"] or isinstance(n.get("ano"), bool):
+    # `ano_novo`: números que mudam antes do resto do site (a taxa do ISP muda todas as semanas)
+    anos = {regras["ano"]} | {a for pre, a in regras.get("ano_novo", {}).items() if str(n.get("id")).startswith(pre)}
+    if n.get("ano") not in anos or isinstance(n.get("ano"), bool):
         erros.append((f"{p}.ano", f"tem de ser {regras['ano']}"))
     if n.get("ambito") not in AMBITOS:
         erros.append((f"{p}.ambito", "tem de ser continente ou nacional"))
