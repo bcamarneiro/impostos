@@ -4,9 +4,10 @@
 import { ligaTexto, mostraValor } from "./formato";
 
 interface Numero { id: string; rotulo: string; valor: number; unidade: string; ano: number; fonte?: string; url?: string; }
+interface Fonte { id?: string; fonte?: string; url?: string; }
 interface Apoio { sobre?: string; fonte?: string; url?: string; }
 interface Ficha { id: string; de_onde_vem: string[]; numeros: Numero[]; apoio?: Apoio[]; }
-export interface Resposta { titulo: string; texto: string; fontes: { fonte: string; url: string }[]; }
+export interface Resposta { titulo: string; texto: string; fontes: { id?: string; fonte: string; url: string }[]; }
 
 export function respostaDe(ficha: Ficha): Resposta {
   const n = (id: string): Numero => {
@@ -20,10 +21,13 @@ export function respostaDe(ficha: Ficha): Resposta {
     if (!m) throw new Error(`${ficha.id}: a resposta não encontra ${padrao} no texto.`);
     return m.slice(1);
   };
-  const monta = (titulo: string, texto: string, ...fontes: { fonte?: string; url?: string }[]): Resposta => ({
+  const monta = (titulo: string, texto: string, ...fontes: Fonte[]): Resposta => ({
     titulo,
     texto: ligaTexto(texto),
-    fontes: fontes.map(({ fonte, url }) => ({ fonte: fonte!, url: url! })),
+    // todos os números da frase; a mesma fonte só aparece uma vez
+    fontes: fontes
+      .filter((a, i) => fontes.findIndex((b) => b.fonte === a.fonte && b.url === a.url) === i)
+      .map(({ id, fonte, url }) => ({ id, fonte: fonte!, url: url! })),
   });
 
   switch (ficha.id) {
@@ -33,7 +37,7 @@ export function respostaDe(ficha: Ficha): Resposta {
       return monta(
         `IVA em ${ano}: as três taxas`,
         `Em ${ano}, no continente, a taxa normal do IVA é de ${normal} %. Há bens e serviços com ${media} % e outros com ${baixa} %.`,
-        n("iva-taxa-normal"),
+        n("iva-taxa-normal"), n("iva-taxa-intermedia"), n("iva-taxa-reduzida"),
       );
     }
     case "irs": {
@@ -42,7 +46,7 @@ export function respostaDe(ficha: Ficha): Resposta {
       return monta(
         `IRS em ${ano}: escalões e taxas`,
         `Em ${ano}, no continente, o IRS tem ${taxas.length} escalões, com taxas de ${v("irs-escalao-1-taxa")} % a ${v(`irs-escalao-${taxas.length}-taxa`)} %. Cada taxa só conta para a sua fatia do rendimento coletável.`,
-        n("irs-escalao-1-taxa"),
+        ...taxas,
       );
     }
     case "imi": {
@@ -50,21 +54,21 @@ export function respostaDe(ficha: Ficha): Resposta {
       return monta(
         `IMI em ${ano}: taxas e quando se paga`,
         `Em ${ano}, a câmara escolhe a taxa de IMI das casas entre ${v("imi-urbanos-min")} % e ${v("imi-urbanos-max")} %. A taxa aplica-se ao valor patrimonial tributário da casa.`,
-        n("imi-urbanos-min"),
+        n("imi-urbanos-min"), n("imi-urbanos-max"),
       );
     }
     case "iuc": {
       // O exemplo é o que a ficha já conta em «De onde vem», com a sua conta.
       const prosa = ficha.de_onde_vem.join(" ");
-      const [matricula, motor, co2] = casa(prosa, /carro matriculado em (\d{4}), com motor de ([\d ]+ cm³) e (\d+ g\/km de CO2)/);
-      const [total] = casa(prosa, /= ([\d,]+ €)\.$/);
+      const [matricula, motor, co2] = casa(prosa, /carro a gasolina de (\d{4}), com motor de ([\d ]+ cm³) e (\d+ g\/km de CO2)/);
+      const [total] = casa(prosa, /× [\d,]+ = ([\d,]+ €)\./);
       const coeficiente = ficha.apoio?.find((cada) => cada.sobre?.includes("o coeficiente é"));
       if (!coeficiente) throw new Error("iuc: falta a fonte do coeficiente.");
       const { ano } = n("iuc-b-cilindrada-1");
       return monta(
         `IUC em ${ano}: como se calcula`,
-        `Depende do motor, do CO2 e do ano do carro. Um exemplo de ${ano}: um carro de ${matricula}, com ${motor} e ${co2}, paga ${total} por ano.`,
-        n("iuc-b-cilindrada-1"),
+        `Depende do motor, do CO2, do combustível e do ano do carro. Em ${ano}, um carro a gasolina de ${matricula}, com ${motor} e ${co2}, paga ${total} por ano.`,
+        n("iuc-b-cilindrada-1"), n("iuc-b-co2-1"),
         coeficiente,
       );
     }
@@ -74,7 +78,7 @@ export function respostaDe(ficha: Ficha): Resposta {
       return monta(
         `ISP em ${gasolina.ano}: o imposto dos combustíveis`,
         `Na semana que começou a ${desde}, o ISP era de ${v(gasolina.id)} € por 1 000 litros de gasolina. No gasóleo, era de ${v("isp-gasoleo-rodoviario")} €. A taxa muda por portaria.`,
-        gasolina,
+        gasolina, n("isp-gasoleo-rodoviario"),
       );
     }
     case "seguranca-social-trabalhador": {
@@ -90,7 +94,7 @@ export function respostaDe(ficha: Ficha): Resposta {
       return monta(
         `Segurança Social em ${taxa.ano}: a parte da empresa`,
         `Em ${taxa.ano}, na maioria dos casos, a empresa paga ${v(taxa.id)} % por cima do teu salário. Somada à tua parte, a taxa é de ${v("ss-taxa-global")} %.`,
-        taxa,
+        taxa, n("ss-taxa-global"),
       );
     }
     default:

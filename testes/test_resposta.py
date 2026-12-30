@@ -54,8 +54,10 @@ def test_a_ficha_responde_com_numero_ano_e_fonte(caminho):
             f"{ficha['id']}: a resposta não mostra {ident}: {frase}"
         )
     assert str(ficha["numeros"][0]["ano"]) in frase, f"sem o ano: {frase}"
-    urls = {n["url"] for n in ficha["numeros"] if n.get("url")}
-    assert any(f'href="{url}"' in bocado for url in urls), f"{ficha['id']}: sem ligação à fonte"
+    ligacoes = {(url, texto) for url, texto in re.findall(r'<a href="([^"]*)"[^>]*>(.*?)</a>', bocado, re.S)}
+    for ident in ESPERADOS[ficha["id"]] or list(numeros)[:2]:
+        fonte = numeros[ident]["url"], numeros[ident]["fonte"].replace("\u00a0", " ")
+        assert fonte in ligacoes, f"{ficha['id']}: a resposta não cita a fonte de {ident}"
     # a description é a mesma frase
     descricao = re.search(r'<meta name="description" content="([^"]*)"', pagina).group(1)
     assert html.unescape(descricao).replace("\u00a0", " ") == frase

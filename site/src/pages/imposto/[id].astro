@@ -173,7 +173,7 @@ const comRecibo = ["irs", "seguranca-social-trabalhador", "seguranca-social-patr
       <p class="resposta">{resposta.texto}</p>
       <p class="resposta-fonte">
         {resposta.fontes.length > 1 ? "Fontes: " : "Fonte: "}
-        {resposta.fontes.map(({ fonte, url }, i) => <Fragment>{i > 0 && "; "}<a href={url}>{ligaTexto(fonte)}</a></Fragment>)}
+        {resposta.fontes.map(({ id, fonte, url }, i) => <Fragment>{i > 0 && "; "}<a href={url} data-evento="fonte" data-imposto={ficha.id} data-numero={id}>{ligaTexto(fonte)}</a></Fragment>)}
       </p>
     </header>
 
