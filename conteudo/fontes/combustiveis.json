@@ -7,7 +7,7 @@
       "rotulo": "Taxa do ISP na gasolina sem chumbo, desde 31 de dezembro de 2026",
       "valor": 613.64,
       "unidade": "€ por 1000 litros",
-      "ano": 2026,
+      "ano": 2027,
       "ambito": "continente",
       "tipo": "calculado",
       "fonte": "Portaria n.º 611-A/2026/1, de 30 de dezembro (Diário da República, 1.ª série, n.º 251, suplemento), artigo 2.º, n.º 1",
@@ -20,7 +20,7 @@
       "rotulo": "Taxa do ISP no gasóleo rodoviário, desde 31 de dezembro de 2026",
       "valor": 400,
       "unidade": "€ por 1000 litros",
-      "ano": 2026,
+      "ano": 2027,
       "ambito": "continente",
       "tipo": "oficial",
       "fonte": "Código dos Impostos Especiais de Consumo, art. 92.º, n.º 1 (o máximo do gasóleo no continente), PDF consolidado do Portal das Finanças",
@@ -120,6 +120,89 @@
       "tipo": "calculado",
       "conta": "78,2859 € por tonelada de CO2 × fator 2,474862 = 193,7468 €, arredondado a 193,75 € por 1000 litros (taxa e fator: art. 92.º-A, n.os 1 e 2 do CIEC)",
       "parcelas": ["co2-taxa", "co2-fator-gasoleo"]
+    },
+    {
+      "id": "isp-antes-gasolina",
+      "rotulo": "Taxa do ISP na gasolina, até 30 de dezembro de 2026",
+      "valor": 471.56,
+      "unidade": "€ por 1000 litros",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Portaria n.º 583-A/2026/1, de 23 de dezembro (Diário da República, 1.ª série, n.º 247, suplemento), artigo 2.º, n.º 1",
+      "url": "https://files.diariodarepublica.pt/1s/2026/12/24703/0000200003.pdf",
+      "consultado": "2026-12-30",
+      "citacao": "A taxa do ISP aplicável, no continente, à gasolina com teor de chumbo igual ou inferior a 0,013 g por litro, classificada pelos códigos NC 2710 12 41 a 2710 12 49, é fixada no valor de 471,56 € por 1000 litros."
+    },
+    {
+      "id": "isp-antes-gasoleo",
+      "rotulo": "Taxa do ISP no gasóleo, até 30 de dezembro de 2026",
+      "valor": 305.68,
+      "unidade": "€ por 1000 litros",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Portaria n.º 583-A/2026/1, de 23 de dezembro (Diário da República, 1.ª série, n.º 247, suplemento), artigo 2.º, n.º 3",
+      "url": "https://files.diariodarepublica.pt/1s/2026/12/24703/0000200003.pdf",
+      "consultado": "2026-12-30",
+      "citacao": "A taxa do ISP aplicável, no continente, ao gasóleo, classificado pelos códigos NC 2710 19 42 a 2710 19 48 e 2710 20 11 a 2710 20 19, é fixada no valor de 305,68 € por 1000 litros."
+    },
+    {
+      "id": "co2-taxa-2026",
+      "rotulo": "Taxa do adicionamento sobre as emissões de CO2, em 2026",
+      "valor": 70.0405,
+      "unidade": "€ por tonelada de CO2",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "oficial",
+      "fonte": "Ofício Circulado n.º 25086, de 17/11/2025, da AT (publicitação da taxa do adicionamento sobre as emissões de CO2, CIEC art. 92.º-A, n.º 3)",
+      "url": "https://info-aduaneiro.portaldasfinancas.gov.pt/pt/legislacao_aduaneira/oficios_circulados_doclib/Documents/Oficio_circulado_25086_2025.pdf",
+      "consultado": "2026-11-19",
+      "citacao": "foi apurado o valor da taxa do Adicionamento sobre as emissões de CO2 para o ano de 2026, nos termos do n.º 2 do artigo 92.º-A do CIEC, de 70,0405 euros / tonelada de CO2."
+    },
+    {
+      "id": "co2-gasolina-2026",
+      "rotulo": "Adicionamento de CO2 na gasolina, em 2026",
+      "valor": 159.11,
+      "unidade": "€ por 1000 litros",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "conta": "70,0405 € por tonelada de CO2 × fator 2,271654 = 159,1078 €, arredondado a 159,11 € por 1000 litros (taxa e fator: art. 92.º-A, n.os 1 e 2 do CIEC)",
+      "parcelas": ["co2-taxa-2026", "co2-fator-gasolina"]
+    },
+    {
+      "id": "co2-gasoleo-2026",
+      "rotulo": "Adicionamento de CO2 no gasóleo, em 2026",
+      "valor": 173.34,
+      "unidade": "€ por 1000 litros",
+      "ano": 2026,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "conta": "70,0405 € por tonelada de CO2 × fator 2,474862 = 173,3406 €, arredondado a 173,34 € por 1000 litros (taxa e fator: art. 92.º-A, n.os 1 e 2 do CIEC)",
+      "parcelas": ["co2-taxa-2026", "co2-fator-gasoleo"]
+    },
+    {
+      "id": "isp-mais-deposito-gasolina",
+      "rotulo": "Imposto a mais num depósito de 40 litros em 2027, na gasolina, sem IVA",
+      "valor": 6.43,
+      "unidade": "€ por 40 litros",
+      "ano": 2027,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "conta": "ISP e CO2 em 2027: 613,64 + 177,84 = 791,48 €. Até 30 de dezembro de 2026: 471,56 + 159,11 = 630,67 €. São mais 160,81 € por 1000 litros. × 40 litros ÷ 1000 = 6,43 €",
+      "parcelas": ["isp-gasolina-sem-chumbo", "co2-gasolina", "isp-antes-gasolina", "co2-gasolina-2026"]
+    },
+    {
+      "id": "isp-mais-deposito-gasoleo",
+      "rotulo": "Imposto a mais num depósito de 40 litros em 2027, no gasóleo, sem IVA",
+      "valor": 4.59,
+      "unidade": "€ por 40 litros",
+      "ano": 2027,
+      "ambito": "continente",
+      "tipo": "calculado",
+      "conta": "ISP e CO2 em 2027: 400,00 + 193,75 = 593,75 €. Até 30 de dezembro de 2026: 305,68 + 173,34 = 479,02 €. São mais 114,73 € por 1000 litros. × 40 litros ÷ 1000 = 4,59 €",
+      "parcelas": ["isp-gasoleo-rodoviario", "co2-gasoleo", "isp-antes-gasoleo", "co2-gasoleo-2026"]
     }
   ],
   "destino": {
@@ -160,7 +243,7 @@
       ]
     },
     {
-      "sobre": "A desta página vale desde 31 de dezembro de 2026.",
+      "sobre": "A desta página vale a partir de 31 de dezembro de 2026.",
       "fonte": "Portaria n.º 611-A/2026/1, de 30 de dezembro, artigo 3.º (entrada em vigor)",
       "url": "https://files.diariodarepublica.pt/1s/2026/12/25102/0000200003.pdf",
       "citacao": "A presente portaria entra em vigor no dia 31 de dezembro de 2026."
