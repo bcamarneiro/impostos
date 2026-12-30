@@ -1,5 +1,6 @@
 {
   "ano": 2026,
+  "ano_novo": { "isp-": 2027, "co2-": 2027 },
   "max_palavras_frase": 20,
   "max_paragrafos_campo": 4,
   "max_caracteres_citacao": 300,

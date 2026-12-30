@@ -174,6 +174,10 @@ def test_valor_aparece_em_formato_portugues_ou_ingles(tmp_path, ficha):
 def test_ano_errado_falha(tmp_path, ficha):
     ficha["numeros"][0]["ano"] = 2025
     assert any("ano" in e for e in problemas(tmp_path, ficha))
+    ficha["numeros"][0]["ano"] = 2027                  # só os do ISP e do CO2 podem já ser de 2027
+    assert any("ano" in e for e in problemas(tmp_path, ficha))
+    ficha["numeros"][0]["id"] = "isp-exemplo"
+    assert not any(".ano" in e for e in problemas(tmp_path, ficha))
     ficha["numeros"][0]["ano"] = 2026
     ficha["numeros"][0]["ambito"] = "ilhas"
     assert any("ambito" in e for e in problemas(tmp_path, ficha))
