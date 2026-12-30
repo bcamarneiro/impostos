@@ -103,6 +103,43 @@ async function simulador() {
   const f3 = await frase();
   ok(f3.startsWith("Escreve o teu salário"), `com o campo vazio a frase diz «${f3}»`);
 
+  // A ferramenta dos agentes (WebMCP), com um modelContext a fingir: a mesma conta do ecrã,
+  // as mesmas recusas, e a página fica como estava.
+  const agente = await ctx.newPage();
+  agente.on("pageerror", (e) => erros.push(`com WebMCP: ${e.message}`));
+  await agente.addInitScript(() => Object.defineProperty(document, "modelContext", {
+    value: { registerTool: (f) => { window.ferramenta = f; return Promise.resolve(); } },
+  }));
+  await abre(agente, "/simulador/");
+  const pede = (dados) => agente.evaluate((d) => window.ferramenta.execute(d), dados);
+  for (const ligado of [false, true]) {
+    await agente.fill("#salario", "1234.56");
+    await agente.setChecked("#tenho-carro", ligado);
+    await agente.setChecked("#tenho-casa", ligado);
+    await agente.waitForTimeout(700);
+    const ecra = await agente.evaluate(() => ({
+      por100: document.querySelector("[data-impostos-em-100]").textContent,
+      ...Object.fromEntries([...document.querySelectorAll("[data-valor]")].map((e) => [
+        e.dataset.valor, Number(e.textContent.replace(/[^\d,]/g, "").replace(",", ".")),
+      ])),
+    }));
+    const r = await pede({ salario_bruto_mensal: 1234.56, tem_carro: ligado, tem_casa: ligado });
+    const e = r.euros_por_ano;
+    const par = {
+      irs: e.irs, "ss-tua": e.seguranca_social_do_trabalhador, "ss-patrao": e.seguranca_social_do_patrao,
+      iva: e.iva_do_que_gasta, isp: e.isp, iuc: e.iuc, imi: e.imi,
+      por100: String(r.impostos_em_cada_100_euros_de_custo).replace(".", ","),
+    };
+    for (const [k, v] of Object.entries(par))
+      ok(ecra[k] === v, `WebMCP com carro/casa=${ligado}: ${k} dá ${v}, o ecrã ${ecra[k]}`);
+    ok((e.isp > 0 && e.iuc > 0 && e.imi > 0) === ligado, `WebMCP com carro/casa=${ligado}: isp, iuc ou imi errados`);
+  }
+  for (const mau of [919, 100001, -5, 1200.123, "1200", null, undefined]) {
+    const r = await pede({ salario_bruto_mensal: mau });
+    ok(r.erro && !r.euros_por_ano, `WebMCP com ${mau}: devia recusar`);
+  }
+  ok(await agente.inputValue("#salario") === "1234.56", "WebMCP: a ferramenta mexeu no salário da página");
+
   ok(erros.length === 0, `erros de script no simulador: ${erros.join(" / ")}`);
   await ctx.close();
 }

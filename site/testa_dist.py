@@ -176,6 +176,9 @@ def main():
     if not (DIST / "quem-faz" / "index.html").is_file():
         print("Falta a página /quem-faz")
         return 1
+    if not (DIST / "privacidade" / "index.html").is_file():
+        print("Falta a página /privacidade")
+        return 1
 
     # 2. Cada página mostra os números e liga às respectivas fontes.
     #    E cada valor mostra-se no formato da norma (não no de hoje).
@@ -488,14 +491,72 @@ def main():
         print("\n".join(problemas))
         return 1
 
+    # 3b. Cada página tem a sua versão em Markdown (markdown.mjs), com o
+    # <link> a apontar para ela e os mesmos números, fontes e citações.
+    problemas = []
+    for caminho in sorted(DIST.rglob("index.html")):
+        md = caminho.with_name("index.html.md")
+        if not md.is_file():
+            problemas.append(f"falta {md}")
+            continue
+        texto = para_comparar(md.read_text(encoding="utf-8"))
+        rota = f"/{caminho.relative_to(DIST).as_posix()}.md"
+        if not re.search(
+            r'<link rel="alternate" type="text/markdown" href="[^"]*' + re.escape(rota) + '"',
+            caminho.read_text(encoding="utf-8"),
+        ):
+            problemas.append(f"{caminho}: sem <link> para {rota}")
+        if not texto.lstrip().startswith(("# ", "[", "Página: ")) or "\n# " not in f"\n{texto}":
+            problemas.append(f"{md}: sem título")
+        # No simulador as contas são do script: a zero, não podem passar ao texto.
+        if caminho.parent.name == "simulador" and re.search(r"(?<![\d,])0(,00)? €", texto):
+            problemas.append(f"{md}: tem resultados a zero")
+    inicio_md = DIST / "index.md"
+    if not inicio_md.is_file() or inicio_md.read_bytes() != (DIST / "index.html.md").read_bytes():
+        problemas.append(f"{inicio_md}: falta, ou difere do index.html.md")
+    # As marcas do Markdown (escapes, «> », recuos) não contam na comparação.
+    def corrido(texto):
+        return " ".join(re.sub(r"\\(?=[\\*_`\[\]<])|^[ ]*> ?", "", texto, flags=re.M).split())
+    for caminho, onde, numeros in alvos + alvos_2b:
+        md = caminho.with_name("index.html.md")
+        if not md.is_file():
+            continue
+        bruto = para_comparar(md.read_text(encoding="utf-8"))
+        texto = corrido(bruto)
+        for numero in numeros:
+            citacoes = numero.get("citacao") or []
+            if caminho.parent.name == "soma":
+                citacoes = []  # a /soma não as mostra: liga à página do salário
+            if isinstance(citacoes, str):
+                citacoes = [citacoes]
+            ident = numero.get("id")
+            if not any(forma in texto for forma in formas_do_valor(numero["valor"])):
+                problemas.append(f"{md}: {onde}[{ident}].valor: não aparece {numero['valor']}")
+            if numero.get("url") and numero["url"] not in bruto:
+                problemas.append(f"{md}: {onde}[{ident}].url: falta {numero['url']}")
+            for citacao in citacoes:
+                if " ".join(citacao.split()) not in texto:
+                    problemas.append(f"{md}: {onde}[{ident}].citacao: não aparece «{citacao[:50]}…»")
+    if problemas:
+        print(f"Markdown: {len(problemas)} problemas:")
+        print("\n".join(problemas))
+        return 1
+
     # 4. Sem chave pública, o PostHog não pode aparecer em ficheiro nenhum.
+    # A página da privacidade diz-lhe o nome, uma vez, no texto: só essa frase passa.
     if not os.environ.get("PUBLIC_POSTHOG_KEY"):
+        def sem_o_permitido(caminho):
+            conteudo = caminho.read_bytes().replace(b"window.posthog?.", b"")
+            if caminho.parent == DIST / "privacidade":
+                conteudo = conteudo.replace("fica no PostHog, na União Europeia".encode(), b"", 1)
+            return conteudo.lower()
+
         problemas = [
             f"{caminho}: referência a posthog sem PUBLIC_POSTHOG_KEY"
             for caminho in sorted(p for p in DIST.rglob("*") if p.is_file())
             # vercel.json é config do servidor (rewrites /ingest), não corre no browser.
             if caminho.name != "vercel.json"
-            and b"posthog" in caminho.read_bytes().lower().replace(b"window.posthog?.", b"")
+            and b"posthog" in sem_o_permitido(caminho)
         ]
         if problemas:
             print("\n".join(problemas))
