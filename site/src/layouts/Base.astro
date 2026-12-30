@@ -79,6 +79,7 @@ const jsonLd = dados && JSON.stringify({ "@context": "https://schema.org", ...da
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e3e7eb" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12161d" />
     {canonical && <link rel="canonical" href={canonical} />}
+    {!Astro.url.pathname.includes("404") && <link rel="alternate" type="text/markdown" href={`${Astro.url.pathname}index.html.md`} />}
     <meta property="og:title" content={tituloCompleto} />
     <meta property="og:description" content={descricao} />
     <meta property="og:site_name" content={NOME} />
