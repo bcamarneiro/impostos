@@ -22,7 +22,7 @@ POSTHOG = {"eu.i.posthog.com", "eu-assets.i.posthog.com"}
 # O repositório público: o «Corrigir erro» e os formulários de issue. É só
 # um link (a), nunca carrega nada da página; outro caminho do GitHub reprova.
 REPO = "https://github.com/bcamarneiro/impostos"
-PARLAMENTO = "https://debaixo-dolho.vercel.app/temas/impostos"
+PARLAMENTO = "https://debaixodolho.pt/temas/impostos"
 
 # Etiquetas que partem o texto em linha: o que fica de um lado e do
 # outro não conta na mesma posição de quebra.
