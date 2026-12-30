@@ -77,7 +77,7 @@ export function respostaDe(ficha: Ficha): Resposta {
       const [desde] = casa(gasolina.rotulo, /, desde (.+)$/);
       return monta(
         `ISP em ${gasolina.ano}: o imposto dos combustíveis`,
-        `Na semana que começou a ${desde}, o ISP era de ${v(gasolina.id)} € por 1 000 litros de gasolina. No gasóleo, era de ${v("isp-gasoleo-rodoviario")} €. A taxa muda por portaria.`,
+        `Desde ${desde}, o ISP é de ${v(gasolina.id)} € por 1 000 litros de gasolina. No gasóleo, é de ${v("isp-gasoleo-rodoviario")} €. A taxa muda por portaria.`,
         gasolina, n("isp-gasoleo-rodoviario"),
       );
     }
