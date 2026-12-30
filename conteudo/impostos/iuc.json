@@ -7,7 +7,7 @@
     "É o imposto que paga todos os anos quem tem um carro em seu nome."
   ],
   "de_onde_vem": [
-    "Pagas todos os anos, até ao fim do mês da matrícula.",
+    "Pagas todos os anos. No ano da matrícula, o prazo é outro. Em 2027, o mês depende do total a pagar por todos os veículos em teu nome. Até 500 €, pagas tudo em outubro. Acima de 500 €, pagas em duas vezes, em julho e em outubro. Nesse caso, também podes pagar tudo em julho.",
     "Nos carros mais recentes, a conta faz-se pelo tamanho do motor e pelo CO2.",
     "Imagina um carro a gasolina de 2020, com motor de 1 200 cm³ e 120 g/km de CO2 (método NEDC). Na tabela do tamanho do motor, fica no degrau «Até 1 250»: 31,77 €. Na tabela do CO2, fica no degrau «Até 120»: 65,15 €. Os dois degraus somam 96,92 €.",
     "Matriculado depois de 1 de janeiro de 2017, o carro entra nas taxas adicionais. Estas só começam acima de 180 g/km, e este carro tem 120. Não há taxa adicional a somar. O valor final é a soma dos degraus vezes um coeficiente. Em carros de 2010 em diante, o coeficiente é 1,15. A conta é 96,92 € × 1,15 = 111,46 €. Os carros a gasóleo pagam ainda um adicional."
@@ -69,27 +69,54 @@
     },
     {
       "sobre": "É o imposto que paga todos os anos quem tem um carro em seu nome.",
-      "fonte": "Código do IUC, artigo 4.º, n.os 1 e 2, Portal das Finanças (redação em vigor até 31/12/2026)",
-      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/iuc/ra/Pages/iuc4ra-202608.aspx",
+      "fonte": "Código do IUC, artigo 4.º, n.º 1, Portal das Finanças (redação com efeitos a partir de 1/01/2027)",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/iuc/Pages/iuc4.aspx",
+      "citacao": "O imposto único de circulação é de periodicidade anual, sendo devido por inteiro em cada ano a que respeita."
+    },
+    {
+      "sobre": "Pagas todos os anos.",
+      "fonte": "Código do IUC, artigo 4.º, n.º 1, Portal das Finanças (redação com efeitos a partir de 1/01/2027)",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/iuc/Pages/iuc4.aspx",
+      "citacao": "O imposto único de circulação é de periodicidade anual, sendo devido por inteiro em cada ano a que respeita."
+    },
+    {
+      "sobre": "No ano da matrícula, o prazo é outro.",
+      "fonte": "Código do IUC, artigo 17.º, n.º 1, Portal das Finanças (redação com efeitos a partir de 1/01/2027)",
+      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/iuc/Pages/iuc17.aspx",
+      "citacao": "No ano da matrícula ou registo do veículo em território nacional, o imposto é liquidado e pago pelo sujeito passivo no prazo de 30 dias a contar do termo do prazo legalmente previsto para o respetivo registo."
+    },
+    {
+      "sobre": "Em 2027, o mês depende do total a pagar por todos os veículos em teu nome.",
+      "fonte": "Decreto-Lei n.º 161/2026, de 4 de agosto (Diário da República, 1.ª série, n.º 149), artigo 6.º, n.º 1",
+      "url": "https://files.diariodarepublica.pt/1s/2026/08/14900/0001000015.pdf",
+      "citacao": "Em 2027, o imposto é pago nos seguintes termos, em função do montante global da liquidação anual do imposto por sujeito passivo:"
+    },
+    {
+      "sobre": "Até 500 €, pagas tudo em outubro.",
+      "fonte": "Decreto-Lei n.º 161/2026, de 4 de agosto (Diário da República, 1.ª série, n.º 149), artigo 6.º, n.º 1",
+      "url": "https://files.diariodarepublica.pt/1s/2026/08/14900/0001000015.pdf",
       "citacao": [
-        "O imposto único de circulação é de periodicidade anual, sendo devido por inteiro em cada ano a que respeita.",
-        "O período de tributação corresponde ao ano que se inicia na data da matrícula ou em cada um dos seus aniversários"
+        "Em 2027, o imposto é pago nos seguintes termos, em função do montante global da liquidação anual do imposto por sujeito passivo:",
+        "Numa única prestação, no mês de outubro, quando o montante seja igual ou inferior a 500 €"
       ]
     },
     {
-      "sobre": "Pagas todos os anos, até ao fim do mês da matrícula.",
-      "fonte": "Código do IUC, artigo 4.º, n.os 1 e 2, Portal das Finanças (redação em vigor até 31/12/2026)",
-      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/iuc/ra/Pages/iuc4ra-202608.aspx",
+      "sobre": "Acima de 500 €, pagas em duas vezes, em julho e em outubro.",
+      "fonte": "Decreto-Lei n.º 161/2026, de 4 de agosto (Diário da República, 1.ª série, n.º 149), artigo 6.º, n.º 1",
+      "url": "https://files.diariodarepublica.pt/1s/2026/08/14900/0001000015.pdf",
       "citacao": [
-        "O imposto único de circulação é de periodicidade anual, sendo devido por inteiro em cada ano a que respeita.",
-        "O período de tributação corresponde ao ano que se inicia na data da matrícula ou em cada um dos seus aniversários"
+        "Em 2027, o imposto é pago nos seguintes termos, em função do montante global da liquidação anual do imposto por sujeito passivo:",
+        "Em duas prestações, nos meses de julho e outubro, nos restantes casos"
       ]
     },
     {
-      "sobre": "Pagas todos os anos, até ao fim do mês da matrícula.",
-      "fonte": "Código do IUC, artigo 17.º, n.º 2, Portal das Finanças (redação em vigor até 31/12/2026)",
-      "url": "https://info.portaldasfinancas.gov.pt/pt/informacao_fiscal/codigos_tributarios/iuc/ra/Pages/iuc17ra-202608.aspx",
-      "citacao": "Nos anos subsequentes o imposto deve ser liquidado até ao termo do mês em que se torna exigível, nos termos do n.º 2 do artigo 4.º"
+      "sobre": "Nesse caso, também podes pagar tudo em julho.",
+      "fonte": "Decreto-Lei n.º 161/2026, de 4 de agosto (Diário da República, 1.ª série, n.º 149), artigo 6.º, n.º 1",
+      "url": "https://files.diariodarepublica.pt/1s/2026/08/14900/0001000015.pdf",
+      "citacao": [
+        "Em duas prestações, nos meses de julho e outubro, nos restantes casos",
+        "sem prejuízo da opção pelo pagamento integral no mês de julho"
+      ]
     },
     {
       "sobre": "Nos carros mais recentes, a conta faz-se pelo tamanho do motor e pelo CO2.",
