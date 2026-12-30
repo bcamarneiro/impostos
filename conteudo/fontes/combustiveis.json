@@ -42,16 +42,16 @@
     },
     {
       "id": "co2-taxa",
-      "rotulo": "Taxa do adicionamento sobre as emissões de CO2, em 2026",
-      "valor": 70.0405,
+      "rotulo": "Taxa do adicionamento sobre as emissões de CO2, em 2027",
+      "valor": 78.2859,
       "unidade": "€ por tonelada de CO2",
-      "ano": 2026,
+      "ano": 2027,
       "ambito": "continente",
       "tipo": "oficial",
-      "fonte": "Ofício Circulado n.º 25086, de 17/11/2025, da AT (publicitação da taxa do adicionamento sobre as emissões de CO2, CIEC art. 92.º-A, n.º 3)",
-      "url": "https://info-aduaneiro.portaldasfinancas.gov.pt/pt/legislacao_aduaneira/oficios_circulados_doclib/Documents/Oficio_circulado_25086_2025.pdf",
-      "consultado": "2026-11-19",
-      "citacao": "foi apurado o valor da taxa do Adicionamento sobre as emissões de CO2 para o ano de 2026, nos termos do n.º 2 do artigo 92.º-A do CIEC, de 70,0405 euros / tonelada de CO2."
+      "fonte": "Ofício Circulado n.º 25126, de 23/11/2026, da AT (publicitação da taxa do adicionamento sobre as emissões de CO2, CIEC art. 92.º-A, n.º 3)",
+      "url": "https://info-aduaneiro.portaldasfinancas.gov.pt/pt/legislacao_aduaneira/oficios_circulados_doclib/Documents/Oficio-circulado-25126-2026.pdf",
+      "consultado": "2026-12-30",
+      "citacao": "foi apurado o valor da taxa do Adicionamento sobre as emissões de CO2 para o ano de 2027, nos termos do n.º 2 do artigo 92.º-A do CIEC, de 78,2859 euros / tonelada de CO2"
     },
     {
       "id": "co2-fator-gasolina",
@@ -81,24 +81,24 @@
     },
     {
       "id": "co2-gasolina",
-      "rotulo": "Adicionamento de CO2 na gasolina, em 2026",
-      "valor": 159.11,
+      "rotulo": "Adicionamento de CO2 na gasolina, em 2027",
+      "valor": 177.84,
       "unidade": "€ por 1000 litros",
-      "ano": 2026,
+      "ano": 2027,
       "ambito": "continente",
       "tipo": "calculado",
-      "conta": "70,0405 € por tonelada de CO2 × fator 2,271654 = 159,1078 €, arredondado a 159,11 € por 1000 litros (taxa e fator: art. 92.º-A, n.os 1 e 2 do CIEC)",
+      "conta": "78,2859 € por tonelada de CO2 × fator 2,271654 = 177,8385 €, arredondado a 177,84 € por 1000 litros (taxa e fator: art. 92.º-A, n.os 1 e 2 do CIEC)",
       "parcelas": ["co2-taxa", "co2-fator-gasolina"]
     },
     {
       "id": "co2-gasoleo",
-      "rotulo": "Adicionamento de CO2 no gasóleo, em 2026",
-      "valor": 173.34,
+      "rotulo": "Adicionamento de CO2 no gasóleo, em 2027",
+      "valor": 193.75,
       "unidade": "€ por 1000 litros",
-      "ano": 2026,
+      "ano": 2027,
       "ambito": "continente",
       "tipo": "calculado",
-      "conta": "70,0405 € por tonelada de CO2 × fator 2,474862 = 173,3406 €, arredondado a 173,34 € por 1000 litros (taxa e fator: art. 92.º-A, n.os 1 e 2 do CIEC)",
+      "conta": "78,2859 € por tonelada de CO2 × fator 2,474862 = 193,7468 €, arredondado a 193,75 € por 1000 litros (taxa e fator: art. 92.º-A, n.os 1 e 2 do CIEC)",
       "parcelas": ["co2-taxa", "co2-fator-gasoleo"]
     }
   ],
