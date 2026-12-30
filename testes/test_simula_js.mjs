@@ -13,8 +13,8 @@ const GRELHA = [
   [5000, "18922.49", "7700.00", "16625.00", "43377.51", 5, "3016.84", "0.1933"],
 ];
 
-// Com os interruptores (qualquer salário): isp 605.14, iuc 111.46, imi 193.84.
-const INTERRUPTORES = { isp: "605.14", iuc: "111.46", imi: "193.84" };
+// Com os interruptores (qualquer salário): isp 616.49, iuc 111.46, imi 193.84.
+const INTERRUPTORES = { isp: "616.49", iuc: "111.46", imi: "193.84" };
 
 let falhou = false;
 
