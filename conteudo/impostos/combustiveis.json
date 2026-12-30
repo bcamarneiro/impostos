@@ -9,7 +9,7 @@
   "de_onde_vem": [
     "Já vem dentro do preço. A taxa muda por portaria. A desta página vale a partir de 1 de janeiro de 2027. Vem com um desconto extraordinário e temporário. A taxa conta-se em € por 1 000 litros.",
     "Na gasolina são 454,52 €, cerca de 0,45 € por litro. No gasóleo são 292,26 €, cerca de 0,29 € por litro. O adicionamento de CO2 paga-se à parte da taxa. Em 2027, são 177,84 € por 1 000 litros na gasolina e 193,75 € no gasóleo. O desconto extraordinário é na taxa do ISP.",
-    "Até 30 de dezembro de 2026, são 471,56 € na gasolina e 305,68 € no gasóleo. No dia 31, são 613,64 € e 400 €. Em 2027, um depósito de 40 litros vai levar mais 0,07 € de imposto na gasolina. No gasóleo, vai levar mais 0,28 €. A conta junta o ISP e o CO2 e compara com 30 de dezembro de 2026. Fica de fora o IVA. Só vale enquanto as taxas forem estas.",
+    "A 30 de dezembro de 2026, eram 471,56 € na gasolina e 305,68 € no gasóleo. Face a essa data, um depósito de 40 litros leva mais 0,07 € de imposto na gasolina. No gasóleo, leva mais 0,28 €. A conta junta o ISP e o CO2. Fica de fora o IVA. Só vale enquanto as taxas forem estas.",
     "Entregam o imposto as pessoas e empresas que a autoridade aduaneira autoriza ou regista para guardar ou receber combustível."
   ],
   "para_que_serve": [
@@ -188,7 +188,7 @@
     },
     {
       "id": "isp-mais-deposito-gasolina",
-      "rotulo": "Imposto a mais num depósito de 40 litros em 2027, na gasolina, sem IVA",
+      "rotulo": "Diferença de imposto num depósito de 40 litros, na gasolina, sem IVA, face a 30 de dezembro de 2026",
       "valor": 0.07,
       "unidade": "€ por 40 litros",
       "ano": 2027,
@@ -199,7 +199,7 @@
     },
     {
       "id": "isp-mais-deposito-gasoleo",
-      "rotulo": "Imposto a mais num depósito de 40 litros em 2027, no gasóleo, sem IVA",
+      "rotulo": "Diferença de imposto num depósito de 40 litros, no gasóleo, sem IVA, face a 30 de dezembro de 2026",
       "valor": 0.28,
       "unidade": "€ por 40 litros",
       "ano": 2027,
@@ -287,28 +287,6 @@
       "fonte": "Portaria n.º 611-B/2026/1, de 30 de dezembro, preâmbulo",
       "url": "https://files.diariodarepublica.pt/1s/2026/12/25103/0000200003.pdf",
       "citacao": "Os descontos resultantes da aplicação deste mecanismo temporário e extraordinário na taxa do ISP aplicável, no continente, ao gasóleo rodoviário e à gasolina sem chumbo são de 69,34 € e de 43,00 € por 1000 litros, respetivamente."
-    },
-    {
-      "sobre": "No dia 31 de dezembro de 2026, são 613,64 € na gasolina e 400 € no gasóleo.",
-      "fonte": "Portaria n.º 611-A/2026/1, de 30 de dezembro, preâmbulo e artigos 2.º e 3.º (na gasolina, 526,64 € + 87 €)",
-      "url": "https://files.diariodarepublica.pt/1s/2026/12/25102/0000200003.pdf",
-      "citacao": [
-        "por referência às taxas previstas no artigo 2.º da Portaria n.º 301-A/2018, de 23 de novembro, acrescidas dos valores correspondentes à consignação de serviço rodoviário",
-        "é fixada no valor correspondente ao limite máximo previsto no n.º 1 do artigo 92.º do Código dos Impostos Especiais de Consumo",
-        "A presente portaria entra em vigor no dia 31 de dezembro de 2026."
-      ]
-    },
-    {
-      "sobre": "A taxa de 2018 na gasolina é de 526,64 €.",
-      "fonte": "Portaria n.º 301-A/2018, de 23 de novembro (Diário da República, 1.ª série, n.º 226), artigo 2.º, n.º 1",
-      "url": "https://files.diariodarepublica.pt/1s/2018/11/22601/0000200002.pdf",
-      "citacao": "é de € 526,64 por 1000 l."
-    },
-    {
-      "sobre": "O máximo do gasóleo no continente é de 400 €.",
-      "fonte": "Código dos Impostos Especiais de Consumo, art. 92.º, n.º 1, PDF consolidado do Portal das Finanças",
-      "url": "https://info-aduaneiro.portaldasfinancas.gov.pt/pt/legislacao_aduaneira/codigos_aduaneiros/Documents/CIEC.pdf",
-      "citacao": "Gasóleo 2710 19 43 a 2710 19 48 e 2710 20 11 a 2710 20 19 278 400"
     }
   ]
 }
