@@ -5,7 +5,8 @@
   "texto": [
     "O site conta as páginas vistas e alguns cliques: abrir a ficha de um imposto, abrir uma fonte e «Está errado?». Do simulador, conta que foi usado e que ligaste «Tenho carro» ou «Tenho casa». O salário que escreves não é enviado. Com cada contagem segue o endereço da página e a página de onde vieste. Seguem também o navegador, o sistema, o tamanho do ecrã, a língua e o fuso horário. Quando sais de uma página, segue o tempo que lá estiveste e até onde desceste.",
     "O site não usa cookies. Cada página que abres recebe um número ao acaso, que não fica guardado no teu aparelho. Se carregares no botão do tema, a escolha entre claro e escuro fica guardada no teu navegador. Essa escolha não é enviada.",
-    "A contagem passa pela Cloudflare e por um servidor do autor, e fica no PostHog, na União Europeia. O site está alojado no GitHub Pages. O GitHub guarda o endereço IP de quem visita, por segurança. Os outros serviços também podem receber o teu endereço IP.",
+    "A contagem passa pela Cloudflare e por um servidor do autor, e fica no PostHog, na União Europeia. O site está alojado na Vercel. A Vercel recebe o endereço IP de quem visita. Os outros serviços também podem receber o teu endereço IP.",
+    "Contam-se também os pedidos de assistentes de inteligência artificial e motores de busca que se identificam como tal, como o GPTBot, o ClaudeBot ou o Googlebot. Fica o nome do agente, o tipo de agente e a página pedida. O endereço IP de quem faz esses pedidos não é enviado para a contagem.",
     "Um assistente de inteligência artificial pode usar o simulador por ti, se o teu navegador deixar. Ele fica a saber o salário que lhe deres e o resultado. Perguntas sobre privacidade: bruno@camarneiro.com."
   ]
 }
