@@ -3,12 +3,12 @@
 // mesmo <main>. Corre no fim da build e lê o HTML já feito, por isso o
 // texto e os números são sempre os da página. Com URL_SITE escreve também
 // o llms.txt (llmstxt.org), o índice destas versões, e as ligações saem
-// absolutas. O HTML lê-se no Chromium do seo.mjs, com o DOMParser: os
-// scripts das páginas não correm.
+// absolutas. O HTML lê-se com o linkedom, sem browser: os scripts das
+// páginas não correm.
 import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { join, relative, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium } from "playwright";
+import { DOMParser, Node } from "linkedom";
 
 const aqui = dirname(fileURLToPath(import.meta.url));
 const dist = join(aqui, "dist");
@@ -26,7 +26,7 @@ function lista(dir) {
   return ficheiros.sort();
 }
 
-// Corre dentro do browser: recebe o HTML, devolve título, descrição e Markdown.
+// Recebe o HTML, devolve título, descrição e Markdown.
 function converte({ html, urlSite, pagina }) {
   const doc = new DOMParser().parseFromString(html, "text/html");
   const main = doc.querySelector("main");
@@ -146,20 +146,17 @@ function converte({ html, urlSite, pagina }) {
   };
 }
 
-const browser = await chromium.launch({ channel: "chromium" });
-const page = await browser.newPage();
 const paginas = [];
 for (const ficheiro of lista(dist)) {
   const caminho = relative(dist, ficheiro).replace(/index\.html$/, "");
   const pagina = raiz + caminho;
-  const p = await page.evaluate(converte, { html: readFileSync(ficheiro, "utf-8"), urlSite, pagina });
+  const p = converte({ html: readFileSync(ficheiro, "utf-8"), urlSite, pagina });
   const origem = urlSite ? `Página: ${pagina}\n\n` : "";
   writeFileSync(`${ficheiro}.md`, `${origem}${p.md}\n`);
   // O mesmo texto no endereço curto que os agentes tentam: /index.md e /imposto/iuc.md.
   writeFileSync(join(dist, caminho ? `${caminho.replace(/\/$/, "")}.md` : "index.md"), `${origem}${p.md}\n`);
   paginas.push({ ...p, caminho });
 }
-await browser.close();
 
 if (urlSite) {
   const { nome, descricao } = paginas.find((p) => p.caminho === "");
