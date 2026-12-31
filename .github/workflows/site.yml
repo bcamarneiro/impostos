@@ -42,7 +42,9 @@ jobs:
           PUBLIC_POSTHOG_HOST: ${{ vars.PUBLIC_POSTHOG_HOST }}
       - run: python3 ferramentas/valida.py conteudo/impostos/*.json conteudo/fontes/*.json
         working-directory: .
-      - run: pip install -q pytest && python3 -m pytest testes -q
+      - run: |
+          pip install -q pytest
+          CHROMIUM_PATH=$(ls -d ~/.cache/ms-playwright/chromium-*/chrome-linux*/chrome) python3 -m pytest testes -q
         working-directory: .
       - run: npm run build
         env:
