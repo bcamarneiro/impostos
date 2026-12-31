@@ -38,3 +38,9 @@ def test_logotipo_e_menu_com_prefixo(dist_com_prefixo):
     index = (dist_com_prefixo / "index.html").read_text(encoding="utf-8")
     assert 'href="/impostos/simulador/"' in index
     assert 'href="/impostos/"' in index
+
+
+def test_ferramenta_dos_agentes_com_prefixo(dist_com_prefixo):
+    index = (dist_com_prefixo / "index.html").read_text(encoding="utf-8")
+    assert '"/impostos/ferramenta.js"' in index
+    assert '"/impostos/simulador/"' in (dist_com_prefixo / "ferramenta.js").read_text(encoding="utf-8")

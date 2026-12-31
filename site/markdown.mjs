@@ -155,8 +155,8 @@ for (const ficheiro of lista(dist)) {
   const p = await page.evaluate(converte, { html: readFileSync(ficheiro, "utf-8"), urlSite, pagina });
   const origem = urlSite ? `Página: ${pagina}\n\n` : "";
   writeFileSync(`${ficheiro}.md`, `${origem}${p.md}\n`);
-  // O início também em /index.md, o endereço que alguns agentes tentam.
-  if (!caminho) writeFileSync(join(dist, "index.md"), `${origem}${p.md}\n`);
+  // O mesmo texto no endereço curto que os agentes tentam: /index.md e /imposto/iuc.md.
+  writeFileSync(join(dist, caminho ? `${caminho.replace(/\/$/, "")}.md` : "index.md"), `${origem}${p.md}\n`);
   paginas.push({ ...p, caminho });
 }
 await browser.close();
@@ -171,7 +171,8 @@ if (urlSite) {
     join(dist, "llms.txt"),
     `# ${nome}\n\n> ${descricao}\n\n` +
       "Os números oficiais têm a fonte ao lado e os calculados mostram a conta. Cada página tem uma versão em Markdown: " +
-      "junta index.html.md ao endereço dela.\n\n" +
+      `troca a barra do fim por .md, como em ${raiz}imposto/iuc.md. A do início é ${raiz}index.md.\n\n` +
+      "## Quando usar\n\n" +
       "Serve para saber quanto se paga de cada imposto em Portugal, para onde vai o dinheiro e em que lei está. " +
       "O simulador faz a conta de um salário por conta de outrem no continente, para uma pessoa solteira e sem dependentes: " +
       "o IRS é o que se apura na declaração anual, não o que se desconta em cada mês. Não faz a conta de casais, " +

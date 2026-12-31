@@ -140,6 +140,26 @@ async function simulador() {
   }
   ok(await agente.inputValue("#salario") === "1234.56", "WebMCP: a ferramenta mexeu no salário da página");
 
+  // No início: a mesma ferramenta, com as mesmas respostas; sem WebMCP o ficheiro nem se pede.
+  for (const [quem, com] of [[pag, false], [agente, true]]) {
+    const pedidos = [];
+    const aponta = (r) => { if (r.url().includes("ferramenta.js")) pedidos.push(r.url()); };
+    quem.on("request", aponta);
+    const pedir = [[1234.56, false], [1234.56, true], [920, false], [100000, true], [919, false], ["1200", false]]
+      .map(([n, x]) => ({ salario_bruto_mensal: n, tem_carro: x, tem_casa: x }));
+    const doSimulador = com ? await Promise.all(pedir.map(pede)) : null;
+    await abre(quem, "/");
+    if (com) {
+      await quem.waitForFunction(() => window.ferramenta, null, { timeout: 5000 }).catch(() => {});
+      ok(await quem.evaluate(() => !!window.ferramenta), "WebMCP no início: a ferramenta não se registou");
+      const doInicio = await Promise.all(pedir.map(pede));
+      ok(JSON.stringify(doInicio) === JSON.stringify(doSimulador), "WebMCP no início: respostas diferentes das do simulador");
+      ok(doInicio[0].pagina === `${base}/simulador/`, `WebMCP no início: pagina é ${doInicio[0].pagina}`);
+    } else await quem.waitForTimeout(500);
+    ok(pedidos.length === (com ? 1 : 0), `início com WebMCP=${com}: ${pedidos.length} pedidos a ferramenta.js`);
+    quem.off("request", aponta);
+  }
+
   ok(erros.length === 0, `erros de script no simulador: ${erros.join(" / ")}`);
   await ctx.close();
 }
