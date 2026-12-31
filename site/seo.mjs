@@ -1,7 +1,6 @@
 // O fim da build (npm run build: astro build && node seo.mjs). Gera o
-// apple-touch-icon.png a partir do mesmo SVG do favicon (o playwright
-// que já está nas devDependencies pinta-o aos 180×180 dos iPhones, sem
-// serviços externos) e escreve o robots.txt — e o sitemap.xml, só quando
+// apple-touch-icon.png a partir do mesmo SVG do favicon (o sharp pinta-o
+// aos 180×180 dos iPhones, sem serviços externos) e escreve o robots.txt — e o sitemap.xml, só quando
 // o URL_SITE (site/src/nome.ts, lido de variável de ambiente) existe, com
 // o BASE_PATH e a barra final, como o Astro (trailingSlash: "always").
 // Enquanto vazio — o domínio ainda não existe (hal-iqdc) — o robots.txt
@@ -9,7 +8,7 @@
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, relative, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { chromium } from "playwright";
+import sharp from "sharp";
 
 const aqui = dirname(fileURLToPath(import.meta.url));
 const dist = join(aqui, "dist");
@@ -20,17 +19,15 @@ const prefixo = base ? `/${base}` : "";
 
 // — apple-touch-icon.png: o favicon.svg aos 180×180, pousado na bancada
 // (--balcao do tema claro), com uma folga à volta como um ícone de app.
-const svg = readFileSync(join(aqui, "public", "favicon.svg"), "utf-8").replace(
-  'width="32" height="32"',
-  'width="172" height="172"',
-);
-const browser = await chromium.launch({ channel: "chromium" });
-const page = await browser.newPage({ viewport: { width: 180, height: 180 } });
-await page.setContent(
-  `<!doctype html><body style="margin:0;width:180px;height:180px;display:grid;place-items:center;background:#e3e7eb">${svg}</body>`,
-);
-await page.screenshot({ path: join(dist, "apple-touch-icon.png") });
-await browser.close();
+// Sem o comentário: tem «--», que o XML não deixa e só os browsers perdoam.
+const desenho = readFileSync(join(aqui, "public", "favicon.svg"), "utf-8").replace(/<!--.*?-->/gs, "");
+const svg = await sharp(Buffer.from(desenho), { density: (72 * 172) / 32 })
+  .resize(172, 172)
+  .toBuffer();
+await sharp({ create: { width: 180, height: 180, channels: 3, background: "#e3e7eb" } })
+  .composite([{ input: svg }])
+  .png()
+  .toFile(join(dist, "apple-touch-icon.png"));
 
 // — robots.txt e sitemap.xml: as rotas saem das páginas do dist, como no
 // captura.mjs (dist/imposto/iva/index.html → /imposto/iva/).
