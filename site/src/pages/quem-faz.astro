@@ -3,8 +3,8 @@ import Base from "../layouts/Base.astro";
 import quemFazJson from "../../../conteudo/paginas/quem-faz.json";
 
 const quemFaz = quemFazJson;
-// A última frase do 3.º parágrafo liga ao método; as linhas do último
-// parágrafo ficam texto, sem ligação.
+// A última frase do 3.º parágrafo liga ao método; a última
+// linha do último parágrafo liga ao site do autor.
 const terceiro = quemFaz.texto[2];
 const corte = terceiro.lastIndexOf(". ") + 2;
 const linhas = quemFaz.texto[3].split("\n");
@@ -24,7 +24,7 @@ const linhas = quemFaz.texto[3].split("\n");
       </div>
       <div class="bloco assinatura">
         <p class="nome">{linhas[0]}</p>
-        <p class="site">{linhas[1]}</p>
+        <p class="site"><a href={`https://${linhas[1]}`}>{linhas[1]}</a></p>
       </div>
     </section>
   </article>
