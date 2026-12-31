@@ -1,6 +1,6 @@
 // Conta as visitas de assistentes de IA e motores de busca que se identificam (o PostHog não as vê: não
-// correm o script da página). O nome é o que o pedido diz; não se confirma. A Vercel só corre isto
-// quando o pedido traz um destes nomes: as pessoas não passam aqui.
+// correm o script da página). O nome é o que o pedido diz; não se confirma. A Vercel corre isto
+// antes de cada página; as pessoas passam sem serem contadas aqui.
 const AGENTS = {
   GPTBot: 'training',
   ClaudeBot: 'training',
@@ -54,17 +54,5 @@ export default function middleware(request, context, send = fetch, env = process
 }
 
 export const config = {
-  matcher: [
-    {
-      source: '/((?!_astro/|ingest/|.*\\.(?:avif|gif|jpe?g|png|svg|webp|ico|woff2?|css|js)$).*)',
-      has: [
-        {
-          type: 'header',
-          key: 'user-agent',
-          value:
-            '.*(?:[Gg][Pp][Tt][Bb]ot|[Cc]laude|OAI-SearchBot|[Pp]erplexity|[Gg]ooglebot|[Bb]ingbot|ChatGPT-User).*',
-        },
-      ],
-    },
-  ],
+  matcher: ['/((?!_astro/|ingest/|.*\\.(?:avif|gif|jpe?g|png|svg|webp|ico|woff2?|css|js)$).*)'],
 };

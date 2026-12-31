@@ -56,13 +56,13 @@ test('tipos de página', () => {
   ]) assert.equal(pageType(caminho), tipo, caminho);
 });
 
-test('só corre para agentes, e nunca em ficheiros estáticos', () => {
-  const [{ source, has }] = config.matcher;
-  const rota = new RegExp(`^${source}$`);
-  for (const c of ['/', '/imposto/iuc/', '/llms.txt']) assert.ok(rota.test(c), c);
+test('não corre em ficheiros estáticos', () => {
+  const rota = new RegExp(`^${config.matcher[0]}$`);
+  for (const c of ['/', '/imposto/iuc/', '/imposto/iuc.md', '/llms.txt']) assert.ok(rota.test(c), c);
   for (const c of ['/_astro/x.js', '/favicon.svg', '/ingest/e/']) assert.ok(!rota.test(c), c);
-  const ua = new RegExp(`^${has[0].value}$`);
-  for (const nome of ['GPTBot', 'ClaudeBot', 'OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'Googlebot', 'Bingbot',
-    'bingbot', 'ChatGPT-User', 'Claude-User', 'Perplexity-User']) assert.ok(ua.test(`x (compatible; ${nome}/1.0)`), nome);
-  assert.ok(!ua.test('Mozilla/5.0 (Windows NT 10.0) Chrome/143.0 Safari/537.36'));
+});
+
+test('os nomes reconhecem-se em maiúsculas e minúsculas, e só inteiros', async () => {
+  assert.equal((await visita('/', 'Mozilla/5.0 (compatible; bingbot/2.0)'))[0][1].properties.agent, 'Bingbot');
+  assert.deepEqual(await visita('/', 'NotGPTBotty/1.0'), []);
 });
