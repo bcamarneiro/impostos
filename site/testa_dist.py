@@ -499,6 +499,9 @@ def main():
         if not md.is_file():
             problemas.append(f"falta {md}")
             continue
+        curto = DIST / "index.md" if caminho.parent == DIST else caminho.parent.with_suffix(".md")
+        if not curto.is_file() or curto.read_bytes() != md.read_bytes():
+            problemas.append(f"{curto}: falta, ou difere de {md}")
         texto = para_comparar(md.read_text(encoding="utf-8"))
         rota = f"/{caminho.relative_to(DIST).as_posix()}.md"
         if not re.search(
@@ -511,9 +514,6 @@ def main():
         # No simulador as contas são do script: a zero, não podem passar ao texto.
         if caminho.parent.name == "simulador" and re.search(r"(?<![\d,])0(,00)? €", texto):
             problemas.append(f"{md}: tem resultados a zero")
-    inicio_md = DIST / "index.md"
-    if not inicio_md.is_file() or inicio_md.read_bytes() != (DIST / "index.html.md").read_bytes():
-        problemas.append(f"{inicio_md}: falta, ou difere do index.html.md")
     # As marcas do Markdown (escapes, «> », recuos) não contam na comparação.
     def corrido(texto):
         return " ".join(re.sub(r"\\(?=[\\*_`\[\]<])|^[ ]*> ?", "", texto, flags=re.M).split())
@@ -547,7 +547,7 @@ def main():
     if not os.environ.get("PUBLIC_POSTHOG_KEY"):
         def sem_o_permitido(caminho):
             conteudo = caminho.read_bytes().replace(b"window.posthog?.", b"")
-            if caminho.parent == DIST / "privacidade":
+            if caminho.parent == DIST / "privacidade" or caminho == DIST / "privacidade.md":
                 conteudo = conteudo.replace("fica no PostHog, na União Europeia".encode(), b"", 1)
             return conteudo.lower()
 

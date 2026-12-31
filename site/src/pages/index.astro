@@ -177,6 +177,11 @@ const momentos: MomentoPronto[] = dia.momentos.map((momento) => {
       d.addEventListener('toggle', () => { if (d.open) d.scrollIntoView({ block: 'nearest' }); });
     });
   </script>
+  <script is:inline define:vars={{ ficheiro: `${import.meta.env.BASE_URL}ferramenta.js` }}>
+    // WebMCP: um assistente no navegador faz a conta do simulador a partir daqui. Sem isso, nada se carrega.
+    if (document.modelContext?.registerTool)
+      import(ficheiro).then(({ ferramenta }) => document.modelContext.registerTool(ferramenta)).catch(() => {});
+  </script>
 </Base>
 
 <style is:inline>
